@@ -24,15 +24,14 @@
     <section class="page-heading">
       <p class="eyebrow">Projects</p>
       <h1>项目星图</h1>
-      <p>这里集中展示主页星点对应的项目。先用示例内容打通结构，后续可直接替换 JSON 数据和媒体资源。</p>
+      <p>精选项目提供详情模板，次级作品以列表形式展示。所有内容由同一份 `projects.json` 数据驱动。</p>
     </section>
 
-    <section id="project-grid" class="project-grid" aria-label="项目列表"></section>
+    <section id="project-list" class="project-list project-grid" aria-label="项目列表"></section>
   </main>
 
   <script>
-    const themeClass = (theme) => `project-visual ${theme ? `theme-${theme}` : 'theme-teal'}`;
-    const grid = document.getElementById('project-grid');
+    const list = document.getElementById('project-list');
 
     fetch('../js/projects.json')
       .then((response) => response.json())
@@ -41,40 +40,50 @@
           const card = document.createElement('article');
           card.className = 'project-card';
 
-          const visual = document.createElement('div');
-          visual.className = themeClass(project.imageTheme);
-          visual.setAttribute('aria-hidden', 'true');
-          visual.innerHTML = '<span></span><span></span><span></span>';
+          const image = document.createElement('img');
+          image.src = `../${project.img}`;
+          image.alt = `${project.name} 项目封面`;
 
           const category = document.createElement('p');
           category.className = 'eyebrow';
           category.textContent = project.category;
 
           const title = document.createElement('h2');
+          title.className = 'card-title';
           title.textContent = project.name;
 
-          const summary = document.createElement('p');
-          summary.textContent = project.summary;
+          const desc = document.createElement('p');
+          desc.className = 'card-desc';
+          desc.textContent = project.short_desc;
 
           const tags = document.createElement('div');
           tags.className = 'tag-row';
-          project.tech.forEach((item) => {
+          project.tags.forEach((item) => {
             const tag = document.createElement('span');
             tag.textContent = item;
             tags.appendChild(tag);
           });
 
           const link = document.createElement('a');
-          link.className = 'button ghost compact';
-          link.href = `template.html?id=${project.id}`;
-          link.textContent = '查看详情';
+          link.className = 'button ghost compact card-link';
+          if (project.detail === false) {
+            link.href = project.repo || '../index.html#secondary';
+            link.textContent = project.repo ? '查看仓库' : '展示条目';
+            if (project.repo) {
+              link.target = '_blank';
+              link.rel = 'noreferrer';
+            }
+          } else {
+            link.href = `template.html?id=${project.id}`;
+            link.textContent = '查看详情';
+          }
 
-          card.append(visual, category, title, summary, tags, link);
-          grid.appendChild(card);
+          card.append(image, category, title, desc, tags, link);
+          list.appendChild(card);
         });
       })
       .catch(() => {
-        grid.innerHTML = '<p class="empty-state">项目数据暂时无法加载。</p>';
+        list.innerHTML = '<p class="empty-state">项目数据暂时无法加载。</p>';
       });
   </script>
 </body>

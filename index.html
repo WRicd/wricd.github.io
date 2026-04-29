@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Richard Wang 的个人作品集主页，使用星群交互展示项目入口。">
-  <title>Richard Wang | 星群作品集</title>
+  <meta name="description" content="Richard Wang 的个人作品集主页，展示游戏、前端产品、数据可视化与数据工程项目。">
+  <title>Richard Wang | 个人主页</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="home-page">
-  <main id="home" class="star-shell" aria-label="个人主页星群入口">
+  <main id="home" class="star-shell">
     <div id="starfield" class="starfield" aria-hidden="true"></div>
 
     <header class="site-header">
@@ -17,44 +17,129 @@
         <span>Richard Wang</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="projects/index.html">项目</a>
-        <a href="about/index.html">关于</a>
-        <a href="resume/index.html">简历</a>
+        <a href="#featured">项目</a>
+        <a href="#exploring">探索</a>
+        <a href="#contact">联系</a>
       </nav>
     </header>
 
     <section class="hero-panel" aria-labelledby="hero-title">
       <p class="eyebrow">Interactive Portfolio</p>
-      <h1 id="hero-title">把工程、仿真与可视化连成一片星图</h1>
+      <h1 id="hero-title">把游戏、数据与 3D 交互做成可体验的作品</h1>
       <p class="hero-copy">
-        这里是 Richard Wang 的个人主页雏形。每颗亮星代表一个项目，点击即可查看摘要并进入详情页。
+        我关注 Unity 游戏、前端产品、数据可视化与机器人仿真方向。首页星群中的每颗亮星都对应一个重点项目。
       </p>
+      <ul class="hero-points" aria-label="主页亮点">
+        <li>从玩法原型到完整流程实现</li>
+        <li>用 WebGL 与图表组织可探索数据</li>
+        <li>关注工程结构、交互反馈和可展示性</li>
+      </ul>
+      <div class="tag-row hero-tags" aria-label="技术标签">
+        <span>JavaScript</span>
+        <span>Three.js</span>
+        <span>Unity</span>
+        <span>Python</span>
+      </div>
       <div class="hero-actions" aria-label="主页操作">
-        <a class="button primary" href="projects/index.html">查看全部项目</a>
-        <a class="button ghost" href="about/index.html">了解我</a>
+        <a class="button primary" href="#featured">查看精选项目</a>
+        <a class="button ghost" href="projects/index.html">全部作品</a>
+      </div>
+      <a class="section-peek" href="#featured" aria-label="跳转到精选项目">
+        <span>精选项目</span>
+        <strong>Unity 游戏 · 蜜饯小程序 · DEED 可视化 · 新能源数据</strong>
+      </a>
+    </section>
+
+    <section id="featured" class="home-section featured-section" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <p class="eyebrow">Featured Projects</p>
+        <h2 id="featured-title">精选项目</h2>
+        <p>四个高价值项目覆盖游戏、产品、可视化和数据工程，后续可替换真实媒体素材与 GitHub 链接。</p>
+      </div>
+      <div id="featured-projects" class="project-list featured-list"></div>
+    </section>
+
+    <section id="secondary" class="home-section secondary-section" aria-labelledby="secondary-title">
+      <div class="section-heading">
+        <p class="eyebrow">Secondary Works</p>
+        <h2 id="secondary-title">其他作品</h2>
+        <p>轻量项目、实体制作和练习作品集中放在这里，保持清晰但不过度打断主线。</p>
+      </div>
+      <div id="secondary-projects" class="secondary-list"></div>
+    </section>
+
+    <section id="exploring" class="home-section exploring-section" aria-labelledby="exploring-title">
+      <div class="section-heading">
+        <p class="eyebrow">Now Exploring</p>
+        <h2 id="exploring-title">现在探索</h2>
+        <p>这些方向会逐步进入作品集：从算法与安全强化学习，到机器人仿真和体育数据应用。</p>
+      </div>
+      <div class="explore-grid">
+        <article>
+          <span>01</span>
+          <h3>机器学习</h3>
+          <p>探索算法、特征与数据应用之间的工程连接。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>安全强化学习</h3>
+          <p>关注强化学习在约束、安全和稳定训练场景中的应用。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Isaac Lab</h3>
+          <p>研究机器人任务配置、仿真训练与结果展示流程。</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>3D 参数化设计</h3>
+          <p>使用 GHPython 等方式通过代码生成三维模型。</p>
+        </article>
+        <article>
+          <span>05</span>
+          <h3>网球数据 APP</h3>
+          <p>用体育数据构建可比较、可追踪的交互式应用。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="home-section contact-section" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Resume & Contact</p>
+        <h2 id="contact-title">简历与联系方式</h2>
+        <p>简历页面已预留入口，联系方式和 PDF 可在内容确定后替换为真实信息。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button primary" href="resume/index.html">查看简历页</a>
+        <a class="button ghost" href="https://github.com/wricd" target="_blank" rel="noreferrer">GitHub @wricd</a>
+        <span class="contact-note">Email: 待补充</span>
       </div>
     </section>
 
     <aside id="project-sidebar" class="project-sidebar" aria-live="polite" aria-label="项目预览">
       <button id="sidebar-close" class="icon-button close-button" type="button" aria-label="关闭项目预览">×</button>
+      <img id="sidebar-thumb" class="sidebar-thumb" src="assets/images/unity_game_cover.png" alt="">
       <p id="sidebar-category" class="eyebrow">Project</p>
       <h2 id="sidebar-title">选择一颗星</h2>
       <p id="sidebar-desc">点击星群中的项目星点，在这里预览项目摘要。</p>
+      <div id="sidebar-tags" class="tag-row"></div>
       <dl class="meta-list">
         <div>
-          <dt>技术方向</dt>
-          <dd id="sidebar-tech">Three.js / Web / Simulation</dd>
+          <dt>我的职责</dt>
+          <dd id="sidebar-role">项目实现与交互设计</dd>
         </div>
         <div>
-          <dt>状态</dt>
-          <dd id="sidebar-status">Prototype</dd>
+          <dt>项目状态</dt>
+          <dd id="sidebar-status">Portfolio Item</dd>
         </div>
       </dl>
-      <a id="sidebar-link" class="button primary full" href="projects/index.html">查看详情</a>
+      <div class="sidebar-actions">
+        <a id="btn-view" class="button primary full" href="projects/index.html">查看详情</a>
+        <a id="btn-repo" class="button ghost full" href="https://github.com/wricd" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
     </aside>
 
     <div id="hover-card" class="hover-card" hidden></div>
-    <div id="fallback-projects" class="fallback-projects" aria-label="项目入口"></div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
