@@ -22,6 +22,7 @@
 
 html {
   min-height: 100%;
+  overflow-x: hidden;
   background: var(--bg);
 }
 
@@ -29,6 +30,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--text);
+  overflow-x: hidden;
   background:
     radial-gradient(circle at 12% 12%, rgba(114, 230, 209, 0.18), transparent 28rem),
     radial-gradient(circle at 85% 20%, rgba(255, 122, 168, 0.16), transparent 24rem),
@@ -43,6 +45,10 @@ a {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+site-header {
+  display: block;
 }
 
 .star-shell {
@@ -131,10 +137,15 @@ a {
 }
 
 .site-nav a:hover,
-.site-nav a:focus-visible {
+.site-nav a:focus-visible,
+.site-nav a.active {
   color: var(--text);
   background: rgba(255, 255, 255, 0.1);
   outline: none;
+}
+
+.site-nav a.active {
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .hero-panel {
@@ -254,9 +265,12 @@ h3 {
 }
 
 .section-peek strong {
+  display: block;
   font-size: 0.95rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-all;
 }
 
 .button {
@@ -850,13 +864,16 @@ h3 {
 
   .site-nav {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: calc(100vw - 64px);
     max-width: 100%;
+    gap: 4px;
   }
 
   .site-nav a {
     min-width: 0;
+    padding: 9px 8px;
+    font-size: 0.86rem;
   }
 
   .hero-panel {
@@ -865,6 +882,11 @@ h3 {
     margin: 0 auto;
     padding-top: 170px;
     padding-bottom: 70px;
+  }
+
+  .hero-copy,
+  .section-peek {
+    max-width: 100%;
   }
 
   .hero-panel h1 {

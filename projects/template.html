@@ -8,17 +8,7 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="sub-page">
-  <header class="site-header inline-header">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark">RW</span>
-      <span>Richard Wang</span>
-    </a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="../index.html">主页</a>
-      <a href="index.html">项目</a>
-      <a href="../about/index.html">关于</a>
-    </nav>
-  </header>
+  <site-header inline></site-header>
 
   <main id="project-detail" class="detail-layout">
     <section class="detail-copy">
@@ -52,68 +42,19 @@
     </section>
   </main>
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const projectId = params.get('id');
+  <script type="module" src="../js/components/site-header.js"></script>
+  <script type="module">
+    import { getFeaturedProjects, getProjectById } from '../js/core/dataService.js';
+    import { renderProjectDetail } from '../js/core/ui.js';
 
-    const els = {
-      title: document.getElementById('proj-title'),
-      category: document.getElementById('proj-category'),
-      short: document.getElementById('proj-short'),
-      desc: document.getElementById('proj-desc'),
-      role: document.getElementById('proj-role'),
-      results: document.getElementById('proj-results'),
-      thumb: document.getElementById('proj-thumb'),
-      video: document.getElementById('proj-video'),
-      tags: document.getElementById('proj-tags'),
-      view: document.getElementById('btn-view'),
-      repo: document.getElementById('btn-repo'),
-      mediaNote: document.getElementById('media-note')
-    };
+    const projectId = new URLSearchParams(window.location.search).get('id');
 
-    fetch('../js/projects.json')
-      .then((response) => response.json())
-      .then((projects) => {
-        const project = projects.find((item) => item.id === projectId && item.detail !== false) || projects.find((item) => item.detail !== false);
-        document.title = `${project.name} | Richard Wang`;
-        els.title.textContent = project.name;
-        els.category.textContent = project.category;
-        els.short.textContent = project.short_desc;
-        els.desc.textContent = project.full_desc;
-        els.role.textContent = project.role || '项目设计与实现';
-        els.results.textContent = project.results || '作品成果整理中';
-        els.thumb.src = `../${project.img}`;
-        els.thumb.alt = `${project.name} 项目封面`;
-        els.view.href = 'index.html';
-        els.view.textContent = '返回项目列表';
-        if (project.repo) {
-          els.repo.href = project.repo;
-          els.repo.removeAttribute('aria-disabled');
-          els.repo.textContent = 'GitHub';
-        } else {
-          els.repo.removeAttribute('href');
-          els.repo.setAttribute('aria-disabled', 'true');
-          els.repo.textContent = 'GitHub 待补充';
-        }
-
-        els.tags.innerHTML = '';
-        project.tags.forEach((item) => {
-          const tag = document.createElement('span');
-          tag.textContent = item;
-          els.tags.appendChild(tag);
-        });
-
-        if (project.video) {
-          els.video.src = `../${project.video}`;
-          els.video.hidden = false;
-        } else {
-          els.video.hidden = true;
-          els.mediaNote.textContent = '该项目暂无视频素材。';
-        }
-      })
-      .catch(() => {
-        els.title.textContent = '项目数据暂时无法加载';
-        els.short.textContent = '请返回项目列表稍后再试。';
+    Promise.all([getProjectById(projectId), getFeaturedProjects()])
+      .then(([project, featured]) => renderProjectDetail(project || featured[0]))
+      .catch((error) => {
+        console.error(error);
+        document.getElementById('proj-title').textContent = '项目数据暂时无法加载';
+        document.getElementById('proj-short').textContent = '请返回项目列表稍后再试。';
       });
   </script>
 </body>

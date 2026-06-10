@@ -10,24 +10,13 @@
 <body class="home-page">
   <main id="home" class="star-shell">
     <div id="starfield" class="starfield" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <a class="brand" href="index.html" aria-label="返回主页">
-        <span class="brand-mark">RW</span>
-        <span>Richard Wang</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#featured">项目</a>
-        <a href="#exploring">探索</a>
-        <a href="#contact">联系</a>
-      </nav>
-    </header>
+    <site-header></site-header>
 
     <section class="hero-panel" aria-labelledby="hero-title">
       <p class="eyebrow">Interactive Portfolio</p>
-      <h1 id="hero-title">把游戏、数据与 3D 交互做成可体验的作品</h1>
+      <h1 id="hero-title">用代码构建游戏、数据与 3D 交互体验</h1>
       <p class="hero-copy">
-        我关注 Unity 游戏、前端产品、数据可视化与机器人仿真方向。首页星群中的每颗亮星都对应一个重点项目。
+        我关注 Unity 游戏、前端产品、数据可视化与机器人仿真。点击亮星即可进入重点项目。
       </p>
       <ul class="hero-points" aria-label="主页亮点">
         <li>从玩法原型到完整流程实现</li>
@@ -46,7 +35,7 @@
       </div>
       <a class="section-peek" href="#featured" aria-label="跳转到精选项目">
         <span>精选项目</span>
-        <strong>Unity 游戏 · 蜜饯小程序 · DEED 可视化 · 新能源数据</strong>
+        <strong>Unity · 小程序 · DEED · 新能源</strong>
       </a>
     </section>
 
@@ -116,7 +105,7 @@
       </div>
     </section>
 
-    <aside id="project-sidebar" class="project-sidebar" aria-live="polite" aria-label="项目预览">
+    <aside id="project-sidebar" class="project-sidebar" aria-live="polite" aria-hidden="true" aria-label="项目预览">
       <button id="sidebar-close" class="icon-button close-button" type="button" aria-label="关闭项目预览">×</button>
       <img id="sidebar-thumb" class="sidebar-thumb" src="assets/images/unity_game_cover.png" alt="">
       <p id="sidebar-category" class="eyebrow">Project</p>
@@ -143,6 +132,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <script type="module" src="js/components/site-header.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

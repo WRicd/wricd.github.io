@@ -8,82 +8,28 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="sub-page">
-  <header class="site-header inline-header">
-    <a class="brand" href="../index.html">
-      <span class="brand-mark">RW</span>
-      <span>Richard Wang</span>
-    </a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="../index.html">主页</a>
-      <a href="../about/index.html">关于</a>
-      <a href="../resume/index.html">简历</a>
-    </nav>
-  </header>
+  <site-header inline></site-header>
 
   <main class="page-wrap">
     <section class="page-heading">
       <p class="eyebrow">Projects</p>
       <h1>项目星图</h1>
-      <p>精选项目提供详情模板，次级作品以列表形式展示。所有内容由同一份 `projects.json` 数据驱动。</p>
+      <p>精选项目提供详情模板，次级作品以列表形式展示。所有内容由同一份 projects.json 数据驱动。</p>
     </section>
 
     <section id="project-list" class="project-list project-grid" aria-label="项目列表"></section>
   </main>
 
-  <script>
-    const list = document.getElementById('project-list');
+  <script type="module" src="../js/components/site-header.js"></script>
+  <script type="module">
+    import { getProjects } from '../js/core/dataService.js';
+    import { renderProjectList } from '../js/core/ui.js';
 
-    fetch('../js/projects.json')
-      .then((response) => response.json())
-      .then((projects) => {
-        projects.forEach((project) => {
-          const card = document.createElement('article');
-          card.className = 'project-card';
-
-          const image = document.createElement('img');
-          image.src = `../${project.img}`;
-          image.alt = `${project.name} 项目封面`;
-
-          const category = document.createElement('p');
-          category.className = 'eyebrow';
-          category.textContent = project.category;
-
-          const title = document.createElement('h2');
-          title.className = 'card-title';
-          title.textContent = project.name;
-
-          const desc = document.createElement('p');
-          desc.className = 'card-desc';
-          desc.textContent = project.short_desc;
-
-          const tags = document.createElement('div');
-          tags.className = 'tag-row';
-          project.tags.forEach((item) => {
-            const tag = document.createElement('span');
-            tag.textContent = item;
-            tags.appendChild(tag);
-          });
-
-          const link = document.createElement('a');
-          link.className = 'button ghost compact card-link';
-          if (project.detail === false) {
-            link.href = project.repo || '../index.html#secondary';
-            link.textContent = project.repo ? '查看仓库' : '展示条目';
-            if (project.repo) {
-              link.target = '_blank';
-              link.rel = 'noreferrer';
-            }
-          } else {
-            link.href = `template.html?id=${project.id}`;
-            link.textContent = '查看详情';
-          }
-
-          card.append(image, category, title, desc, tags, link);
-          list.appendChild(card);
-        });
-      })
-      .catch(() => {
-        list.innerHTML = '<p class="empty-state">项目数据暂时无法加载。</p>';
+    getProjects()
+      .then(renderProjectList)
+      .catch((error) => {
+        console.error(error);
+        document.getElementById('project-list').innerHTML = '<p class="empty-state">项目数据暂时无法加载。</p>';
       });
   </script>
 </body>
