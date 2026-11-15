@@ -8,10 +8,10 @@ function createGlowTexture() {
   canvas.height = 128;
   const context = canvas.getContext('2d');
   const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gradient.addColorStop(0, 'rgba(255,255,255,1)');
-  gradient.addColorStop(0.2, 'rgba(255,255,255,0.95)');
-  gradient.addColorStop(0.48, 'rgba(114,230,209,0.38)');
-  gradient.addColorStop(1, 'rgba(114,230,209,0)');
+  gradient.addColorStop(0, 'rgba(255,253,249,1)');
+  gradient.addColorStop(0.2, 'rgba(255,253,249,0.95)');
+  gradient.addColorStop(0.48, 'rgba(255,253,249,0.32)');
+  gradient.addColorStop(1, 'rgba(255,253,249,0)');
   context.fillStyle = gradient;
   context.fillRect(0, 0, 128, 128);
   const texture = new THREE.CanvasTexture(canvas);
@@ -25,14 +25,14 @@ function createLabelTexture(text) {
   canvas.height = 128;
   const context = canvas.getContext('2d');
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = 'rgba(8, 9, 13, 0.62)';
-  context.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+  context.fillStyle = 'rgba(16, 16, 16, 0.72)';
+  context.strokeStyle = 'rgba(64, 63, 63, 0.9)';
   context.lineWidth = 2;
   roundRect(context, 16, 30, 480, 68, 24);
   context.fill();
   context.stroke();
-  context.fillStyle = 'rgba(246, 247, 251, 0.95)';
-  context.font = '700 30px Inter, Segoe UI, sans-serif';
+  context.fillStyle = 'rgba(255, 253, 249, 0.95)';
+  context.font = '400 30px Inter, Segoe UI, sans-serif';
   context.textBaseline = 'middle';
   context.fillText(text, 42, 65, 430);
   const texture = new THREE.CanvasTexture(canvas);
@@ -75,6 +75,16 @@ export function createStarfield({
   const parallaxTarget = new THREE.Vector2(0, 0);
   const parallaxCurrent = new THREE.Vector2(0, 0);
 
+  const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
+  let reduceMotion = motionQuery?.matches ?? false;
+  motionQuery?.addEventListener?.('change', (event) => {
+    reduceMotion = event.matches;
+    if (reduceMotion) {
+      parallaxTarget.set(0, 0);
+      parallaxCurrent.set(0, 0);
+    }
+  });
+
   camera.position.set(overviewCamera.x, overviewCamera.y, overviewCamera.z);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -84,7 +94,7 @@ export function createStarfield({
   const backgroundStars = createGalaxy(glowTexture);
   const coreRing = new THREE.Mesh(
     new THREE.TorusGeometry(3.4, 0.012, 8, 120),
-    new THREE.MeshBasicMaterial({ color: '#72e6d1', transparent: true, opacity: 0.24 })
+    new THREE.MeshBasicMaterial({ color: '#fffdf9', transparent: true, opacity: 0.16 })
   );
   coreRing.rotation.x = Math.PI * 0.58;
   galaxy.add(backgroundStars, coreRing);
@@ -97,7 +107,9 @@ export function createStarfield({
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-    parallaxTarget.set(pointer.x * 0.42, pointer.y * 0.26);
+    if (!reduceMotion) {
+      parallaxTarget.set(pointer.x * 0.42, pointer.y * 0.26);
+    }
   };
 
   const getHitProject = () => {
@@ -150,22 +162,35 @@ export function createStarfield({
     cameraTarget.set(overviewCamera.x, overviewCamera.y, overviewCamera.z);
   }
 
+  let paused = false;
+  let animElapsed = 0;
+  let lastTick = 0;
+
   function animate() {
-    const elapsed = clock.getElapsedTime();
+    // Clock-driven motion accumulates only while playing (and outside
+    // reduced-motion); interaction-driven camera easing stays responsive.
+    const now = clock.getElapsedTime();
+    if (!paused && !reduceMotion) {
+      animElapsed += now - lastTick;
+    }
+    lastTick = now;
+
     parallaxCurrent.lerp(parallaxTarget, 0.05);
     camera.position.x = lerp(camera.position.x, cameraTarget.x + parallaxCurrent.x, 0.045);
     camera.position.y = lerp(camera.position.y, cameraTarget.y + parallaxCurrent.y, 0.045);
     camera.position.z = lerp(camera.position.z, cameraTarget.z, 0.045);
     camera.lookAt(0, 0, -2);
 
-    galaxy.rotation.y = elapsed * 0.032;
-    backgroundStars.rotation.z = elapsed * 0.017;
-    coreRing.rotation.z = elapsed * 0.08;
+    galaxy.rotation.y = animElapsed * 0.032;
+    backgroundStars.rotation.z = animElapsed * 0.017;
+    coreRing.rotation.z = animElapsed * 0.08;
 
-    projectStars.forEach((star, index) => {
-      const scale = 1 + Math.sin(elapsed * 2.1 + index) * 0.09;
-      star.scale.setScalar(scale);
-    });
+    if (!paused && !reduceMotion) {
+      projectStars.forEach((star, index) => {
+        const scale = 1 + Math.sin(animElapsed * 2.1 + index) * 0.09;
+        star.scale.setScalar(scale);
+      });
+    }
 
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
@@ -173,16 +198,28 @@ export function createStarfield({
 
   animate();
 
-  return { focusProject, resetCamera };
+  return {
+    focusProject,
+    resetCamera,
+    setPaused(value) {
+      paused = Boolean(value);
+    },
+    isPaused: () => paused
+  };
 }
 
 function createGalaxy(glowTexture) {
   const geometry = new THREE.BufferGeometry();
   const positions = [];
   const colors = [];
-  const colorA = new THREE.Color('#72e6d1');
-  const colorB = new THREE.Color('#fff4c9');
-  const colorC = new THREE.Color('#ff7aa8');
+  // Bone-white field with sparse prism-RGB dispersion accents — the starfield
+  // is the design system's only chromatic element.
+  const boneWhite = new THREE.Color('#fffdf9');
+  const prism = [
+    new THREE.Color('#ff2a2a'),
+    new THREE.Color('#2a7fff'),
+    new THREE.Color('#2aff2a')
+  ];
 
   for (let i = 0; i < 1300; i += 1) {
     const radius = 9 + (i % 59) * 0.34;
@@ -194,7 +231,10 @@ function createGalaxy(glowTexture) {
       Math.sin(angle) * radius - 18
     );
 
-    const mixed = colorA.clone().lerp(i % 3 === 0 ? colorB : colorC, (i % 11) / 15);
+    // Roughly 1 in 7 stars carries a softened prism tint; the rest stay neutral.
+    const mixed = i % 7 === 0
+      ? prism[(i / 7) % 3 | 0].clone().lerp(boneWhite, 0.45)
+      : boneWhite.clone().multiplyScalar(0.72 + (i % 11) / 39);
     colors.push(mixed.r, mixed.g, mixed.b);
   }
 
@@ -216,7 +256,7 @@ function createGalaxy(glowTexture) {
 }
 
 function createProjectStar(project, index, glowTexture, galaxy) {
-  const starColor = new THREE.Color(project.color || '#72e6d1');
+  const starColor = new THREE.Color(project.color || '#fffdf9');
   const star = new THREE.Mesh(
     new THREE.SphereGeometry(0.18 + index * 0.015, 32, 32),
     new THREE.MeshBasicMaterial({ color: starColor })

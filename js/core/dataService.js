@@ -16,23 +16,28 @@ export async function getProjects() {
 
 export async function getFeaturedProjects() {
   const projects = await getProjects();
-  return projects.filter((project) => project.featured);
+  return projects.filter((project) => project.featured && !project.home_hidden);
 }
 
 export async function getSecondaryProjects() {
   const projects = await getProjects();
-  return projects.filter((project) => !project.featured);
+  return projects.filter((project) => !project.featured && !project.placeholder && !project.home_hidden);
 }
 
 export async function getProjectById(id) {
   const projects = await getProjects();
-  return projects.find((project) => project.id === id) || null;
+  return projects.find((project) => project.id === id && !project.placeholder) || null;
 }
 
 export function toRootPath(path) {
   if (!path) return '';
-  const depth = window.location.pathname.split('/').filter(Boolean).length - 1;
-  const prefix = depth > 0 ? '../'.repeat(depth) : '';
+  if (/^(?:https?:\/\/|\/)/i.test(path)) return path;
+  const segments = window.location.pathname.replace(/\\/g, '/').split('/').filter(Boolean);
+  // A trailing file segment (index.html) doesn't add depth; directory URLs
+  // like /en/ keep every segment.
+  const last = segments[segments.length - 1];
+  const dirDepth = last && last.includes('.') ? segments.length - 1 : segments.length;
+  const prefix = dirDepth > 0 ? '../'.repeat(dirDepth) : '';
   return `${prefix}${path}`;
 }
 

@@ -1,4 +1,113 @@
 import { toRootPath } from './dataService.js';
+import { renderCaseStudy } from '../case-renderer.js';
+
+const isEnPage = () => window.location.pathname.replace(/\\/g, '/').includes('/en/');
+
+const STRINGS = {
+  zh: {
+    viewDetail: '查看详情',
+    viewRepo: '查看仓库',
+    viewDemo: '在线演示',
+    viewSource: '查看来源',
+    galleryTitle: '实验图表',
+    viewImage: (caption) => `查看原图：${caption}`,
+    showcase: '展示条目',
+    vacantSlot: '待补充',
+    roleDefault: '项目设计与实现',
+    resultsDefault: '作品成果整理中',
+    repoPending: '源码链接待补充',
+    notFound: '项目不存在',
+    notFoundDesc: '该项目链接无效或项目已移除，请返回项目列表。',
+    loadError: '项目数据暂时无法加载',
+    loadErrorDesc: '请刷新页面重试，或返回项目列表。',
+    backToList: '返回项目列表',
+    videoAvailable: '演示视频可在上方播放。',
+    videoMissing: '该项目暂无视频素材。',
+    cover: (name) => `${name} 项目封面`,
+    thumb: (name) => `${name} 作品缩略图`
+  },
+  en: {
+    viewDetail: 'View Details',
+    viewRepo: 'View Repo',
+    viewDemo: 'Live Demo',
+    viewSource: 'View source',
+    galleryTitle: 'Experiment Figures',
+    viewImage: (caption) => `View full-size image: ${caption}`,
+    showcase: 'Showcase Item',
+    vacantSlot: 'To be added',
+    roleDefault: 'Design & implementation',
+    resultsDefault: 'Results coming soon',
+    repoPending: 'Source link coming soon',
+    notFound: 'Project not found',
+    notFoundDesc: 'This project link is invalid or the project has been removed. Please return to the project list.',
+    loadError: 'Project data is temporarily unavailable',
+    loadErrorDesc: 'Please reload to try again, or return to the project list.',
+    backToList: 'Back to All Projects',
+    videoAvailable: 'Play the demo video above.',
+    videoMissing: 'No demo video for this project yet.',
+    cover: (name) => `${name} project cover`,
+    thumb: (name) => `${name} thumbnail`
+  }
+};
+
+const t = () => (isEnPage() ? STRINGS.en : STRINGS.zh);
+
+const updateRepoLink = (link, repo) => {
+  link.textContent = repo ? t().viewRepo : t().repoPending;
+  if (repo) {
+    link.href = repo;
+    link.removeAttribute('aria-disabled');
+    link.removeAttribute('tabindex');
+  } else {
+    link.removeAttribute('href');
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute('tabindex', '-1');
+  }
+};
+
+const updateDemoLink = (link, demo, label) => {
+  link.hidden = !demo;
+  link.textContent = label || t().viewDemo;
+  if (demo) link.href = toRootPath(demo);
+  else link.removeAttribute('href');
+};
+
+const setMeta = (name, content) => {
+  let meta = document.head.querySelector(`meta[name="${name}"]`);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = name;
+    document.head.appendChild(meta);
+  }
+  meta.content = content;
+};
+
+const updateProjectMetadata = (project, data) => {
+  setMeta('description', data.short_desc);
+  document.head.querySelector('meta[name="robots"]')?.remove();
+  document.head.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach((link) => link.remove());
+  const zhPage = project.page.replace(/^en\//, '');
+  const paths = [['canonical', '', data.page], ['alternate', 'zh-CN', zhPage],
+    ['alternate', 'en', `en/${zhPage}`], ['alternate', 'x-default', zhPage]];
+  paths.forEach(([rel, lang, path]) => {
+    const link = document.createElement('link');
+    link.rel = rel;
+    if (lang) link.hreflang = lang;
+    link.href = new URL(toRootPath(path), window.location.href).href;
+    document.head.appendChild(link);
+  });
+};
+
+// On /en/ pages, surface the project's English fields when available.
+// Detail links are also rerouted to the English template.
+const localize = (project) => {
+  if (!isEnPage() || !project.en) return project;
+  const merged = { ...project, ...project.en };
+  if (merged.page && !merged.page.startsWith('en/')) {
+    merged.page = `en/${merged.page}`;
+  }
+  return merged;
+};
 
 const createTagRow = (tags = []) => {
   const row = document.createElement('div');
@@ -11,47 +120,135 @@ const createTagRow = (tags = []) => {
   return row;
 };
 
-const createProjectCard = (project, rootPrefix = '') => {
+const createMediaCaption = (media) => {
+  const caption = document.createElement('figcaption');
+  caption.textContent = media.caption;
+  if (media.source) {
+    const source = document.createElement('a');
+    source.className = 'link-inline';
+    source.href = media.source;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = t().viewSource;
+    caption.append(' ', source);
+  }
+  return caption;
+};
+
+const renderProjectGallery = (data) => {
+  const gallery = document.getElementById('project-gallery');
+  const grid = document.getElementById('gallery-grid');
+  const coverCaption = document.getElementById('cover-caption');
+  const media = (data.gallery || []).map(localize);
+  const cover = media.find((item) => item.src === data.img);
+  coverCaption.replaceChildren();
+  coverCaption.hidden = !cover;
+  if (cover) coverCaption.append(...createMediaCaption(cover).childNodes);
+  const rest = media.filter((item) => item.src !== data.img);
+  grid.replaceChildren();
+  gallery.hidden = rest.length === 0;
+  document.getElementById('gallery-title').textContent = data.gallery_title || t().galleryTitle;
+  document.getElementById('gallery-note').textContent = data.gallery_note || '';
+  rest.forEach((item) => {
+    const figure = document.createElement('figure');
+    const link = document.createElement('a');
+    link.href = toRootPath(item.src);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', t().viewImage(item.caption));
+    const image = document.createElement('img');
+    image.src = toRootPath(item.src);
+    image.alt = item.alt || item.caption;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    if (item.width && item.height) {
+      image.width = item.width;
+      image.height = item.height;
+    }
+    link.appendChild(image);
+    figure.append(link, createMediaCaption(item));
+    grid.appendChild(figure);
+  });
+};
+
+const createProjectCard = (project, headingTag = 'h3') => {
+  const copy = t();
+  const data = localize(project);
   const card = document.createElement('article');
   card.className = 'project-card featured-card';
+  if (data.lead) card.classList.add('lead-project');
+
+  if (data.placeholder) {
+    card.classList.add('project-slot');
+    const label = document.createElement('p');
+    label.textContent = copy.vacantSlot;
+    card.appendChild(label);
+    return card;
+  }
 
   const image = document.createElement('img');
-  image.src = `${rootPrefix}${project.img}`;
-  image.alt = `${project.name} 项目封面`;
+  image.src = toRootPath(data.img);
+  image.alt = copy.cover(data.name);
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  const media = document.createElement('div');
+  media.className = 'card-media';
+  media.appendChild(image);
+  if (data.secondary_img) {
+    const inset = document.createElement('img');
+    inset.className = 'card-inset';
+    inset.src = toRootPath(data.secondary_img);
+    inset.alt = isEnPage() ? 'UNDELIVERED prototype: two-role evidence review' : '未达之书原型：双角色证据核对';
+    inset.loading = 'lazy';
+    media.appendChild(inset);
+  }
 
   const category = document.createElement('p');
   category.className = 'eyebrow';
-  category.textContent = project.category;
+  category.textContent = data.category;
 
-  const title = document.createElement('h3');
+  const title = document.createElement(headingTag);
   title.className = 'card-title';
-  title.textContent = project.name;
+  title.textContent = data.name;
 
   const desc = document.createElement('p');
   desc.className = 'card-desc';
-  desc.textContent = project.short_desc;
+  desc.textContent = data.short_desc;
 
   const link = document.createElement('a');
   link.className = 'button ghost compact card-link';
-  if (project.detail === false) {
-    link.href = project.repo || `${rootPrefix}index.html#secondary`;
-    link.textContent = project.repo ? '查看仓库' : '展示条目';
-    if (project.repo) {
+  if (data.detail === false) {
+    link.href = data.repo || toRootPath('index.html#secondary');
+    link.textContent = data.repo ? copy.viewRepo : copy.showcase;
+    if (data.repo) {
       link.target = '_blank';
       link.rel = 'noreferrer';
     }
   } else {
-    link.href = `${rootPrefix}${project.page}`;
-    link.textContent = '查看详情';
+    link.href = toRootPath(data.page + (data.entry_hash ? `#${data.entry_hash}` : ''));
+    link.textContent = data.cta || copy.viewDetail;
   }
 
-  card.append(image, category, title, desc, createTagRow(project.tags), link);
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  body.append(category, title, desc, createTagRow(data.tags), link);
+  card.append(media, body);
+  if (data.demo) {
+    const demo = document.createElement('a');
+    demo.className = 'button ghost compact';
+    demo.target = '_blank';
+    demo.rel = 'noopener noreferrer';
+    updateDemoLink(demo, data.demo, data.demo_label);
+    body.appendChild(demo);
+  }
   return card;
 };
 
 export function renderHomeProjects({ featured = [], secondary = [] }) {
   const featuredContainer = document.getElementById('featured-projects');
   const secondaryContainer = document.getElementById('secondary-projects');
+  const secondarySection = document.getElementById('secondary');
+  if (secondarySection) secondarySection.hidden = secondary.length === 0;
 
   if (featuredContainer) {
     featuredContainer.innerHTML = '';
@@ -60,27 +257,7 @@ export function renderHomeProjects({ featured = [], secondary = [] }) {
 
   if (secondaryContainer) {
     secondaryContainer.innerHTML = '';
-    secondary.forEach((project) => {
-      const item = document.createElement('article');
-      item.className = 'secondary-item';
-
-      const image = document.createElement('img');
-      image.src = project.img;
-      image.alt = `${project.name} 作品缩略图`;
-
-      const body = document.createElement('div');
-      const category = document.createElement('p');
-      category.className = 'eyebrow';
-      category.textContent = project.category;
-      const title = document.createElement('h3');
-      title.textContent = project.name;
-      const desc = document.createElement('p');
-      desc.textContent = project.short_desc;
-      body.append(category, title, desc);
-
-      item.append(image, body);
-      secondaryContainer.appendChild(item);
-    });
+    secondary.forEach((project) => secondaryContainer.appendChild(createProjectCard(project)));
   }
 }
 
@@ -88,11 +265,17 @@ export function renderProjectList(projects) {
   const list = document.getElementById('project-list');
   if (!list) return;
   list.innerHTML = '';
-  projects.forEach((project) => list.appendChild(createProjectCard(project, '../')));
+  // List pages have only an h1 above the cards, so card titles are h2 there.
+  projects.forEach((project) => list.appendChild(createProjectCard(project, 'h2')));
 }
 
 export function renderProjectDetail(project) {
-  if (!project) return;
+  if (!project || project.placeholder || project.detail === false) {
+    renderProjectUnavailable();
+    return;
+  }
+  const copy = t();
+  const data = localize(project);
 
   const els = {
     title: document.getElementById('proj-title'),
@@ -106,46 +289,67 @@ export function renderProjectDetail(project) {
     tags: document.getElementById('proj-tags'),
     view: document.getElementById('btn-view'),
     repo: document.getElementById('btn-repo'),
+    demo: document.getElementById('btn-demo'),
     mediaNote: document.getElementById('media-note')
   };
 
-  document.title = `${project.name} | Richard Wang`;
-  els.title.textContent = project.name;
-  els.category.textContent = project.category;
-  els.short.textContent = project.short_desc;
-  els.desc.textContent = project.full_desc;
-  els.role.textContent = project.role || '项目设计与实现';
-  els.results.textContent = project.results || '作品成果整理中';
-  els.thumb.src = toRootPath(project.img);
-  els.thumb.alt = `${project.name} 项目封面`;
+  document.title = `${data.name} | Richard Wang`;
+  updateProjectMetadata(project, data);
+  document.getElementById('project-detail').classList.remove('is-empty');
+  document.querySelectorAll('.detail-copy-meta, .detail-media, #proj-desc, #proj-tags, #btn-repo')
+    .forEach((el) => { el.hidden = false; });
+  els.title.textContent = data.name;
+  els.category.textContent = data.category;
+  els.short.textContent = data.short_desc;
+  els.desc.textContent = data.full_desc;
+  els.role.textContent = data.role || copy.roleDefault;
+  els.results.textContent = data.results || copy.resultsDefault;
+  els.thumb.src = toRootPath(data.img);
+  els.thumb.alt = copy.cover(data.name);
+  document.getElementById('proj-image-link').href = toRootPath(data.img);
+  document.getElementById('proj-image-link').setAttribute('aria-label', copy.viewImage(data.name));
+  renderProjectGallery(data);
   els.view.href = 'index.html';
-  els.view.textContent = '返回项目列表';
+  els.view.textContent = copy.backToList;
 
-  if (project.repo) {
-    els.repo.href = project.repo;
-    els.repo.removeAttribute('aria-disabled');
-    els.repo.textContent = 'GitHub';
-  } else {
-    els.repo.removeAttribute('href');
-    els.repo.setAttribute('aria-disabled', 'true');
-    els.repo.textContent = 'GitHub 待补充';
-  }
+  updateRepoLink(els.repo, data.repo);
+  updateDemoLink(els.demo, data.demo, data.demo_label);
+  els.repo.hidden = !data.repo;
+  renderCaseStudy(data.id);
 
   els.tags.innerHTML = '';
-  project.tags.forEach((item) => {
+  data.tags.forEach((item) => {
     const tag = document.createElement('span');
     tag.textContent = item;
     els.tags.appendChild(tag);
   });
 
-  if (project.video) {
-    els.video.src = toRootPath(project.video);
+  if (data.video) {
+    els.video.src = toRootPath(data.video);
     els.video.hidden = false;
-    els.mediaNote.textContent = '演示视频可在上方播放。';
+    els.mediaNote.textContent = copy.videoAvailable;
   } else {
     els.video.hidden = true;
-    els.mediaNote.textContent = '该项目暂无视频素材。';
+    els.video.removeAttribute('src');
+    els.mediaNote.textContent = copy.videoMissing;
   }
+  els.mediaNote.hidden = !data.video;
+}
+
+export function renderProjectUnavailable(reason = 'notFound') {
+  const copy = t();
+  const title = reason === 'loadError' ? copy.loadError : copy.notFound;
+  const description = reason === 'loadError' ? copy.loadErrorDesc : copy.notFoundDesc;
+  document.title = `${title} | Richard Wang`;
+  setMeta('description', description);
+  setMeta('robots', 'noindex, follow');
+  document.head.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach((link) => link.remove());
+  document.getElementById('project-detail').classList.add('is-empty');
+  document.getElementById('proj-title').textContent = title;
+  document.getElementById('proj-short').textContent = description;
+  document.getElementById('proj-category').textContent = reason === 'loadError' ? 'Unavailable' : '404';
+  document.querySelectorAll('.detail-copy-meta, .detail-media, #project-gallery, #case-study, #proj-desc, #proj-tags, #btn-repo, #btn-demo')
+    .forEach((el) => { el.hidden = true; });
 }
 
 export function createHomeUi({ onCloseSidebar } = {}) {
@@ -161,45 +365,58 @@ export function createHomeUi({ onCloseSidebar } = {}) {
     role: document.getElementById('sidebar-role'),
     status: document.getElementById('sidebar-status'),
     view: document.getElementById('btn-view'),
-    repo: document.getElementById('btn-repo')
+    repo: document.getElementById('btn-repo'),
+    demo: document.getElementById('btn-demo')
   };
 
+  let lastFocus = null;
+
   const hideSidebar = () => {
-    sidebar?.classList.remove('visible');
-    sidebar?.setAttribute('aria-hidden', 'true');
+    if (!sidebar?.classList.contains('visible')) return;
+    sidebar.classList.remove('visible');
+    sidebar.setAttribute('aria-hidden', 'true');
+    sidebar.setAttribute('inert', '');
+    lastFocus?.focus?.();
+    lastFocus = null;
     onCloseSidebar?.();
   };
 
   const showSidebar = (project) => {
-    fields.category.textContent = project.category;
-    fields.title.textContent = project.name;
-    fields.thumb.src = project.img;
-    fields.thumb.alt = `${project.name} 项目缩略图`;
-    fields.desc.textContent = project.short_desc;
-    fields.role.textContent = project.role || '项目设计与实现';
-    fields.status.textContent = project.featured ? 'Featured Project' : 'Portfolio Item';
-    fields.view.href = project.page || 'projects/index.html';
+    const copy = t();
+    const data = localize(project);
+    if (!sidebar) return;
 
-    if (project.repo) {
-      fields.repo.href = project.repo;
-      fields.repo.removeAttribute('aria-disabled');
-      fields.repo.textContent = 'GitHub';
-    } else {
-      fields.repo.removeAttribute('href');
-      fields.repo.setAttribute('aria-disabled', 'true');
-      fields.repo.textContent = 'GitHub 待补充';
-    }
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    fields.tags.innerHTML = '';
-    fields.tags.appendChild(createTagRow(project.tags));
-    sidebar?.classList.add('visible');
-    sidebar?.setAttribute('aria-hidden', 'false');
+    // Expose the region first: aria-live only announces mutations that happen
+    // while the region is un-hidden, so content is written on the next frame.
+    sidebar.classList.add('visible');
+    sidebar.setAttribute('aria-hidden', 'false');
+    sidebar.removeAttribute('inert');
+    closeButton?.focus();
+
+    requestAnimationFrame(() => {
+      fields.category.textContent = data.category;
+      fields.title.textContent = data.name;
+      fields.thumb.src = toRootPath(data.img);
+      fields.thumb.alt = copy.thumb(data.name);
+      fields.desc.textContent = data.short_desc;
+      fields.role.textContent = data.role || copy.roleDefault;
+      fields.status.textContent = data.featured ? 'Featured Project' : 'Portfolio Item';
+      fields.view.href = toRootPath(data.page || 'projects/index.html');
+
+      updateRepoLink(fields.repo, data.repo);
+      updateDemoLink(fields.demo, data.demo, data.demo_label);
+
+      fields.tags.innerHTML = '';
+      fields.tags.appendChild(createTagRow(data.tags));
+    });
   };
 
   const showTooltip = (project, event) => {
     if (!hoverCard) return;
     hoverCard.hidden = false;
-    hoverCard.textContent = project.name;
+    hoverCard.textContent = localize(project).name;
     hoverCard.style.left = `${event.clientX}px`;
     hoverCard.style.top = `${event.clientY}px`;
   };

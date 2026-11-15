@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Project detail — Richard Wang's portfolio.">
+  <title>Project | Richard Wang</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/cases.css">
+</head>
+<body class="sub-page">
+  <site-header inline></site-header>
+
+  <main id="project-detail" class="detail-layout">
+    <section class="detail-copy">
+      <p id="proj-category" class="eyebrow">Project</p>
+      <h1 id="proj-title">Project Detail</h1>
+      <p id="proj-short" class="lead">Loading project content.</p>
+      <p id="proj-desc"></p>
+
+      <dl class="meta-list detail-copy-meta" hidden>
+        <div>
+          <dt>Work areas</dt>
+          <dd id="proj-role">Design &amp; implementation</dd>
+        </div>
+        <div>
+          <dt>Key Results</dt>
+          <dd id="proj-results">Results coming soon</dd>
+        </div>
+      </dl>
+
+      <div id="proj-tags" class="tag-row"></div>
+      <div class="detail-actions">
+        <a id="btn-view" class="button primary" href="index.html">Back to All Projects</a>
+        <a id="btn-demo" class="button primary" target="_blank" rel="noopener noreferrer" hidden>Live Demo</a>
+        <a id="btn-repo" class="button ghost" target="_blank" rel="noopener noreferrer" hidden>Source link coming soon</a>
+      </div>
+    </section>
+
+    <section class="detail-media" aria-label="Project media preview" hidden>
+      <figure class="detail-cover">
+        <a id="proj-image-link" target="_blank" rel="noopener noreferrer"><img id="proj-thumb" class="detail-thumb" decoding="async" alt=""></a>
+        <figcaption id="cover-caption" hidden></figcaption>
+      </figure>
+      <video id="proj-video" class="detail-video" controls preload="metadata" muted playsinline hidden></video>
+      <p id="media-note" class="media-note">Demo video coming soon.</p>
+    </section>
+    <section id="project-gallery" class="project-gallery" aria-labelledby="gallery-title" hidden>
+      <h2 id="gallery-title">Experiment Figures</h2>
+      <p id="gallery-note" class="media-note"></p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+    <article id="case-study" class="case-study" aria-label="Project case study" hidden></article>
+  </main>
+
+  <script type="module" src="../../js/components/site-header.js"></script>
+  <script type="module" src="../../js/project-detail.js"></script>
+</body>
+</html>

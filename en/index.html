@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Richard Wang's Portfolio — Deep Learning, Reinforcement Learning, HCI, Data Visualization & Game Development.">
+  <title>Richard Wang | Portfolio</title>
+  <!-- SEO hreflang 互链标签，部署后请将 href 替换为实际域名前缀 -->
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="zh-CN" href="../index.html">
+  <link rel="canonical" href="index.html">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cases.css">
+</head>
+<body class="home-page">
+  <main id="home" class="star-shell">
+    <div id="starfield" class="starfield" aria-hidden="true"></div>
+    <site-header></site-header>
+
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <p class="eyebrow">Interactive Portfolio</p>
+      <h1 id="hero-title">Deep Learning · Reinforcement Learning · Interaction Design</h1>
+      <p class="hero-copy">
+        Dual degree in Visual Communication Design × AI at Tongji University. I design participatory narratives, readable data experiences, and model experiments whose evidence can be inspected. <a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape</a> is live — click a star to preview each project.
+      </p>
+      <ul class="hero-points" aria-label="Home Highlights">
+        <li>AI / Deep Learning &amp; Multimodal Models</li>
+        <li>Safe Reinforcement Learning &amp; Control</li>
+        <li>HCI &amp; Brain-Computer Interface Exploration</li>
+        <li>Unity Games &amp; 3D Visualization</li>
+      </ul>
+      <div class="tag-row hero-tags" aria-label="Tech Tags">
+        <span>Python</span>
+        <span>PyTorch</span>
+        <span>Three.js</span>
+        <span>Unity</span>
+        <span>JavaScript</span>
+      </div>
+      <div class="hero-actions" aria-label="Home Actions">
+        <a class="button primary" href="#featured">View Featured Projects</a>
+        <a class="button ghost" href="projects/index.html">All Works</a>
+        <a class="button ghost" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape Live Demo →</a>
+      </div>
+    </section>
+
+    <section id="featured" class="home-section featured-section" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <p class="eyebrow">Featured Projects</p>
+        <h2 id="featured-title">Featured Projects</h2>
+        <p>Three cases explore complex interaction, data narrative and model evaluation: how I frame questions, shape experiences and examine results.</p>
+      </div>
+      <div id="featured-projects" class="project-list featured-list"></div>
+    </section>
+
+    <section id="secondary" class="home-section secondary-section" aria-labelledby="secondary-title" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">More Case Studies</p>
+        <h2 id="secondary-title">More Case Studies</h2>
+        <p>Explore scholarly networks, safe reinforcement learning, signal reports and a generative product. Each case has its own entry point.</p>
+      </div>
+      <div id="secondary-projects" class="secondary-list"></div>
+    </section>
+
+    <section id="exploring" class="home-section exploring-section" aria-labelledby="exploring-title">
+      <div class="section-heading">
+        <p class="eyebrow">Now Exploring</p>
+        <h2 id="exploring-title">Now Exploring</h2>
+        <p>Active directions — projects will enter the portfolio as they mature.</p>
+      </div>
+      <div class="explore-grid">
+        <article>
+          <span>01</span>
+          <h3>Multimodal Deep Learning</h3>
+          <p>Multimodal fusion across medical imaging, text, and numerical data — exploring Transformer architectures and cross-modal representation learning.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Safe Reinforcement Learning</h3>
+          <p>Beyond ShieldRL's action filtering and lookahead supervision: constrained policy optimization and model-based safe RL for autonomous driving and robotic control.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Isaac Lab Robotics</h3>
+          <p>NVIDIA Isaac Sim robot task configuration, sim-to-real training pipelines, and domain randomization strategies.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Brain-Computer Interfaces</h3>
+          <p>Real-time EEG decoding: motor imagery classification, SSVEP, P300 paradigms — DeedScape is the visualization entry point.</p>
+        </article>
+        <article>
+          <span>05</span>
+          <h3>Generative AI × Content Pipelines</h3>
+          <p>3D generation and procedural content generation (PCG) for game assets, digital art, and interactive narrative.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="home-section contact-section" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow">Resume &amp; Contact</p>
+        <h2 id="contact-title">Resume &amp; Contact</h2>
+        <p>View my full resume for education, projects, publications, and internship experience.<br><a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape Live Demo →</a></p>
+      </div>
+      <div class="contact-actions">
+        <a class="button primary" href="resume/index.html">View Resume</a>
+        <a class="button ghost" href="https://github.com/wricd" target="_blank" rel="noopener noreferrer">GitHub @wricd</a>
+        <a class="contact-note" href="mailto:2351908@tongji.edu.cn">Email: 2351908@tongji.edu.cn</a>
+      </div>
+    </section>
+
+    <aside id="project-sidebar" class="project-sidebar" aria-live="polite" aria-hidden="true" aria-label="Project Preview" inert>
+      <button id="sidebar-close" class="icon-button close-button" type="button" aria-label="Close preview">×</button>
+      <img id="sidebar-thumb" class="sidebar-thumb" src="../assets/images/cases/undelivered-river.jpg" alt="">
+      <p id="sidebar-category" class="eyebrow">Project</p>
+      <h2 id="sidebar-title">Pick a Star</h2>
+      <p id="sidebar-desc">Click a project star in the constellation to preview its summary here.</p>
+      <div id="sidebar-tags" class="tag-row"></div>
+      <dl class="meta-list">
+        <div>
+          <dt>Work areas</dt>
+          <dd id="sidebar-role">Implementation &amp; Interaction Design</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd id="sidebar-status">Portfolio Item</dd>
+        </div>
+      </dl>
+      <div class="sidebar-actions">
+        <a id="btn-view" class="button primary full" href="projects/index.html">View Details</a>
+        <a id="btn-demo" class="button primary full" target="_blank" rel="noopener noreferrer" hidden>Live Demo</a>
+        <a id="btn-repo" class="button ghost full" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Source link coming soon</a>
+      </div>
+    </aside>
+
+    <div id="hover-card" class="hover-card" hidden></div>
+    <button id="starfield-toggle" class="starfield-toggle" type="button" aria-pressed="false">Pause animation</button>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <script type="module" src="../js/components/site-header.js"></script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

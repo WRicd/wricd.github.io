@@ -3,27 +3,158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Richard Wang 的简历页面。">
+  <meta name="description" content="Richard Wang 的个人简历 - 视觉传达设计 & 人工智能双学位，专注深度学习、强化学习、三维交互与可视化设计。">
   <title>简历 | Richard Wang</title>
+  <!-- SEO hreflang 互链标签，部署后请将 href 替换为实际域名前缀 -->
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="alternate" hreflang="en" href="../en/resume/index.html">
+  <link rel="canonical" href="index.html">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body class="sub-page">
   <site-header inline></site-header>
 
   <main class="page-wrap narrow">
-    <section class="page-heading">
-      <p class="eyebrow">Resume</p>
-      <h1>简历占位页</h1>
-      <p>这里可以放 PDF 下载、经历时间线、技能列表和联系方式。当前先保留为 GitHub Pages 可访问的页面入口。</p>
-    </section>
+    <div class="resume-container">
 
-    <section class="timeline">
-      <article>
-        <span>Now</span>
-        <h2>Portfolio Prototype</h2>
-        <p>个人主页、项目星群入口、列表页和详情模板已接入同一份项目数据，并完成模块化重构。</p>
-      </article>
-    </section>
+      <!-- 个人基本信息 -->
+      <section class="resume-header">
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h1>Richard Wang</h1>
+        <p class="resume-role">视觉传达设计 & 人工智能 双学位学生</p>
+        <p class="resume-interests">
+          <strong>研究兴趣：</strong>深度学习与多模态计算 · 安全强化学习 · 人机交互与脑机接口 · 游戏 AI 与智能体
+        </p>
+        <div class="resume-contact-info">
+          <span>GitHub: <a href="https://github.com/wricd" target="_blank" rel="noopener noreferrer">github.com/wricd</a></span>
+          <span>·</span>
+          <span>Email: <a href="mailto:3156210883@qq.com">3156210883@qq.com</a></span>
+          <span>·</span>
+          <span>地区: 上海</span>
+        </div>
+      </section>
+
+      <!-- 教育背景 -->
+      <section class="resume-section">
+        <h2>教育背景 (Education)</h2>
+        <div class="resume-card">
+          <h3>
+            <span>同济大学</span>
+            <span class="date">2023.09 - 2027.06（预计）</span>
+          </h3>
+          <p class="subtitle">视觉传达设计 & 人工智能 双学士学位</p>
+          <p>
+            <strong>主修课程：</strong>机器学习、图像处理与机器视觉、大数据与数据工程、最优化原理与方法、数字游戏设计与开发、信息可视化。
+          </p>
+          <p>
+            <strong>学业表现：</strong>GPA 4.4 / 5.0 (专业前 21%)
+          </p>
+        </div>
+      </section>
+
+      <!-- 科研与项目经历 -->
+      <section class="resume-section">
+        <h2>科研与项目经历 (Projects)</h2>
+
+
+        <div class="resume-card">
+          <h3>
+            <span>学术蒲公英田 (Dandelion)</span>
+            <span class="date">2025.09 - 2026.05</span>
+          </h3>
+          <p class="subtitle">合作开发 · React / Three.js / Flask / MySQL / WebGL</p>
+          <p>
+            <strong>项目描述：</strong>针对高校学术成果与学者合作关系网络，开发了一个集检索、分析与 3D 可视化于一体的数据图谱交互系统。
+          </p>
+          <p>
+            <strong>核心实现：</strong>前端基于 Three.js WebGL 实现了高并发节点与边的 3D 力导向图渲染，在设计层面进行了视觉传达层级优化，消除海量关系网的信息过载；后端使用 Python Flask 构建从底层数据清洗、挖掘到关系网络提取的 API 服务。
+          </p>
+          <p>
+            <strong>成果表现：</strong>实现了流畅的网页端海量节点三维交互体验，提供高维关系分析检索支持。
+          </p>
+          <a class="button ghost compact" href="../projects/template.html?id=academic-dandelion">查看项目详情</a>
+        </div>
+
+        <div class="resume-card">
+          <h3>
+            <span>安全强化学习实验 (ShieldRL)</span>
+            <span class="date">2026.03 - 2026.05</span>
+          </h3>
+          <p class="subtitle">独立开发 · Reinforcement Learning / Control Theory / Python</p>
+          <p>
+            <strong>项目描述：</strong>针对智能决策控制场景的安全约束痛点（Safe/Constrained RL），验证限制边界的物理动作控制机制。
+          </p>
+          <p>
+            <strong>核心实现：</strong>在简化驾驶、网格寻路和水箱控制模拟环境中，比较单步检查、有限步前瞻与神经网络监督器的动作过滤效果，记录奖励、安全事件和干预次数。该工程复现采用近似监督器，驾驶实验中仍有非零碰撞，不提供形式化安全保证。
+          </p>
+          <a class="button ghost compact" href="../projects/template.html?id=shield-rl">查看项目详情</a>
+        </div>
+
+        <div class="resume-card">
+          <h3>
+            <span>数字游戏设计“残响” (Aftermath)</span>
+            <span class="date">2025.09 - 2026.01</span>
+          </h3>
+          <p class="subtitle">合作开发 (核心代码) · Unity / C# / Physics Engine</p>
+          <p>
+            <strong>项目描述：</strong>一款以引力异常为叙事主题的 2.5D 横版动作解谜科普游戏。
+          </p>
+          <p>
+            <strong>核心实现：</strong>独立开发了引力异常波动机制与物理碰撞触发逻辑。设计并实现了关卡剧情事件管理系统以及用于量子幽灵避障谜题关卡的代码逻辑。
+          </p>
+          <a class="button ghost compact" href="../projects/template.html?id=unity-game">查看项目详情</a>
+        </div>
+
+
+        <div class="resume-card">
+          <h3>
+            <span>交互设计与可视化 (DeedScape)</span>
+            <span class="date">2025.11 - 2026.01</span>
+          </h3>
+          <p class="subtitle">独立开发 · Three.js / WebGL / CSS3</p>
+          <p>
+            <strong>项目描述：</strong>将 464 份源梦境报告组织为可阅读的梦境档案，以六章滚动序章、人工编排的三维星系、报告阅读器与清晨尾声连接阅读路径，并说明脑电关联缺失或存在歧义时的处理边界。
+          </p>
+          <p>
+            <strong>在线访问：</strong><a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">https://wric.dpdns.org/</a>
+          </p>
+          <a class="button ghost compact" href="../projects/template.html?id=deed-visualization">查看项目详情</a>
+        </div>
+      </section>
+
+      <!-- 实习经历 -->
+      <section class="resume-section">
+        <h2>实习经历 (Internship)</h2>
+
+        <div class="resume-card">
+          <h3>
+            <span>施耐德电气（上海）有限公司</span>
+            <span class="date">2025.07 - 2025.08</span>
+          </h3>
+          <p class="subtitle">实习生 · 工业控制与信息融合</p>
+          <p>参与控制系统仿真设计、信号估计与信息融合工作，协助在硬件终端测试、部署与验证控制算法。</p>
+        </div>
+
+        <div class="resume-card">
+          <h3>
+            <span>康道（青岛）医疗科技有限公司</span>
+            <span class="date">2026.01 - 2026.02</span>
+          </h3>
+          <p class="subtitle">实习生 · 医疗康复设备与人机交互</p>
+          <p>参与步态训练、3D 上肢康复训练及多关节康复训练与评估系统的开发，负责主/从端软件及医疗端数据可视化平台的研发工作。</p>
+        </div>
+
+        <div class="resume-card">
+          <h3>
+            <span>杭州质子科技有限公司</span>
+            <span class="date">2025.01 - 2025.02</span>
+          </h3>
+          <p class="subtitle">实习生 · AI+ECG 医疗辅助诊断</p>
+          <p>参与多导联 ECG 贴片、多生命体征贴片及 AI+ECG 智能诊断芯片的软硬件测试与验证工作。</p>
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <script type="module" src="../js/components/site-header.js"></script>

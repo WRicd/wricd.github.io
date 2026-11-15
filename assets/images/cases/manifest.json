@@ -1,0 +1,73 @@
+[
+  {
+    "file": "undelivered-river.jpg",
+    "source": "Undelivered/prototype/assets/field/postal-clock.jpg",
+    "sha256": "cb2ad55883831cea1b6461e6302122a175cab3373703508b9eb400c7698950d7"
+  },
+  {
+    "file": "undelivered-clearance.jpg",
+    "source": "Undelivered/prototype/assets/field/clearance.jpg",
+    "sha256": "43dfbbf1e6770339adc5440d87564978f04c3c517a60e02a16015d1aec0dac1d"
+  },
+  {
+    "file": "undelivered-desk.png",
+    "source": "Undelivered/output/prototype-preview/p03-evidence-desk.png",
+    "sha256": "38e7c5a67c5cd88914fdd7d019afe62f4935e8d8cec70059e370a64ffefebbfe"
+  },
+  {
+    "file": "undelivered-history.png",
+    "source": "Undelivered/output/prototype-preview/causal-history.png",
+    "sha256": "d80a17285837092b293762ff5c53e5a089f260687800a7da06f8051f7d175a94"
+  },
+  {
+    "file": "deedscape-prelude.png",
+    "source": "DeedScape/docs/previews/continuous-narrative-desktop.png",
+    "sha256": "5efebf5e4ffc21b53f3619ccdcbacee6830a7632e3e85b74471da3c1ea00db7b"
+  },
+  {
+    "file": "deedscape-reader.png",
+    "source": "DeedScape/docs/previews/soft-light-reader-desktop.png",
+    "sha256": "31281e92aa28c202c3261233f12469b71bd9ae45ff8a182d46befc9a11788c35"
+  },
+  {
+    "file": "deedscape-ending.png",
+    "source": "DeedScape/docs/previews/ending-final-desktop.png",
+    "sha256": "d4053cc207f29b2612c8c8a74dc9f0158390d437d353e516712f7bcd6da5f231"
+  },
+  {
+    "file": "ad-ablation.png",
+    "source": "AD-TabFusion/outputs/phase_d/figures/transition_ablation.png",
+    "sha256": "80aff8c077bcdb4306259eb2ba6efb29725f5ae994d6836b9de61217a61793b0"
+  },
+  {
+    "file": "ad-coverage.png",
+    "source": "AD-TabFusion/outputs/phase_d/figures/risk_coverage_curve.png",
+    "sha256": "23502ce1b72faf0aee5bc8f83e74c89269d83ba16206fc77c3e304307ab3e865"
+  },
+  {
+    "file": "ad-horizons.png",
+    "source": "AD-TabFusion/outputs/phase_d/figures/mci_risk_by_horizon.png",
+    "sha256": "7f2c9a091f2e53cd31dc481da5ab3b7689449f5ce6583d2df5a1331c5ba28e1a"
+  },
+  {
+    "file": "shield-fidelity.png",
+    "source": "ShieldRL/analysis/r1_fidelity_scatter.png",
+    "sha256": "98ceaf2326f0c0a3772b610822710a91c0865bd40c9dd29b24aa982d09a5caa2"
+  },
+  {
+    "file": "ts2r-signal.png",
+    "source": "TS2R/results/figures/b0005_voltage_temperature.png",
+    "sha256": "3cd7be5a32a1bdcc6b3697286523f0f7c786d05e841ed1567a22b43fde0ca244"
+  },
+  {
+    "file": "ts2r-cross-battery.png",
+    "source": "TS2R/results/figures/horizon_f1_comparison.png",
+    "sha256": "0a8e869edc7e92e122dce2cb1a43e3eec7b7612c2cfe20ab1730ff05e8c8ee4c"
+  },
+  {
+    "file": "vidi-01.svg, vidi-02.svg, vidi-03.svg",
+    "source": "Vidi/src-tauri/src/badge.rs",
+    "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
+    "method": "Original Rust generator; serde annotations omitted for standalone compilation. SVG fit and polygons follow BadgeMark. Fixed timestamp 1794441600000; classic/court. Synthetic example metrics, not personal training records."
+  }
+]

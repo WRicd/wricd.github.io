@@ -6,6 +6,7 @@
   <meta name="description" content="Richard Wang 的项目详情。">
   <title>项目详情 | Richard Wang</title>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cases.css">
 </head>
 <body class="sub-page">
   <site-header inline></site-header>
@@ -17,9 +18,9 @@
       <p id="proj-short" class="lead">正在加载项目内容。</p>
       <p id="proj-desc"></p>
 
-      <dl class="meta-list detail-copy-meta">
+      <dl class="meta-list detail-copy-meta" hidden>
         <div>
-          <dt>我的职责</dt>
+          <dt>工作内容</dt>
           <dd id="proj-role">项目设计与实现</dd>
         </div>
         <div>
@@ -31,31 +32,28 @@
       <div id="proj-tags" class="tag-row"></div>
       <div class="detail-actions">
         <a id="btn-view" class="button primary" href="index.html">返回项目列表</a>
-        <a id="btn-repo" class="button ghost" href="https://github.com/wricd" target="_blank" rel="noreferrer">GitHub</a>
+        <a id="btn-demo" class="button primary" target="_blank" rel="noopener noreferrer" hidden>在线演示</a>
+        <a id="btn-repo" class="button ghost" target="_blank" rel="noopener noreferrer" hidden>源码链接待补充</a>
       </div>
     </section>
 
-    <section class="detail-media" aria-label="项目媒体预览">
-      <img id="proj-thumb" class="detail-thumb" src="../assets/images/unity_game_cover.png" alt="">
-      <video id="proj-video" class="detail-video" controls muted playsinline hidden></video>
+    <section class="detail-media" aria-label="项目媒体预览" hidden>
+      <figure class="detail-cover">
+        <a id="proj-image-link" target="_blank" rel="noopener noreferrer"><img id="proj-thumb" class="detail-thumb" decoding="async" alt=""></a>
+        <figcaption id="cover-caption" hidden></figcaption>
+      </figure>
+      <video id="proj-video" class="detail-video" controls preload="metadata" muted playsinline hidden></video>
       <p id="media-note" class="media-note">演示视频素材待补充。</p>
     </section>
+    <section id="project-gallery" class="project-gallery" aria-labelledby="gallery-title" hidden>
+      <h2 id="gallery-title">实验图表</h2>
+      <p id="gallery-note" class="media-note"></p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+    <article id="case-study" class="case-study" aria-label="项目案例" hidden></article>
   </main>
 
   <script type="module" src="../js/components/site-header.js"></script>
-  <script type="module">
-    import { getFeaturedProjects, getProjectById } from '../js/core/dataService.js';
-    import { renderProjectDetail } from '../js/core/ui.js';
-
-    const projectId = new URLSearchParams(window.location.search).get('id');
-
-    Promise.all([getProjectById(projectId), getFeaturedProjects()])
-      .then(([project, featured]) => renderProjectDetail(project || featured[0]))
-      .catch((error) => {
-        console.error(error);
-        document.getElementById('proj-title').textContent = '项目数据暂时无法加载';
-        document.getElementById('proj-short').textContent = '请返回项目列表稍后再试。';
-      });
-  </script>
+  <script type="module" src="../js/project-detail.js"></script>
 </body>
 </html>
