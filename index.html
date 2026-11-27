@@ -3,12 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Richard Wang 的个人作品集 — 深度学习、强化学习、人机交互、数据可视化与游戏开发。">
-  <title>Richard Wang | 个人主页</title>
-  <!-- SEO hreflang 互链标签，部署后请将 href 替换为实际域名前缀 -->
-  <link rel="alternate" hreflang="zh-CN" href="index.html">
-  <link rel="alternate" hreflang="en" href="en/index.html">
-  <link rel="canonical" href="index.html">
+  <title>王彦宸 Richard Wang | 作品集</title>
+  <meta name="description" content="王彦宸 Richard Wang，同济大学视觉传达设计 × 人工智能双学位（2027 届）。安全强化学习、可信的机器学习评估、游戏与交互叙事作品集。">
+  <link rel="canonical" href="https://wricd.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Richard Wang">
+  <meta property="og:title" content="王彦宸 Richard Wang | 作品集">
+  <meta property="og:description" content="让模型实验可以被阅读，也可以被检验。安全强化学习 · 可信的机器学习评估 · 游戏与交互叙事。">
+  <meta property="og:url" content="https://wricd.github.io/">
+  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "王彦宸",
+    "alternateName": ["Richard Wang", "Yanchen Wang"],
+    "url": "https://wricd.github.io/",
+    "email": "mailto:2351908@tongji.edu.cn",
+    "image": "https://wricd.github.io/assets/icons/apple-touch-icon.png",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "同济大学 Tongji University" },
+    "knowsAbout": ["Safe Reinforcement Learning", "Machine Learning Evaluation", "Game Design", "Interactive Narrative", "Data Visualization"],
+    "sameAs": ["https://github.com/wricd"]
+  }
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/cases.css">
 </head>
@@ -18,100 +46,95 @@
     <site-header></site-header>
 
     <section class="hero-panel" aria-labelledby="hero-title">
-      <p class="eyebrow">Interactive Portfolio</p>
-      <h1 id="hero-title">深度学习 · 强化学习 · 交互设计</h1>
+      <p class="eyebrow">Portfolio · 2027 届</p>
+      <h1 id="hero-title">王彦宸<span class="hero-name-alt">Richard Wang</span></h1>
+      <p class="hero-thesis">让模型实验可以被阅读，也可以被检验。</p>
       <p class="hero-copy">
-        同济大学视觉传达设计 × 人工智能双学位。我设计可以参与的叙事、可以阅读的数据作品，以及可以回查依据的模型实验。<a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape 梦境档案</a> 已上线，点击亮星预览项目详情。
+        同济大学视觉传达设计 × 人工智能双学位（2027 届）。研究兴趣：安全强化学习 · 可信的机器学习评估 · 游戏与交互叙事。
       </p>
-      <ul class="hero-points" aria-label="主页亮点">
-        <li>AI / 深度学习与多模态模型</li>
-        <li>安全强化学习与智能控制</li>
-        <li>人机交互与脑机接口探索</li>
-        <li>Unity 游戏与 3D 可视化开发</li>
-      </ul>
       <div class="tag-row hero-tags" aria-label="技术标签">
         <span>Python</span>
         <span>PyTorch</span>
+        <span>Unity / C#</span>
         <span>Three.js</span>
-        <span>Unity</span>
-        <span>JavaScript</span>
       </div>
       <div class="hero-actions" aria-label="主页操作">
-        <a class="button primary" href="#featured">查看精选项目</a>
-        <a class="button ghost" href="projects/index.html">全部作品</a>
-        <a class="button ghost" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape 在线演示 →</a>
+        <a class="button primary" href="#research">查看作品</a>
+        <a class="button ghost" href="resume/index.html">简历</a>
       </div>
+      <div id="star-links" class="star-links" aria-label="项目星快速预览" hidden></div>
     </section>
 
-    <section id="featured" class="home-section featured-section" aria-labelledby="featured-title">
+    <section id="research" class="home-section featured-section" aria-labelledby="research-title">
       <div class="section-heading">
-        <p class="eyebrow">Featured Projects</p>
-        <h2 id="featured-title">精选项目</h2>
-        <p>从复杂交互、数据叙事到模型验证，三个案例呈现我如何提出问题、组织体验与检查结果。</p>
+        <p class="eyebrow">Research &amp; Algorithms</p>
+        <h2 id="research-title">研究与算法</h2>
+        <p>从验证设计到安全约束：让模型结果经得起追问。</p>
       </div>
-      <div id="featured-projects" class="project-list featured-list"></div>
+      <div class="project-list featured-list" data-group="research"></div>
     </section>
 
-    <section id="secondary" class="home-section secondary-section" aria-labelledby="secondary-title" hidden>
+    <section id="play" class="home-section featured-section" aria-labelledby="play-title">
       <div class="section-heading">
-        <p class="eyebrow">More Case Studies</p>
-        <h2 id="secondary-title">更多案例</h2>
-        <p>继续探索学术图谱、安全强化学习、信号报告与生成式产品。每个案例都有独立的浏览入口。</p>
+        <p class="eyebrow">Games &amp; Interactive Narrative</p>
+        <h2 id="play-title">游戏与交互叙事</h2>
+        <p>让玩家参与调查、阅读与判断的体验设计。</p>
       </div>
-      <div id="secondary-projects" class="secondary-list"></div>
+      <div class="project-list featured-list" data-group="play"></div>
+    </section>
+
+    <section id="build" class="home-section featured-section" aria-labelledby="build-title">
+      <div class="section-heading">
+        <p class="eyebrow">Engineering &amp; Visualization</p>
+        <h2 id="build-title">工程与可视化</h2>
+        <p>把复杂数据做成可以浏览、可以收藏的界面。</p>
+      </div>
+      <div class="project-list featured-list" data-group="build"></div>
     </section>
 
     <section id="exploring" class="home-section exploring-section" aria-labelledby="exploring-title">
       <div class="section-heading">
-        <p class="eyebrow">Now Exploring</p>
-        <h2 id="exploring-title">现在探索</h2>
-        <p>正在推进的方向，项目将陆续进入作品集。</p>
+        <p class="eyebrow">Next</p>
+        <h2 id="exploring-title">接下来想深入的方向</h2>
+        <p>三个方向，都从已有作品出发。</p>
       </div>
       <div class="explore-grid">
         <article>
           <span>01</span>
-          <h3>多模态深度学习</h3>
-          <p>医学影像、文本与数值数据的多模态融合与对齐——探索 Transformer 架构与跨模态表征学习。</p>
+          <h3>安全强化学习</h3>
+          <p>从 ShieldRL 的动作过滤与保真度审计出发，研究约束策略优化，以及学习式安全监督器在什么条件下可信。</p>
         </article>
         <article>
           <span>02</span>
-          <h3>安全强化学习</h3>
-          <p>从 ShieldRL 的动作过滤与前瞻监督器出发，探索约束策略优化与基于模型的 safe RL 方法，目标场景包括自动驾驶与机器人控制。</p>
+          <h3>游戏 AI 与智能体</h3>
+          <p>把强化学习带进游戏：智能体行为、玩家建模与可解释的决策，连接我的算法与游戏两条线。</p>
         </article>
         <article>
           <span>03</span>
-          <h3>Isaac Lab 机器人仿真</h3>
-          <p>基于 NVIDIA Isaac Sim 的机器人任务配置、sim-to-real 训练管线与域随机化策略。</p>
-        </article>
-        <article>
-          <span>04</span>
-          <h3>脑机接口</h3>
-          <p>EEG 信号处理与实时解码：运动想象分类、SSVEP 频率识别、P300 范式——DeedScape 是可视化侧的起点。</p>
-        </article>
-        <article>
-          <span>05</span>
-          <h3>生成式 AI × 资产管线</h3>
-          <p>探索 3D 生成与程序化内容生成（PCG）在游戏资产、数字艺术与交互叙事中的应用。</p>
+          <h3>可信的模型评估</h3>
+          <p>延续 AD-TabFusion 与 TS2R 的验证方法：时间划分、泄漏审计与选择性预测，并扩展到多模态数据。</p>
         </article>
       </div>
     </section>
 
     <section id="contact" class="home-section contact-section" aria-labelledby="contact-title">
       <div>
-        <p class="eyebrow">Resume & Contact</p>
+        <p class="eyebrow">Resume &amp; Contact</p>
         <h2 id="contact-title">简历与联系方式</h2>
-        <p>查看完整简历，了解教育背景、项目经历、学术成果与实习经历。<br><a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape 在线演示 →</a></p>
+        <p>2027 年 6 月毕业，欢迎交流博士项目，以及算法、游戏相关岗位。</p>
       </div>
       <div class="contact-actions">
-        <a class="button primary" href="resume/index.html">查看简历页</a>
+        <a class="button primary" href="resume/index.html">查看简历</a>
         <a class="button ghost" href="https://github.com/wricd" target="_blank" rel="noopener noreferrer">GitHub @wricd</a>
-        <a class="contact-note" href="mailto:3156210883@qq.com">Email: 3156210883@qq.com</a>
+        <a class="contact-note" href="mailto:2351908@tongji.edu.cn">Email: 2351908@tongji.edu.cn</a>
       </div>
     </section>
 
+    <site-footer></site-footer>
+
     <aside id="project-sidebar" class="project-sidebar" aria-live="polite" aria-hidden="true" aria-label="项目预览" inert>
       <button id="sidebar-close" class="icon-button close-button" type="button" aria-label="关闭项目预览">×</button>
-      <img id="sidebar-thumb" class="sidebar-thumb" src="assets/images/cases/undelivered-river.jpg" alt="">
+      <img id="sidebar-thumb" class="sidebar-thumb" alt="">
       <p id="sidebar-category" class="eyebrow">Project</p>
       <h2 id="sidebar-title">选择一颗星</h2>
       <p id="sidebar-desc">点击星群中的项目星点，在这里预览项目摘要。</p>
@@ -122,8 +145,8 @@
           <dd id="sidebar-role">项目实现与交互设计</dd>
         </div>
         <div>
-          <dt>项目状态</dt>
-          <dd id="sidebar-status">Portfolio Item</dd>
+          <dt>方向</dt>
+          <dd id="sidebar-status"></dd>
         </div>
       </dl>
       <div class="sidebar-actions">
@@ -137,7 +160,7 @@
     <button id="starfield-toggle" class="starfield-toggle" type="button" aria-pressed="false">暂停动画</button>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <script src="vendor/three.min.js"></script>
   <script type="module" src="js/components/site-header.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>

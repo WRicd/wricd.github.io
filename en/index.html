@@ -3,12 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Richard Wang's Portfolio — Deep Learning, Reinforcement Learning, HCI, Data Visualization & Game Development.">
-  <title>Richard Wang | Portfolio</title>
-  <!-- SEO hreflang 互链标签，部署后请将 href 替换为实际域名前缀 -->
-  <link rel="alternate" hreflang="en" href="index.html">
-  <link rel="alternate" hreflang="zh-CN" href="../index.html">
-  <link rel="canonical" href="index.html">
+  <title>Richard Wang (Yanchen Wang) | Portfolio</title>
+  <meta name="description" content="Richard (Yanchen) Wang — Visual Communication Design × AI dual degree at Tongji University, Class of 2027. Safe reinforcement learning, trustworthy ML evaluation, games and interactive narrative.">
+  <link rel="canonical" href="https://wricd.github.io/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#101010">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Richard Wang">
+  <meta property="og:title" content="Richard Wang (Yanchen Wang) | Portfolio">
+  <meta property="og:description" content="Making model experiments readable — and verifiable. Safe RL · trustworthy ML evaluation · games and interactive narrative.">
+  <meta property="og:url" content="https://wricd.github.io/en/">
+  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yanchen Wang",
+    "alternateName": ["Richard Wang", "王彦宸"],
+    "url": "https://wricd.github.io/en/",
+    "email": "mailto:2351908@tongji.edu.cn",
+    "image": "https://wricd.github.io/assets/icons/apple-touch-icon.png",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tongji University" },
+    "knowsAbout": ["Safe Reinforcement Learning", "Machine Learning Evaluation", "Game Design", "Interactive Narrative", "Data Visualization"],
+    "sameAs": ["https://github.com/wricd"]
+  }
+  </script>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/cases.css">
 </head>
@@ -18,80 +46,73 @@
     <site-header></site-header>
 
     <section class="hero-panel" aria-labelledby="hero-title">
-      <p class="eyebrow">Interactive Portfolio</p>
-      <h1 id="hero-title">Deep Learning · Reinforcement Learning · Interaction Design</h1>
+      <p class="eyebrow">Portfolio · Class of 2027</p>
+      <h1 id="hero-title">Richard Wang<span class="hero-name-alt">Yanchen Wang · 王彦宸</span></h1>
+      <p class="hero-thesis">Making model experiments readable — and verifiable.</p>
       <p class="hero-copy">
-        Dual degree in Visual Communication Design × AI at Tongji University. I design participatory narratives, readable data experiences, and model experiments whose evidence can be inspected. <a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape</a> is live — click a star to preview each project.
+        Dual degree in Visual Communication Design × AI at Tongji University (Class of 2027). Research interests: safe reinforcement learning · trustworthy ML evaluation · games and interactive narrative.
       </p>
-      <ul class="hero-points" aria-label="Home Highlights">
-        <li>AI / Deep Learning &amp; Multimodal Models</li>
-        <li>Safe Reinforcement Learning &amp; Control</li>
-        <li>HCI &amp; Brain-Computer Interface Exploration</li>
-        <li>Unity Games &amp; 3D Visualization</li>
-      </ul>
-      <div class="tag-row hero-tags" aria-label="Tech Tags">
+      <div class="tag-row hero-tags" aria-label="Tech tags">
         <span>Python</span>
         <span>PyTorch</span>
+        <span>Unity / C#</span>
         <span>Three.js</span>
-        <span>Unity</span>
-        <span>JavaScript</span>
       </div>
-      <div class="hero-actions" aria-label="Home Actions">
-        <a class="button primary" href="#featured">View Featured Projects</a>
-        <a class="button ghost" href="projects/index.html">All Works</a>
-        <a class="button ghost" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape Live Demo →</a>
+      <div class="hero-actions" aria-label="Home actions">
+        <a class="button primary" href="#research">View Work</a>
+        <a class="button ghost" href="resume/index.html">Resume</a>
       </div>
+      <div id="star-links" class="star-links" aria-label="Quick star previews" hidden></div>
     </section>
 
-    <section id="featured" class="home-section featured-section" aria-labelledby="featured-title">
+    <section id="research" class="home-section featured-section" aria-labelledby="research-title">
       <div class="section-heading">
-        <p class="eyebrow">Featured Projects</p>
-        <h2 id="featured-title">Featured Projects</h2>
-        <p>Three cases explore complex interaction, data narrative and model evaluation: how I frame questions, shape experiences and examine results.</p>
+        <p class="eyebrow">Research &amp; Algorithms</p>
+        <h2 id="research-title">Research &amp; Algorithms</h2>
+        <p>From evaluation design to safety constraints: results that hold up to questioning.</p>
       </div>
-      <div id="featured-projects" class="project-list featured-list"></div>
+      <div class="project-list featured-list" data-group="research"></div>
     </section>
 
-    <section id="secondary" class="home-section secondary-section" aria-labelledby="secondary-title" hidden>
+    <section id="play" class="home-section featured-section" aria-labelledby="play-title">
       <div class="section-heading">
-        <p class="eyebrow">More Case Studies</p>
-        <h2 id="secondary-title">More Case Studies</h2>
-        <p>Explore scholarly networks, safe reinforcement learning, signal reports and a generative product. Each case has its own entry point.</p>
+        <p class="eyebrow">Games &amp; Interactive Narrative</p>
+        <h2 id="play-title">Games &amp; Interactive Narrative</h2>
+        <p>Experiences in which players investigate, read and decide.</p>
       </div>
-      <div id="secondary-projects" class="secondary-list"></div>
+      <div class="project-list featured-list" data-group="play"></div>
+    </section>
+
+    <section id="build" class="home-section featured-section" aria-labelledby="build-title">
+      <div class="section-heading">
+        <p class="eyebrow">Engineering &amp; Visualization</p>
+        <h2 id="build-title">Engineering &amp; Visualization</h2>
+        <p>Interfaces that make complex data browsable — and collectible.</p>
+      </div>
+      <div class="project-list featured-list" data-group="build"></div>
     </section>
 
     <section id="exploring" class="home-section exploring-section" aria-labelledby="exploring-title">
       <div class="section-heading">
-        <p class="eyebrow">Now Exploring</p>
-        <h2 id="exploring-title">Now Exploring</h2>
-        <p>Active directions — projects will enter the portfolio as they mature.</p>
+        <p class="eyebrow">Next</p>
+        <h2 id="exploring-title">Where I Want to Go Deeper</h2>
+        <p>Three directions, each growing out of existing work.</p>
       </div>
       <div class="explore-grid">
         <article>
           <span>01</span>
-          <h3>Multimodal Deep Learning</h3>
-          <p>Multimodal fusion across medical imaging, text, and numerical data — exploring Transformer architectures and cross-modal representation learning.</p>
+          <h3>Safe Reinforcement Learning</h3>
+          <p>Building on ShieldRL's action filtering and fidelity audits: constrained policy optimization, and when learned safety supervisors can be trusted.</p>
         </article>
         <article>
           <span>02</span>
-          <h3>Safe Reinforcement Learning</h3>
-          <p>Beyond ShieldRL's action filtering and lookahead supervision: constrained policy optimization and model-based safe RL for autonomous driving and robotic control.</p>
+          <h3>Game AI &amp; Agents</h3>
+          <p>Bringing RL into games: agent behaviour, player modelling and interpretable decisions — the bridge between my algorithm and game work.</p>
         </article>
         <article>
           <span>03</span>
-          <h3>Isaac Lab Robotics</h3>
-          <p>NVIDIA Isaac Sim robot task configuration, sim-to-real training pipelines, and domain randomization strategies.</p>
-        </article>
-        <article>
-          <span>04</span>
-          <h3>Brain-Computer Interfaces</h3>
-          <p>Real-time EEG decoding: motor imagery classification, SSVEP, P300 paradigms — DeedScape is the visualization entry point.</p>
-        </article>
-        <article>
-          <span>05</span>
-          <h3>Generative AI × Content Pipelines</h3>
-          <p>3D generation and procedural content generation (PCG) for game assets, digital art, and interactive narrative.</p>
+          <h3>Trustworthy Model Evaluation</h3>
+          <p>Extending the methods behind AD-TabFusion and TS2R — temporal splits, leakage audits, selective prediction — to multimodal data.</p>
         </article>
       </div>
     </section>
@@ -100,7 +121,7 @@
       <div>
         <p class="eyebrow">Resume &amp; Contact</p>
         <h2 id="contact-title">Resume &amp; Contact</h2>
-        <p>View my full resume for education, projects, publications, and internship experience.<br><a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape Live Demo →</a></p>
+        <p>Graduating in June 2027. Open to PhD programmes and to algorithm and game development roles.</p>
       </div>
       <div class="contact-actions">
         <a class="button primary" href="resume/index.html">View Resume</a>
@@ -109,9 +130,11 @@
       </div>
     </section>
 
+    <site-footer></site-footer>
+
     <aside id="project-sidebar" class="project-sidebar" aria-live="polite" aria-hidden="true" aria-label="Project Preview" inert>
       <button id="sidebar-close" class="icon-button close-button" type="button" aria-label="Close preview">×</button>
-      <img id="sidebar-thumb" class="sidebar-thumb" src="../assets/images/cases/undelivered-river.jpg" alt="">
+      <img id="sidebar-thumb" class="sidebar-thumb" alt="">
       <p id="sidebar-category" class="eyebrow">Project</p>
       <h2 id="sidebar-title">Pick a Star</h2>
       <p id="sidebar-desc">Click a project star in the constellation to preview its summary here.</p>
@@ -122,8 +145,8 @@
           <dd id="sidebar-role">Implementation &amp; Interaction Design</dd>
         </div>
         <div>
-          <dt>Status</dt>
-          <dd id="sidebar-status">Portfolio Item</dd>
+          <dt>Track</dt>
+          <dd id="sidebar-status"></dd>
         </div>
       </dl>
       <div class="sidebar-actions">
@@ -137,7 +160,7 @@
     <button id="starfield-toggle" class="starfield-toggle" type="button" aria-pressed="false">Pause animation</button>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <script src="../vendor/three.min.js"></script>
   <script type="module" src="../js/components/site-header.js"></script>
   <script type="module" src="../js/main.js"></script>
 </body>

@@ -6,8 +6,7 @@
 项目方面，我自己用NumPy从零搭建了一个医学深度学习框架叫MedMLP，在BloodMNIST数据集上达到了不错的准确率。我还做了一个
 安全强化学习的项目叫ShieldRL，用在自动驾驶和导航场景里。另外，我参与开发了Academic
 Dandelion，一个学术文献的3D可视化平台。游戏方面，我开发了2.5D解谜游戏"Aftermath"，还有雕花蜜饯非遗的小程序和脑电数据交互展览。
-实习的话，我在施耐德电气做过工业控制，在康到医疗做过康复HCI系统，还在稚子科技测过AI心电图芯片。
-我还撰写了两篇预印本论文，一篇关于量化金融，一篇关于数字游戏。
+实习的话，我在施耐德电气做过工业控制，在康道医疗做过康复HCI系统，还在质子科技测过AI心电图芯片。
 
 ============================================
 【English】
@@ -17,5 +16,4 @@ Hi, I'm Yanchen Wang. Call me Richard. I'm a student at Tongji University, study
 I do Deep Learning, Reinforcement Learning, and HCI.
 I built MedMLP, a medical AI framework from scratch. I developed ShieldRL for safe self-driving. I also worked on Academic Dandelion, a 3D research paper tool.
 I've interned at Schneider Electric, a medical company, and an AI startup.
-I have two papers. One on crypto, one on game design.
 I build things that connect AI with the real world.

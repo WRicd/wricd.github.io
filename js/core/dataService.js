@@ -14,14 +14,10 @@ export async function getProjects() {
   return projectsCache;
 }
 
-export async function getFeaturedProjects() {
+// Stars in the homepage galaxy: projects flagged `star` in projects.json.
+export async function getStarProjects() {
   const projects = await getProjects();
-  return projects.filter((project) => project.featured && !project.home_hidden);
-}
-
-export async function getSecondaryProjects() {
-  const projects = await getProjects();
-  return projects.filter((project) => !project.featured && !project.placeholder && !project.home_hidden);
+  return projects.filter((project) => project.star && !project.placeholder);
 }
 
 export async function getProjectById(id) {
@@ -44,8 +40,7 @@ export function toRootPath(path) {
 if (typeof window !== 'undefined') {
   window.dataService = {
     getProjects,
-    getFeaturedProjects,
-    getSecondaryProjects,
+    getStarProjects,
     getProjectById
   };
 }

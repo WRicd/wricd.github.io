@@ -1,4 +1,11 @@
 const overviewCamera = { x: 0, y: 0, z: 14 };
+// Portrait phones: pull the camera back and drop the galaxy below the hero
+// title so stars never sit on top of the headline.
+const narrowCamera = { x: 0, y: 0, z: 19 };
+const narrowGalaxyOffset = -4.6;
+// Wide screens: shift the orbit right so stars stay clear of the left-aligned hero text.
+const wideGalaxyOffsetX = 6.5;
+const NARROW_QUERY = '(max-width: 820px)';
 
 const lerp = (current, target, amount) => current + (target - current) * amount;
 
@@ -32,7 +39,7 @@ function createLabelTexture(text) {
   context.fill();
   context.stroke();
   context.fillStyle = 'rgba(255, 253, 249, 0.95)';
-  context.font = '400 30px Inter, Segoe UI, sans-serif';
+  context.font = '400 40px Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
   context.textBaseline = 'middle';
   context.fillText(text, 42, 65, 430);
   const texture = new THREE.CanvasTexture(canvas);
@@ -53,6 +60,7 @@ function roundRect(context, x, y, width, height, radius) {
 export function createStarfield({
   container,
   projects,
+  lang = 'zh',
   onProjectClick,
   onProjectHover,
   onProjectLeave
@@ -62,6 +70,10 @@ export function createStarfield({
     return null;
   }
 
+  const narrowQuery = window.matchMedia?.(NARROW_QUERY) ?? null;
+  let isNarrow = narrowQuery?.matches ?? false;
+  const baseCamera = () => (isNarrow ? narrowCamera : overviewCamera);
+
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -70,8 +82,10 @@ export function createStarfield({
   const galaxy = new THREE.Group();
   const clock = new THREE.Clock();
   const projectStars = [];
+  const labels = [];
   const glowTexture = createGlowTexture();
-  const cameraTarget = new THREE.Vector3(overviewCamera.x, overviewCamera.y, overviewCamera.z);
+  const start = baseCamera();
+  const cameraTarget = new THREE.Vector3(start.x, start.y, start.z);
   const parallaxTarget = new THREE.Vector2(0, 0);
   const parallaxCurrent = new THREE.Vector2(0, 0);
 
@@ -83,10 +97,10 @@ export function createStarfield({
       parallaxTarget.set(0, 0);
       parallaxCurrent.set(0, 0);
     }
+    wake();
   });
 
-  camera.position.set(overviewCamera.x, overviewCamera.y, overviewCamera.z);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  camera.position.set(start.x, start.y, start.z);
   renderer.setSize(window.innerWidth, window.innerHeight);
   container.appendChild(renderer.domElement);
   scene.add(galaxy);
@@ -100,8 +114,19 @@ export function createStarfield({
   galaxy.add(backgroundStars, coreRing);
 
   projects.forEach((project, index) => {
-    projectStars.push(createProjectStar(project, index, glowTexture, galaxy));
+    const name = (lang === 'en' && project.en?.name) || project.name;
+    const star = createProjectStar(project, name, index, glowTexture, galaxy);
+    projectStars.push(star);
+    labels.push(star.userData.label);
   });
+
+  const applyLayout = () => {
+    // Phones get a lighter render target; desktop keeps up to 2x for crisp stars.
+    renderer.setPixelRatio(isNarrow ? 1 : Math.min(window.devicePixelRatio, 2));
+    galaxy.position.set(isNarrow ? 0 : wideGalaxyOffsetX, isNarrow ? narrowGalaxyOffset : 0, 0);
+    labels.forEach((label) => { label.visible = !isNarrow; });
+  };
+  applyLayout();
 
   const updatePointer = (event) => {
     const rect = renderer.domElement.getBoundingClientRect();
@@ -122,6 +147,7 @@ export function createStarfield({
 
   const handlePointerMove = (event) => {
     updatePointer(event);
+    wake();
     const project = getHitProject();
     renderer.domElement.style.cursor = project ? 'pointer' : 'default';
     if (project) onProjectHover?.(project, event);
@@ -142,9 +168,16 @@ export function createStarfield({
   };
 
   const handleResize = () => {
+    const nextNarrow = narrowQuery?.matches ?? false;
+    if (nextNarrow !== isNarrow) {
+      isNarrow = nextNarrow;
+      applyLayout();
+      resetCamera();
+    }
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    wake();
   };
 
   renderer.domElement.addEventListener('pointermove', handlePointerMove);
@@ -155,22 +188,35 @@ export function createStarfield({
   function focusProject(project) {
     const star = projectStars.find((item) => item.userData.project.id === project.id);
     if (!star) return;
-    cameraTarget.set(star.position.x * 0.42, star.position.y * 0.38, 9.6);
+    cameraTarget.set(star.position.x * 0.42 + galaxy.position.x * 0.5, star.position.y * 0.38 + galaxy.position.y, isNarrow ? 13 : 9.6);
+    wake();
   }
 
   function resetCamera() {
-    cameraTarget.set(overviewCamera.x, overviewCamera.y, overviewCamera.z);
+    const base = baseCamera();
+    cameraTarget.set(base.x, base.y, base.z);
+    wake();
   }
 
   let paused = false;
+  let active = true; // false while the hero is scrolled out of view
   let animElapsed = 0;
   let lastTick = 0;
+  let frameId = null;
+
+  const isMoving = () => !paused && !reduceMotion;
+  const cameraSettled = () =>
+    Math.abs(camera.position.x - (cameraTarget.x + parallaxCurrent.x)) < 0.002 &&
+    Math.abs(camera.position.y - (cameraTarget.y + parallaxCurrent.y)) < 0.002 &&
+    Math.abs(camera.position.z - cameraTarget.z) < 0.002 &&
+    parallaxCurrent.distanceTo(parallaxTarget) < 0.002;
 
   function animate() {
+    frameId = null;
     // Clock-driven motion accumulates only while playing (and outside
     // reduced-motion); interaction-driven camera easing stays responsive.
     const now = clock.getElapsedTime();
-    if (!paused && !reduceMotion) {
+    if (isMoving()) {
       animElapsed += now - lastTick;
     }
     lastTick = now;
@@ -179,13 +225,13 @@ export function createStarfield({
     camera.position.x = lerp(camera.position.x, cameraTarget.x + parallaxCurrent.x, 0.045);
     camera.position.y = lerp(camera.position.y, cameraTarget.y + parallaxCurrent.y, 0.045);
     camera.position.z = lerp(camera.position.z, cameraTarget.z, 0.045);
-    camera.lookAt(0, 0, -2);
+    camera.lookAt(galaxy.position.x * 0.25, galaxy.position.y * 0.35, -2);
 
     galaxy.rotation.y = animElapsed * 0.032;
     backgroundStars.rotation.z = animElapsed * 0.017;
     coreRing.rotation.z = animElapsed * 0.08;
 
-    if (!paused && !reduceMotion) {
+    if (isMoving()) {
       projectStars.forEach((star, index) => {
         const scale = 1 + Math.sin(animElapsed * 2.1 + index) * 0.09;
         star.scale.setScalar(scale);
@@ -193,7 +239,18 @@ export function createStarfield({
     }
 
     renderer.render(scene, camera);
-    requestAnimationFrame(animate);
+
+    // Stop the loop when nothing can change: paused (or reduced motion) with
+    // the camera at rest, or the hero scrolled away. wake() restarts it.
+    if (active && (isMoving() || !cameraSettled())) {
+      frameId = requestAnimationFrame(animate);
+    }
+  }
+
+  function wake() {
+    if (frameId !== null || !active) return;
+    lastTick = clock.getElapsedTime();
+    frameId = requestAnimationFrame(animate);
   }
 
   animate();
@@ -203,8 +260,17 @@ export function createStarfield({
     resetCamera,
     setPaused(value) {
       paused = Boolean(value);
+      wake();
     },
-    isPaused: () => paused
+    isPaused: () => paused,
+    setActive(value) {
+      active = Boolean(value);
+      if (active) wake();
+      else if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+      }
+    }
   };
 }
 
@@ -255,7 +321,7 @@ function createGalaxy(glowTexture) {
   );
 }
 
-function createProjectStar(project, index, glowTexture, galaxy) {
+function createProjectStar(project, name, index, glowTexture, galaxy) {
   const starColor = new THREE.Color(project.color || '#fffdf9');
   const star = new THREE.Mesh(
     new THREE.SphereGeometry(0.18 + index * 0.015, 32, 32),
@@ -270,6 +336,15 @@ function createProjectStar(project, index, glowTexture, galaxy) {
     Math.sin(angle) * distance - 2
   );
   star.userData.project = project;
+
+  // Invisible, generous hit target: the visible sphere is only ~0.2 units wide
+  // and keeps moving, which made it hard to click. Raycasting ignores
+  // material.visible, so this mesh still receives pointer hits.
+  const hitArea = new THREE.Mesh(
+    new THREE.SphereGeometry(0.75, 12, 12),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  star.add(hitArea);
 
   const glow = new THREE.Sprite(
     new THREE.SpriteMaterial({
@@ -286,7 +361,7 @@ function createProjectStar(project, index, glowTexture, galaxy) {
 
   const label = new THREE.Sprite(
     new THREE.SpriteMaterial({
-      map: createLabelTexture(project.id.replaceAll('-', ' ').toUpperCase()),
+      map: createLabelTexture(name),
       transparent: true,
       opacity: 0.82,
       depthWrite: false
@@ -295,6 +370,7 @@ function createProjectStar(project, index, glowTexture, galaxy) {
   label.position.set(0.95, 0.52, 0);
   label.scale.set(2.35, 0.58, 1);
   star.add(label);
+  star.userData.label = label;
 
   galaxy.add(star);
   return star;

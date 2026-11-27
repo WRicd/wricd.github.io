@@ -90,4 +90,24 @@ export function renderCaseStudy(id) {
   // Hash targets are created after data loads. Preserve direct case-entry links.
   const target = document.getElementById(location.hash.slice(1));
   if (target && root.contains(target)) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  watchCurrentSection(nav, data.sections.map((part) => document.getElementById(part.id)));
+}
+
+// Scroll-spy: highlight the contents link of the section crossing mid-screen.
+function watchCurrentSection(nav, sections) {
+  if (!('IntersectionObserver' in window) || sections.length === 0) return;
+  const links = new Map([...nav.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+  nav.classList.add('spy');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((a, id) => {
+        const current = id === entry.target.id;
+        a.classList.toggle('is-current', current);
+        if (current) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach((section) => section && observer.observe(section));
 }

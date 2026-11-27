@@ -1105,6 +1105,123 @@ a.contact-note:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
+   Homepage identity, star shortcuts, footer (2026-11 optimization)
+   -------------------------------------------------------------------------- */
+
+.hero-name-alt {
+  display: block;
+  margin-top: 0.3em;
+  color: var(--muted);
+  font-size: 0.36em;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.hero-thesis {
+  max-width: 20em;
+  margin: 30px 0 0;
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.hero-copy {
+  color: var(--muted);
+}
+
+.star-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 30px;
+}
+
+.star-links[hidden] {
+  display: none;
+}
+
+.star-links-label {
+  margin-right: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.star-link {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tags);
+  color: var(--text);
+  background: transparent;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color var(--duration) var(--ease-focus);
+}
+
+.star-link:hover,
+.star-link:focus-visible {
+  border-color: var(--color-bone-white);
+}
+
+/* Fades out once the hero leaves the viewport so it never covers cards. */
+.starfield-toggle.is-offscreen {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.starfield-toggle {
+  transition: color var(--duration) var(--ease-focus),
+    opacity var(--duration) var(--ease-focus),
+    visibility 0s linear;
+}
+
+/* Diagrams (SVG posters) must not be cropped by cover-fit lead images. */
+.featured-list .project-card .card-media > img.is-diagram:first-child {
+  object-fit: contain;
+  background: #f0eee8;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+  transition: color var(--duration) var(--ease-focus);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--text);
+}
+
+.sub-page site-footer .site-footer {
+  width: min(1180px, calc(100% - 40px));
+}
+
+.explore-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.resume-download {
+  margin-top: 22px;
+}
+/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 
@@ -1178,7 +1295,21 @@ a.contact-note:focus-visible {
   }
 
   .explore-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+
+  /* Phone heroes fill the viewport with text: keep the galaxy as faint ambience. */
+  .home-page .starfield {
+    opacity: 0.4;
+  }
+
+  /* Scrolls with the hero instead of floating over cards. */
+  .starfield-toggle {
+    position: absolute;
+    top: 150px;
+    right: 14px;
+    left: auto;
+    bottom: auto;
   }
 
   .explore-grid article {
@@ -1280,6 +1411,8 @@ a.contact-note:focus-visible {
   .button,
   .starfield,
   .starfield-toggle,
+  .star-links,
+  site-footer,
   .project-sidebar,
   .hover-card {
     display: none !important;

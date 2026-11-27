@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Yanchen Wang's Resume - Visual Communication Design & AI Dual Degree, focusing on Deep Learning, Reinforcement Learning, 3D Interaction and Visualization.">
-  <title>Resume | Yanchen Wang</title>
-  <!-- SEO hreflang 互链标签 -->
-  <link rel="alternate" hreflang="en" href="index.html">
-  <link rel="alternate" hreflang="zh-CN" href="../../resume/index.html">
-  <link rel="canonical" href="index.html">
+  <title>Resume | Yanchen (Richard) Wang</title>
+  <meta name="description" content="Resume of Yanchen (Richard) Wang — Visual Communication Design × AI dual degree at Tongji University, Class of 2027. Research and algorithm projects, games and interaction, internships.">
+  <link rel="canonical" href="https://wricd.github.io/en/resume/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/resume/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/en/resume/">
+  <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/resume/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Resume | Yanchen (Richard) Wang">
+  <meta property="og:description" content="Design × AI, Class of 2027. Safe RL · trustworthy ML evaluation · games and interactive narrative.">
+  <meta property="og:url" content="https://wricd.github.io/en/resume/">
+  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover-en.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body class="sub-page">
@@ -19,16 +27,21 @@
       <section class="resume-header">
         <p class="eyebrow">Curriculum Vitae</p>
         <h1>Yanchen (Richard) Wang</h1>
-        <p class="resume-role">Visual Communication Design &amp; Artificial Intelligence Dual Degree</p>
+        <p class="resume-role">Visual Communication Design &amp; Artificial Intelligence Dual Degree · Class of 2027</p>
         <p class="resume-interests">
-          <strong>Research Interests:</strong> Deep Learning &amp; Multimodal Computing &middot; Safe Reinforcement Learning &middot; HCI &amp; BCI &middot; Game AI &amp; Agents
+          <strong>Research Interests:</strong> Safe Reinforcement Learning &middot; Trustworthy ML Evaluation &middot; Game AI &amp; Agents &middot; Games &amp; Interactive Narrative
         </p>
         <div class="resume-contact-info">
-          <span>GitHub: <a href="https://github.com/wricd">github.com/wricd</a></span>
-          <span>&middot;</span>
           <span>Email: <a href="mailto:2351908@tongji.edu.cn">2351908@tongji.edu.cn</a></span>
           <span>&middot;</span>
-          <span>Phone: (+86) 187-6591-9280</span>
+          <span>GitHub: <a href="https://github.com/wricd" target="_blank" rel="noopener noreferrer">github.com/wricd</a></span>
+          <span>&middot;</span>
+          <span>Portfolio: <a href="https://wricd.github.io/en/">wricd.github.io</a></span>
+          <span>&middot;</span>
+          <span>Shanghai, China</span>
+        </div>
+        <div class="resume-download">
+          <a class="button primary compact" href="../../assets/resume/wang-yanchen-resume-en.pdf" download>Download PDF</a>
         </div>
       </section>
 
@@ -42,36 +55,64 @@
           </h3>
           <p class="subtitle">Dual Bachelor in Visual Communication Design &amp; AI</p>
           <p><strong>Core Courses:</strong> Machine Learning, Image Processing &amp; Computer Vision, Big Data &amp; Data Engineering, Optimization, Digital Game Design, Info Visualization.</p>
-          <p><strong>GPA:</strong> 4.4 / 5.0 (Top 21%) &mdash; CET-4:648, CET-6:584</p>
+          <p><strong>GPA:</strong> 4.4 / 5.0 (Top 21%) &mdash; CET-4: 648, CET-6: 584</p>
         </div>
       </section>
 
-      <!-- Research & Projects -->
+      <!-- Research & Algorithms -->
       <section class="resume-section">
-        <h2>Research &amp; Projects</h2>
+        <h2>Research &amp; Algorithms</h2>
         <div class="resume-card">
-          <h3><span>Academic Dandelion — Scholarly Graph Visualization</span><span class="date">2025.09 - 2026.05</span></h3>
-          <p class="subtitle">Co-Developer &middot; React / Three.js / Flask / MySQL / WebGL</p>
-          <p>Interactive 3D data-graph system for academic publication network search, analysis, and visualization using Three.js force-directed graph and Python Flask API.</p>
-          <a class="button ghost compact" href="../../projects/template.html?id=academic-dandelion">View Detail</a>
+          <h3><span>AD-TabFusion — Future Cognitive-State Prediction with Temporal Validation</span><span class="date">2026.07 - 2026.08</span></h3>
+          <p class="subtitle">Solo &middot; Python / scikit-learn / XGBoost / LightGBM / Streamlit</p>
+          <p><strong>Problem:</strong> forecast future cognitive state (CN / MCI / AD) from longitudinal clinical tables.</p>
+          <p><strong>Method:</strong> subject-isolated 70/15/15 temporal split by first eligible visit; model, probability calibrator and confidence thresholds selected and frozen on validation data before a single locked test; itemised leakage audit.</p>
+          <p><strong>Result:</strong> locked temporal test Macro F1 0.881 (232 subjects, 893 record pairs, gradient-boosting baseline); at the validation-frozen threshold, 81% coverage with Macro F1 0.926.</p>
+          <a class="button ghost compact" href="../projects/template.html?id=ad-tabfusion">View Detail</a>
         </div>
         <div class="resume-card">
-          <h3><span>ShieldRL — Safe Reinforcement Learning</span><span class="date">2026.03 - 2026.05</span></h3>
-          <p class="subtitle">Solo Developer &middot; RL / Control Theory / Python / Gymnasium</p>
-          <p>Compared one-step, lookahead, and neural safety supervisors in simplified driving, GridWorld, and water-tank simulations, measuring rewards and safety events. This engineering reproduction uses approximate supervisors; driving crashes remain nonzero and the implementation does not provide formal safety guarantees.</p>
-          <a class="button ghost compact" href="../../projects/template.html?id=shield-rl">View Detail</a>
+          <h3><span>ShieldRL — Action Shielding for Safe Reinforcement Learning</span><span class="date">2026.03 - 2026.05</span></h3>
+          <p class="subtitle">Solo &middot; Python / PyTorch / NumPy</p>
+          <p><strong>Method:</strong> implemented one-step rule, finite-lookahead and neural safety supervisors in grid-world, water-tank and simplified driving environments, compared against an exact shield on rewards, safety events and interventions.</p>
+          <p><strong>Finding:</strong> measured how often learned supervisors judge dangerous actions safe (false-safe), interpreting fully and partially observable settings separately. The reproduction uses approximate supervisors and gives no formal safety guarantee.</p>
+          <a class="button ghost compact" href="../projects/template.html?id=shield-rl">View Detail</a>
         </div>
         <div class="resume-card">
-          <h3><span>&ldquo;Aftermath&rdquo; — Digital Puzzle Game</span><span class="date">2025.09 - 2026.01</span></h3>
-          <p class="subtitle">Co-Developer (Core Logic) &middot; Unity / C# / Physics Engine</p>
-          <p>2.5D side-scrolling action-puzzle game themed around gravitational anomalies. Implemented physics, quest management, and quantum ghost puzzle mechanics.</p>
-          <a class="button ghost compact" href="../../projects/template.html?id=unity-game">View Detail</a>
+          <h3><span>TS2R — From Battery Signals to Traceable Reports</span><span class="date">2026.08 - 2026.09</span></h3>
+          <p class="subtitle">Python / PyTorch / Transformers / scikit-learn</p>
+          <p><strong>Method:</strong> turned voltage, temperature and window statistics into inspectable semantic reports whose every sentence links back to a measured interval, then tested whether report representations help cross-battery future-risk prediction.</p>
+          <p><strong>Result:</strong> three batteries, two split directions, three horizons; readability and predictive gain evaluated separately, honestly reporting that the report branch gave no F1 gain in matched ablations.</p>
+          <a class="button ghost compact" href="../projects/template.html?id=ts2r">View Detail</a>
+        </div>
+      </section>
+
+      <!-- Games, Interaction & Visualization -->
+      <section class="resume-section">
+        <h2>Games, Interaction &amp; Visualization</h2>
+        <div class="resume-card">
+          <h3><span>UNDELIVERED — Two-Player Investigation Game Prototype (Graduation Project)</span><span class="date">2026.10 - present</span></h3>
+          <p class="subtitle">Interactive narrative &middot; Evidence-system design &middot; JavaScript / Node.js</p>
+          <p><strong>Concept:</strong> an anomalous letter from the future sends two roles along Suzhou Creek to question the city's records; field observation, fictional archives and two-role verification form a traceable investigation.</p>
+          <p><strong>Progress:</strong> a complete investigation from opening to four endings is playable, with 25 field-photo tasks, asymmetric two-role actions, exportable HCI session logs and automated tests.</p>
+          <a class="button ghost compact" href="../projects/template.html?id=undelivered">View Detail</a>
+        </div>
+        <div class="resume-card">
+          <h3><span>Aftermath — 2.5D Action-Puzzle Game</span><span class="date">2025.09 - 2026.01</span></h3>
+          <p class="subtitle">Co-Developer (Core Logic) &middot; Unity / C#</p>
+          <p>2.5D side-scrolling action-puzzle game themed around gravitational anomalies. Built the gravity-anomaly and physics-collision mechanics, the quest event system and the quantum-ghost puzzle levels.</p>
+          <a class="button ghost compact" href="../projects/template.html?id=unity-game">View Detail</a>
         </div>
         <div class="resume-card">
           <h3><span>DeedScape — Readable Dream Archive</span><span class="date">2025.11 - 2026.01</span></h3>
-          <p class="subtitle">Solo Developer &middot; Three.js / WebGL / CSS3</p>
-          <p>A readable archive of 464 DEED source reports, with a scrolling prologue and an authored 3D galaxy. Live: <a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">wric.dpdns.org</a></p>
-          <a class="button ghost compact" href="../../projects/template.html?id=deed-visualization">View Detail</a>
+          <p class="subtitle">Solo &middot; Three.js / WebGL / JavaScript</p>
+          <p>A readable archive of 464 DEED source reports: a six-chapter scrolling prologue, an authored 3D galaxy, a report reader and a dawn epilogue, with explicit handling of unique, ambiguous and unmatched EEG metadata. Live: <a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">wric.dpdns.org</a></p>
+          <a class="button ghost compact" href="../projects/template.html?id=deed-visualization">View Detail</a>
+        </div>
+        <div class="resume-card">
+          <h3><span>Academic Dandelion — Scholarly Graph Visualization</span><span class="date">2025.09 - 2026.05</span></h3>
+          <p class="subtitle">Co-Developer &middot; React / Three.js / Flask / MySQL</p>
+          <p>Built graph interaction, data processing and APIs for the Tongji version: scholar search, collaboration-network filtering and linked publication details.</p>
+          <a class="button ghost compact" href="../projects/template.html?id=academic-dandelion">View Detail</a>
         </div>
       </section>
 
@@ -79,14 +120,14 @@
       <section class="resume-section">
         <h2>Internship</h2>
         <div class="resume-card">
+          <h3><span>KangDao (Qingdao) Medical Technology Co., Ltd.</span><span class="date">2026.01 - 2026.02</span></h3>
+          <p class="subtitle">Intern &middot; Medical Rehabilitation &amp; HCI</p>
+          <p>Gait training, 3D upper-limb rehabilitation system development, and a clinical data visualization platform.</p>
+        </div>
+        <div class="resume-card">
           <h3><span>Schneider Electric (Shanghai) Co., Ltd.</span><span class="date">2025.07 - 2025.08</span></h3>
           <p class="subtitle">Intern &middot; Industrial Control &amp; Information Fusion</p>
           <p>Control system simulation, signal estimation, and algorithm testing on hardware terminals.</p>
-        </div>
-        <div class="resume-card">
-          <h3><span>KangDao (Qingdao) Medical Technology Co., Ltd.</span><span class="date">2026.01 - 2026.02</span></h3>
-          <p class="subtitle">Intern &middot; Medical Rehabilitation &amp; HCI</p>
-          <p>Gait training, 3D upper limb rehab system development, and data visualization platform.</p>
         </div>
         <div class="resume-card">
           <h3><span>Hangzhou Zhizi Technology Co., Ltd.</span><span class="date">2025.01 - 2025.02</span></h3>
@@ -94,9 +135,9 @@
           <p>Testing and validation of multi-lead ECG patches and AI+ECG diagnostic chips.</p>
         </div>
       </section>
-
     </div>
   </main>
+  <site-footer></site-footer>
   <script type="module" src="../../js/components/site-header.js"></script>
 </body>
 </html>

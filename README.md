@@ -9,12 +9,12 @@ Richard Wang 的个人作品集主页——静态站点，Three.js 星空交互�
 | 层 | 技术 |
 |---|---|
 | 语言 | Vanilla JS (ES6 Modules) + HTML5 + CSS3 |
-| 3D 渲染 | Three.js r150.1（CDN 引入） |
+| 3D 渲染 | Three.js r150.1（自托管于 `vendor/three.min.js`） |
 | 组件 | 原生 Custom Element (`<site-header>`) |
 | 构建 | 无（纯静态，直出） |
 | 部署 | GitHub Pages（`main` 分支根目录） |
 
-外部依赖仅 Three.js 一个 CDN 脚本。
+无外部 CDN 依赖：Three.js 随站点自托管（`vendor/`，MIT 许可见 `vendor/three.LICENSE`）。
 
 ## 项目结构
 
@@ -40,7 +40,7 @@ Richard Wang 的个人作品集主页——静态站点，Three.js 星空交互�
 │   │   ├── starfield.js           # Three.js 星场：骨白星群 + 棱镜 RGB 点缀，支持 prefers-reduced-motion
 │   │   └── ui.js                  # UI 渲染：卡片、详情、侧边栏、悬浮提示（中英文自适应）
 │   └── components/
-│       └── site-header.js         # 自定义元素：共享导航栏 + 中英文切换（详情页保留 ?id）
+│       └── site-header.js         # 自定义元素：共享导航栏 + 中英文切换（详情页保留 ?id）+ 共享页脚 <site-footer>
 ├── projects/
 │   ├── index.html                 # 项目列表页（数据驱动）
 │   └── template.html              # 项目详情页（?id= 查询参数）
@@ -49,7 +49,7 @@ Richard Wang 的个人作品集主页——静态站点，Three.js 星空交互�
 ├── en/                            # 英文站（home / projects / about / resume + 详情模板）
 ├── css/cases.css                  # 首页精选布局、长案例与交互样例样式
 ├── scripts/                      # 预览、数据检查、站点地图与素材准备
-└── assets/                        # 图片、模型、音视频素材
+├── vendor/three.min.js            # 自托管 Three.js r150.1
 ```
 
 ## 设计系统要点（DESIGN/DESIGN.md）
@@ -77,14 +77,14 @@ Richard Wang 的个人作品集主页——静态站点，Three.js 星空交互�
 | `page` | 详情页 URL |
 | `tags` | 技术标签数组 |
 | `repo` / `demo` | 具体源码仓库 / 在线演示（可选）；未知仓库留空，不填写个人主页；demo 会显示在卡片、详情和星点侧栏 |
-| `featured` / `detail` | 是否精选 / 是否启用详情模板页 |
-| `home_hidden` | 从首页精选及后续列表隐藏；仍保留在全部项目中 |
-| `lead` / `secondary_img` | 首页通栏首项 / 可选原型叠图 |
+| `group` | 首页分组：`research`（研究与算法）/ `play`（游戏与交互叙事）/ `build`（工程与可视化） |
+| `star` | 是否在首页星空中显示为项目星（并出现在 hero 的“预览项目星”按钮中） |
+| `lead` / `secondary_img` | 分组内通栏首项（首个 lead 封面优先加载） / 可选原型叠图 |
 | `case_study` | 对应 `case-studies.js` 中的长案例 |
 | `entry_hash` / `cta` | 卡片直接进入的章节锚点 / 入口文案（`cta` 支持 `en`） |
 | `demo_label` | 外部作品入口文案，支持 `en` |
-| `placeholder` | `true` 表示保留空位，只需 `id`、`featured: true`、`detail: false`；仅显示“待补充”，不生成星点、详情链接或站点地图条目 |
-| `color` / `orbit` / `distance` / `height` | Three.js 星点参数（color 限棱镜三色或骨白） |
+| `placeholder` | `true` 表示保留空位，只需 `id`、`group`、`detail: false`；仅显示“待补充”，不生成星点、详情链接或站点地图条目 |
+| `color` / `orbit` / `distance` / `height` | `star` 项目的 Three.js 星点参数（color 限棱镜三色或骨白） |
 
 ## 架构要点
 
@@ -94,7 +94,7 @@ Richard Wang 的个人作品集主页——静态站点，Three.js 星空交互�
 - **素材溯源**：既有素材记录见 `assets/images/project-media/SOURCES.md`；新案例的文件来源与 SHA-256 见 `assets/images/cases/manifest.json`，文档依据见 `assets/evidence/`。文案区分训练/验证/测试指标以及不同实验轮次
 - **搜索抓取**：允许抓取有效项目详情，运行时更新项目描述、canonical 和双语链接；无效详情设置 `noindex`。静态托管的无效查询仍返回 HTTP 200
 - **路径解析**：`toRootPath` 按 URL 深度生成 `../` 前缀，中英文任意层级页面共用同一份数据与渲染代码
-- **3D 渐进增强**：`starfield.js` 为装饰层，Three.js 加载失败时自动降级（`body.three-unavailable`）
+- **3D 渐进增强**：`starfield.js` 为装饰层，Three.js 加载失败时自动降级（`body.three-unavailable`）；暂停且相机静止、或首屏滚出视口时停止渲染循环；hero 中的项目星按钮是键盘 / 触屏的替代入口
 - **模块化解耦**：`dataService` / `starfield` / `ui` / `site-header` 各自独立
 - **语义化 & 可访问性**：结构化标签 + ARIA、键盘支持、`:focus-visible`、`prefers-reduced-motion`、AA 对比度
 
@@ -125,3 +125,5 @@ node scripts/generate-sitemap.mjs
 TS2R 审计对照图由 `python scripts/prepare-ts2r-figure.py` 单独生成，需要 Matplotlib；输入为相邻 TS2R 仓库的当前审计 CSV，输出包含 PNG、SVG 和来源摘要。
 
 本轮范围、验收与待补媒体见 `docs/portfolio-update-2026-11-12.md`。
+
+简历 PDF（ssets/resume/）与分享图（ssets/og/）由本地 Edge 无头模式生成；修改简历或首屏后需重新导出。

@@ -93,3 +93,12 @@
  .signal-highlight { border-width:2px; }
 }
 @media print { .case-nav,.case-widget button { display:none; } .case-section { break-inside:avoid; } }
+
+/* Case contents: sticky on desktop with scroll-spy highlighting. */
+.case-nav.spy a { color:var(--muted); transition:color var(--duration) var(--ease-focus); }
+.case-nav.spy a:hover, .case-nav.spy a.is-current { color:var(--text); }
+.case-nav.spy a.is-current { text-decoration:underline; text-underline-offset:5px; }
+@media(min-width:821px) {
+ .case-nav { position:sticky; top:76px; z-index:3; background:var(--bg); }
+ .case-section { scroll-margin-top:200px; }
+}

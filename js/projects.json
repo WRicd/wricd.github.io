@@ -1,34 +1,159 @@
 [
   {
+    "name": "AD-TabFusion",
+    "category": "机器学习 · 验证设计",
+    "short_desc": "预测纵向临床数据中的未来认知状态：按受试者隔离做时间划分，模型、校准器与阈值只在验证集上选择，最后一次性评估锁定测试集。",
+    "full_desc": "研究纵向临床表格中的未来认知状态预测。先按受试者建立时间划分，再仅用验证集选择模型、校准器与置信度阈值，最后评估锁定测试集。",
+    "role": "时间验证 · 泄漏审计 · 结果呈现",
+    "results": "锁定时间测试 Macro F1 0.881（232 位受试者、893 对记录）；验证集冻结阈值下保留 81% 记录，Macro F1 0.926。",
+    "cta": "查看验证结果",
+    "id": "ad-tabfusion",
+    "en": {
+      "name": "AD-TabFusion",
+      "category": "Machine learning · Evaluation design",
+      "short_desc": "Forecasting future cognitive state from longitudinal clinical tables: subject-isolated temporal splits, with model, calibrator and thresholds chosen on validation data before a single locked test.",
+      "full_desc": "Forecasting future cognitive state from longitudinal clinical tables. Subjects are split by time; model, calibrator and confidence thresholds are selected on validation data before locked testing.",
+      "role": "Temporal validation · Leakage audit · Results communication",
+      "results": "Locked temporal test Macro F1 0.881 (232 subjects, 893 record pairs); at the validation-frozen threshold, 81% coverage with Macro F1 0.926.",
+      "cta": "Explore the evaluation",
+      "tags": [
+        "Machine Learning",
+        "Temporal Validation",
+        "Uncertainty"
+      ]
+    },
+    "img": "assets/images/cases/ad-timeline.svg",
+    "tags": [
+      "Machine Learning",
+      "Temporal Validation",
+      "Uncertainty"
+    ],
+    "detail": true,
+    "page": "projects/template.html?id=ad-tabfusion",
+    "repo": "",
+    "demo": "",
+    "video": "",
+    "case_study": true,
+    "entry_hash": "validation",
+    "color": "#2aff2a",
+    "orbit": 4.9,
+    "distance": 7,
+    "height": 1.2,
+    "group": "research",
+    "lead": true,
+    "star": true
+  },
+  {
+    "name": "ShieldRL",
+    "category": "强化学习 · 安全动作过滤",
+    "short_desc": "先看一个动作如何被拦下，再检查学习式监督器会在哪里失误。",
+    "full_desc": "以精确盾牌为参照，比较规则、前瞻与神经监督器。研究从完全可观测网格延伸到部分可观测环境，并测量把危险动作误判为安全的代价。",
+    "role": "环境与监督器实现 · 复现实验 · 保真度审计",
+    "results": "实现规则、前瞻与神经监督器，在网格、水箱与简化驾驶环境中以精确盾牌为参照对比，并测量“危险动作被判为安全”的比例。",
+    "cta": "查看安全动作演示",
+    "id": "shield-rl",
+    "en": {
+      "name": "ShieldRL",
+      "category": "Reinforcement learning · Action shielding",
+      "short_desc": "Watch an action being filtered, then inspect where a learned supervisor can fail.",
+      "full_desc": "Exact shields provide a reference for rule-based, lookahead and neural supervisors. Work spans fully and partially observable environments and audits false-safe decisions.",
+      "role": "Environment and supervisor implementation · Reproduction · Fidelity auditing",
+      "results": "Implemented rule-based, lookahead and neural supervisors; compared them against an exact shield in grid, water-tank and simplified driving environments, measuring false-safe decisions.",
+      "cta": "Explore action filtering",
+      "tags": [
+        "Safe RL",
+        "Shielding",
+        "PyTorch",
+        "Python"
+      ]
+    },
+    "img": "assets/images/cases/shield-grid.svg",
+    "tags": [
+      "Safe RL",
+      "Shielding",
+      "PyTorch",
+      "Python"
+    ],
+    "detail": true,
+    "page": "projects/template.html?id=shield-rl",
+    "repo": "https://github.com/WRicd/SafeRL-Shield",
+    "demo": "",
+    "video": "",
+    "case_study": true,
+    "entry_hash": "action-demo",
+    "group": "research"
+  },
+  {
+    "name": "TS2R",
+    "category": "研究案例 · 从信号到报告",
+    "short_desc": "把一段电池信号写成报告，让每句话都能回到测量区间。",
+    "full_desc": "将电压、温度与分窗统计转成可检查的语义描述，再检验报告表征能否辅助跨电池未来风险预测。可读性与预测增益分别评估。",
+    "role": "信号与报告映射 · 跨电池评估 · 泄漏审计",
+    "results": "报告中的每句话都能回到测量区间；在三块电池的跨电池评估中，把可读性与预测增益分开检验。",
+    "cta": "查看一份生成报告",
+    "id": "ts2r",
+    "en": {
+      "name": "TS2R",
+      "category": "Research · From signals to reports",
+      "short_desc": "Turn a battery trace into a report whose sentences lead back to measured intervals.",
+      "full_desc": "Window statistics become inspectable descriptions of voltage and temperature. Cross-battery experiments then ask whether those representations help future-risk prediction. Readability and predictive gains are evaluated separately.",
+      "role": "Signal-to-report mapping · Cross-battery evaluation · Leakage auditing",
+      "results": "Every report sentence links back to a measured interval; cross-battery evaluation on three cells tests readability and predictive gain separately.",
+      "cta": "Inspect a generated report",
+      "tags": [
+        "Time Series",
+        "Semantic Reports",
+        "PyTorch",
+        "Evaluation"
+      ]
+    },
+    "img": "assets/images/cases/ts2r-signal.png",
+    "tags": [
+      "Time Series",
+      "Semantic Reports",
+      "PyTorch",
+      "Evaluation"
+    ],
+    "detail": true,
+    "page": "projects/template.html?id=ts2r",
+    "repo": "",
+    "demo": "",
+    "video": "",
+    "case_study": true,
+    "entry_hash": "report-example",
+    "group": "research"
+  },
+  {
     "name": "未达之书",
-    "category": "毕业设计 · 交互原型",
+    "category": "毕业设计 · 双人调查游戏原型",
     "short_desc": "一封来自未来的异常来信，邀请两位角色沿苏州河核对一座城市的记录。",
     "full_desc": "从现场照片到调查动作，从独立判断到共同修订。作品把苏州河实地观察、虚构档案和双角色核对组织成一条可回看的调查链。",
     "role": "交互叙事 · 证据材料组织 · 原型系统",
-    "results": "开场、P01—P04 与四结局已接通；0.17 为版本标记，部分 0.18 空间推论待整体验收。",
+    "results": "从开场到四个结局的完整调查流程可游玩；已接入 25 张实拍照片任务、双角色非对称动作与 HCI 实验日志导出。",
     "cta": "试读一封来信",
     "id": "undelivered",
     "en": {
       "name": "UNDELIVERED",
-      "category": "Graduation project · Interactive prototype",
+      "category": "Graduation project · Two-player investigation game prototype",
       "short_desc": "An anomalous letter from the future sends two roles along Suzhou Creek to question the city’s records.",
       "full_desc": "From a field photograph to an investigative action, from separate readings to a revised claim. Real observations, fictional archives and two-role verification form a traceable investigation.",
       "role": "Narrative interaction · Evidence design · Prototyping",
-      "results": "Opening, P01–P04 and four endings are connected. Version label: 0.17; some 0.18 spatial reasoning still awaits end-to-end acceptance.",
+      "results": "A complete investigation from opening to four endings is playable, with 25 field-photo tasks, asymmetric two-role actions and exportable HCI session logs.",
       "cta": "Read a letter",
       "tags": [
-        "Interaction Design",
-        "Narrative",
+        "Game Design",
+        "Interactive Narrative",
+        "HCI",
         "Prototype"
       ]
     },
     "img": "assets/images/cases/undelivered-river.jpg",
     "tags": [
-      "Interaction Design",
-      "Narrative",
+      "Game Design",
+      "Interactive Narrative",
+      "HCI",
       "Prototype"
     ],
-    "featured": true,
     "detail": true,
     "page": "projects/template.html?id=undelivered",
     "repo": "",
@@ -41,7 +166,47 @@
     "color": "#fffdf9",
     "orbit": 0.42,
     "distance": 7.4,
-    "height": 1.5
+    "height": 1.5,
+    "group": "play",
+    "star": true
+  },
+  {
+    "id": "unity-game",
+    "name": "残响 Aftermath",
+    "category": "游戏 · Unity 2.5D 动作解谜",
+    "short_desc": "以引力异常为主题的 2.5D 横版动作解谜科普游戏。",
+    "full_desc": "一款以引力异常与天文学为背景的横版 2.5D 动作解谜游戏。以“数据碎片收集”为核心任务，实现引力波动与物理碰撞等异常机制，把物理科普放进解谜体验；并设计了剧情事件系统与量子幽灵避障等关卡。",
+    "role": "合作开发：核心玩法逻辑、剧情事件系统、量子幽灵解谜关卡与物理交互。",
+    "results": "完成可完整体验的剧情流程，把引力异常机制与解谜逻辑结合进关卡。",
+    "en": {
+      "name": "Aftermath",
+      "category": "Game · Unity 2.5D action-puzzle",
+      "short_desc": "2.5D side-scrolling action-puzzle game themed around gravitational anomalies, blending physics play with science communication.",
+      "role": "Co-developer: core gameplay logic, quest event system, quantum-ghost puzzle levels and physics interaction.",
+      "full_desc": "A 2.5D side-scrolling action-puzzle game set against gravitational anomalies and astronomy. A data-fragment collection quest drives anomaly mechanics such as gravitational fluctuation and physical collision, bringing physics science communication into the puzzles, with a quest event system and levels such as quantum-ghost avoidance.",
+      "results": "A fully playable story campaign that builds gravitational-anomaly mechanics into the puzzle logic.",
+      "tags": [
+        "Unity",
+        "C#",
+        "Physics Engine",
+        "2.5D",
+        "Level Design"
+      ]
+    },
+    "img": "assets/images/unity_game_cover.png",
+    "video": "",
+    "page": "projects/template.html?id=unity-game",
+    "tags": [
+      "Unity",
+      "C#",
+      "物理引擎",
+      "2.5D",
+      "关卡设计"
+    ],
+    "repo": "",
+    "demo": "",
+    "detail": true,
+    "group": "play"
   },
   {
     "name": "DeedScape",
@@ -73,7 +238,6 @@
       "WebGL",
       "Data Narrative"
     ],
-    "featured": true,
     "detail": true,
     "page": "projects/template.html?id=deed-visualization",
     "repo": "https://github.com/WRicd/DEEDScape",
@@ -84,49 +248,9 @@
     "color": "#2a7fff",
     "orbit": 2.72,
     "distance": 6.7,
-    "height": 2.1
-  },
-  {
-    "name": "AD-TabFusion",
-    "category": "机器学习 · 验证设计",
-    "short_desc": "未来认知状态预测：锁定时间测试 Macro F1 0.881。以受试者隔离、冻结模型与阈值组织验证。",
-    "full_desc": "研究纵向临床表格中的未来认知状态预测。先按受试者建立时间划分，再仅用验证集选择模型、校准器与置信度阈值，最后评估锁定测试集。",
-    "role": "时间验证 · 泄漏审计 · 结果呈现",
-    "results": "锁定时间测试 Macro F1 0.881；梯度提升基线，232 位受试者、893 对记录。",
-    "cta": "查看验证结果",
-    "id": "ad-tabfusion",
-    "en": {
-      "name": "AD-TabFusion",
-      "category": "Machine learning · Evaluation design",
-      "short_desc": "Future cognitive-state prediction: locked temporal-test Macro F1 0.881, with subject isolation and validation-frozen models and thresholds.",
-      "full_desc": "Forecasting future cognitive state from longitudinal clinical tables. Subjects are split by time; model, calibrator and confidence thresholds are selected on validation data before locked testing.",
-      "role": "Temporal validation · Leakage audit · Results communication",
-      "results": "Locked temporal-test Macro F1 0.881; gradient-boosting baseline, 232 subjects and 893 record pairs.",
-      "cta": "Explore the evaluation",
-      "tags": [
-        "Machine Learning",
-        "Temporal Validation",
-        "Uncertainty"
-      ]
-    },
-    "img": "assets/images/cases/ad-timeline.svg",
-    "tags": [
-      "Machine Learning",
-      "Temporal Validation",
-      "Uncertainty"
-    ],
-    "featured": true,
-    "detail": true,
-    "page": "projects/template.html?id=ad-tabfusion",
-    "repo": "",
-    "demo": "",
-    "video": "",
-    "case_study": true,
-    "entry_hash": "validation",
-    "color": "#2aff2a",
-    "orbit": 4.9,
-    "distance": 7,
-    "height": 1.2
+    "height": 2.1,
+    "group": "play",
+    "star": true
   },
   {
     "name": "Academic Dandelion",
@@ -134,7 +258,7 @@
     "short_desc": "从搜索一位学者开始，沿合作关系进入具体成果。",
     "full_desc": "同济版与港科大版共同呈现学术网络检索与三维可视化的工程实践。搜索、网络筛选与成果详情围绕同一次浏览任务协同。",
     "role": "合作开发；同济版的图谱交互、数据处理与 API 工作",
-    "results": "已实现检索、筛选与三维网络相关功能；跨校版本贡献范围和渲染性能仍需单独确认。",
+    "results": "负责同济版的图谱交互、数据处理与 API；实现学者检索、网络筛选与成果详情联动。",
     "cta": "查看检索流程",
     "id": "academic-dandelion",
     "en": {
@@ -143,7 +267,7 @@
       "short_desc": "Start with one scholar, follow a collaboration and open the research behind it.",
       "full_desc": "The Tongji and HKUST versions form one engineering case about search and 3D scholarly networks. Filtering, graph navigation and publication details support one browsing task.",
       "role": "Collaborative development; graph interaction, data processing and APIs in the Tongji version",
-      "results": "Search, filters and 3D network functionality are present. Cross-campus contributions and rendering benchmarks require separate confirmation.",
+      "results": "Built graph interaction, data processing and APIs for the Tongji version: scholar search, network filtering and linked publication details.",
       "cta": "Explore the search flow",
       "tags": [
         "React",
@@ -152,97 +276,21 @@
         "MySQL"
       ]
     },
-    "img": "assets/images/dandelion.png",
+    "img": "assets/images/dandelion.webp",
     "tags": [
       "React",
       "Three.js",
       "Flask",
       "MySQL"
     ],
-    "featured": false,
     "detail": true,
     "page": "projects/template.html?id=academic-dandelion",
     "repo": "",
     "demo": "",
     "video": "",
     "case_study": true,
-    "entry_hash": "search-flow"
-  },
-  {
-    "name": "ShieldRL",
-    "category": "强化学习 · 安全动作过滤",
-    "short_desc": "先看一个动作如何被拦下，再检查学习式监督器会在哪里失误。",
-    "full_desc": "以精确盾牌为参照，比较规则、前瞻与神经监督器。研究从完全可观测网格延伸到部分可观测环境，并测量把危险动作误判为安全的代价。",
-    "role": "环境与监督器实现 · 复现实验 · 保真度审计",
-    "results": "精确盾牌的性质依赖环境模型和转移支持假设；学习式监督器与早期驾驶实验需分别解释。",
-    "cta": "查看安全动作演示",
-    "id": "shield-rl",
-    "en": {
-      "name": "ShieldRL",
-      "category": "Reinforcement learning · Action shielding",
-      "short_desc": "Watch an action being filtered, then inspect where a learned supervisor can fail.",
-      "full_desc": "Exact shields provide a reference for rule-based, lookahead and neural supervisors. Work spans fully and partially observable environments and audits false-safe decisions.",
-      "role": "Environment and supervisor implementation · Reproduction · Fidelity auditing",
-      "results": "Exact-shield properties depend on model and transition-support assumptions. Learned supervisors and early driving results are separate configurations.",
-      "cta": "Explore action filtering",
-      "tags": [
-        "Safe RL",
-        "Shielding",
-        "Python"
-      ]
-    },
-    "img": "assets/images/cases/shield-grid.svg",
-    "tags": [
-      "Safe RL",
-      "Shielding",
-      "Python"
-    ],
-    "featured": false,
-    "detail": true,
-    "page": "projects/template.html?id=shield-rl",
-    "repo": "https://github.com/WRicd/SafeRL-Shield",
-    "demo": "",
-    "video": "",
-    "case_study": true,
-    "entry_hash": "action-demo"
-  },
-  {
-    "name": "TS2R",
-    "category": "研究案例 · 从信号到报告",
-    "short_desc": "把一段电池信号写成报告，让每句话都能回到测量区间。",
-    "full_desc": "将电压、温度与分窗统计转成可检查的语义描述，再检验报告表征能否辅助跨电池未来风险预测。可读性与预测增益分别评估。",
-    "role": "信号与报告映射 · 跨电池评估 · 泄漏审计",
-    "results": "当前审计覆盖三块电池、两个划分方向与三个时域；匹配消融中报告支路六组均未出现正 F1 差。",
-    "cta": "查看一份生成报告",
-    "id": "ts2r",
-    "en": {
-      "name": "TS2R",
-      "category": "Research · From signals to reports",
-      "short_desc": "Turn a battery trace into a report whose sentences lead back to measured intervals.",
-      "full_desc": "Window statistics become inspectable descriptions of voltage and temperature. Cross-battery experiments then ask whether those representations help future-risk prediction. Readability and predictive gains are evaluated separately.",
-      "role": "Signal-to-report mapping · Cross-battery evaluation · Leakage auditing",
-      "results": "Current audit: three batteries, two split directions, three horizons. The report branch has no positive F1 difference in six matched ablations.",
-      "cta": "Inspect a generated report",
-      "tags": [
-        "Time Series",
-        "Semantic Reports",
-        "Evaluation"
-      ]
-    },
-    "img": "assets/images/cases/ts2r-signal.png",
-    "tags": [
-      "Time Series",
-      "Semantic Reports",
-      "Evaluation"
-    ],
-    "featured": false,
-    "detail": true,
-    "page": "projects/template.html?id=ts2r",
-    "repo": "",
-    "demo": "",
-    "video": "",
-    "case_study": true,
-    "entry_hash": "report-example"
+    "entry_hash": "search-flow",
+    "group": "build"
   },
   {
     "name": "Vidi",
@@ -250,7 +298,7 @@
     "short_desc": "让每次网球训练留下不同的视觉印记，并成为可以收藏的徽章。",
     "full_desc": "训练时长、拍数、球速与心率进入确定性的视觉生成规则。当前产品实现本地生成和收藏；这里展示同一算法导出的示例训练记录。",
     "role": "数据视觉映射 · 参数化生成 · 本地收藏体验",
-    "results": "当前为 Tauri / Rust 本地产品；NFT 铸造属于未来方向。",
+    "results": "合作开发的 Tauri / Rust 本地应用，已实现徽章生成与本地收藏。",
     "cta": "比较示例徽章",
     "id": "vidi",
     "en": {
@@ -259,7 +307,7 @@
       "short_desc": "Give each tennis session a distinct visual mark, then keep it as a collectible badge.",
       "full_desc": "Duration, shots, speed and heart rate feed deterministic visual rules. The local product supports generation and collection; this case compares outputs from the same algorithm with example records.",
       "role": "Data-to-visual mapping · Parametric generation · Local collection",
-      "results": "Current product: local Tauri / Rust application. NFT minting remains a future direction.",
+      "results": "A collaboratively built local Tauri / Rust app with badge generation and local collection.",
       "cta": "Compare example badges",
       "tags": [
         "Generative Art",
@@ -268,63 +316,20 @@
         "Rust"
       ]
     },
-    "img": "assets/images/cases/vidi-02.svg",
+    "img": "assets/images/cases/vidi-02-card.webp",
     "tags": [
       "Generative Art",
       "React",
       "Tauri",
       "Rust"
     ],
-    "featured": false,
     "detail": true,
     "page": "projects/template.html?id=vidi",
     "repo": "",
     "demo": "",
     "video": "",
     "case_study": true,
-    "entry_hash": "badge-examples"
-  },
-  {
-    "id": "unity-game",
-    "name": "数字游戏设计\"残响\" (Aftermath)",
-    "category": "Unity 游戏",
-    "short_desc": "以引力异常为主题的 2.5D 横版动作解谜科普游戏。",
-    "full_desc": "这是一款以引力异常与天文学为背景的横版 2.5D 动作解谜游戏。围绕\"数据碎片收集\"核心任务驱动，实现引力波动与物理碰撞等异常机制，承载物理学科普与解谜体验。项目设计了剧情事件系统及量子幽灵避障等解谜关卡，展现了在\"用游戏场景结合策略规划\"层面的开发基础与潜力。",
-    "role": "合作开发，负责核心玩法逻辑、剧情事件系统、量子幽灵解谜关卡与物理交互编写。",
-    "results": "完成可体验完整剧情流程，实现物理异常机制与解谜逻辑融合，并形成高品质演示关卡。",
-    "en": {
-      "name": "\"Aftermath\" — 2.5D Action-Puzzle Game",
-      "category": "Unity Game",
-      "short_desc": "2.5D side-scrolling action-puzzle game themed around gravitational anomalies, blending physics play with science communication.",
-      "role": "Co-developer — core gameplay logic, quest event system, quantum-ghost puzzle levels, physics interaction.",
-      "full_desc": "A 2.5D side-scrolling action-puzzle game set against gravitational anomalies and astronomy. Driven by a core data-fragment collection quest, it implements anomaly mechanics such as gravitational fluctuation and physical collision, carrying physics science communication inside the puzzle experience. The project features a quest event system and puzzle levels such as quantum-ghost avoidance, showing a solid foundation in combining game scenarios with strategic planning.",
-      "results": "Delivered a fully playable story campaign, fused physics anomaly mechanics with puzzle logic, and produced a high-quality demo level.",
-      "tags": [
-        "Unity",
-        "C#",
-        "Physics Engine",
-        "2.5D",
-        "Level Design"
-      ]
-    },
-    "img": "assets/images/unity_game_cover.png",
-    "video": "",
-    "page": "projects/template.html?id=unity-game",
-    "tags": [
-      "Unity",
-      "C#",
-      "物理引擎",
-      "2.5D",
-      "关卡设计"
-    ],
-    "repo": "",
-    "demo": "",
-    "featured": false,
-    "detail": true,
-    "color": "#ff2a2a",
-    "orbit": 0.42,
-    "distance": 7.4,
-    "height": 1.5,
-    "home_hidden": true
+    "entry_hash": "badge-examples",
+    "group": "build"
   }
 ]

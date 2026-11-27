@@ -82,3 +82,26 @@ class SiteHeader extends HTMLElement {
 }
 
 customElements.define('site-header', SiteHeader);
+
+// Shared footer: contact, GitHub and last-updated date. Update LAST_UPDATED
+// when publishing content changes.
+const LAST_UPDATED = '2026-11';
+
+class SiteFooter extends HTMLElement {
+  connectedCallback() {
+    const isEn = window.location.pathname.includes('/en/');
+    const copy = isEn
+      ? { name: 'Richard (Yanchen) Wang', updated: 'Last updated' }
+      : { name: '王彦宸 Richard Wang', updated: '最后更新' };
+    this.innerHTML = `
+      <footer class="site-footer">
+        <span>© 2026 ${copy.name}</span>
+        <a href="mailto:2351908@tongji.edu.cn">2351908@tongji.edu.cn</a>
+        <a href="https://github.com/wricd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>${copy.updated} ${LAST_UPDATED}</span>
+      </footer>
+    `;
+  }
+}
+
+customElements.define('site-footer', SiteFooter);

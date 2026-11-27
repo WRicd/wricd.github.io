@@ -24,7 +24,8 @@ const STRINGS = {
     videoAvailable: '演示视频可在上方播放。',
     videoMissing: '该项目暂无视频素材。',
     cover: (name) => `${name} 项目封面`,
-    thumb: (name) => `${name} 作品缩略图`
+    thumb: (name) => `${name} 作品缩略图`,
+    groups: { research: '研究与算法', play: '游戏与交互叙事', build: '工程与可视化' }
   },
   en: {
     viewDetail: 'View Details',
@@ -46,7 +47,8 @@ const STRINGS = {
     videoAvailable: 'Play the demo video above.',
     videoMissing: 'No demo video for this project yet.',
     cover: (name) => `${name} project cover`,
-    thumb: (name) => `${name} thumbnail`
+    thumb: (name) => `${name} thumbnail`,
+    groups: { research: 'Research & Algorithms', play: 'Games & Interactive Narrative', build: 'Engineering & Visualization' }
   }
 };
 
@@ -171,7 +173,7 @@ const renderProjectGallery = (data) => {
   });
 };
 
-const createProjectCard = (project, headingTag = 'h3') => {
+const createProjectCard = (project, headingTag = 'h3', { eager = false } = {}) => {
   const copy = t();
   const data = localize(project);
   const card = document.createElement('article');
@@ -189,8 +191,11 @@ const createProjectCard = (project, headingTag = 'h3') => {
   const image = document.createElement('img');
   image.src = toRootPath(data.img);
   image.alt = copy.cover(data.name);
-  image.loading = 'lazy';
+  // The first lead image is the homepage's largest above-the-fold candidate.
+  image.loading = eager ? 'eager' : 'lazy';
+  if (eager) image.fetchPriority = 'high';
   image.decoding = 'async';
+  if (/\.svg$/i.test(data.img)) image.classList.add('is-diagram');
   const media = document.createElement('div');
   media.className = 'card-media';
   media.appendChild(image);
@@ -218,7 +223,7 @@ const createProjectCard = (project, headingTag = 'h3') => {
   const link = document.createElement('a');
   link.className = 'button ghost compact card-link';
   if (data.detail === false) {
-    link.href = data.repo || toRootPath('index.html#secondary');
+    link.href = data.repo || toRootPath('projects/index.html');
     link.textContent = data.repo ? copy.viewRepo : copy.showcase;
     if (data.repo) {
       link.target = '_blank';
@@ -244,21 +249,20 @@ const createProjectCard = (project, headingTag = 'h3') => {
   return card;
 };
 
-export function renderHomeProjects({ featured = [], secondary = [] }) {
-  const featuredContainer = document.getElementById('featured-projects');
-  const secondaryContainer = document.getElementById('secondary-projects');
-  const secondarySection = document.getElementById('secondary');
-  if (secondarySection) secondarySection.hidden = secondary.length === 0;
-
-  if (featuredContainer) {
-    featuredContainer.innerHTML = '';
-    featured.forEach((project) => featuredContainer.appendChild(createProjectCard(project)));
-  }
-
-  if (secondaryContainer) {
-    secondaryContainer.innerHTML = '';
-    secondary.forEach((project) => secondaryContainer.appendChild(createProjectCard(project)));
-  }
+// Homepage: each <div data-group="..."> receives that group's projects in
+// projects.json order. Only the first lead card loads eagerly.
+export function renderHomeGroups(projects = []) {
+  let eagerUsed = false;
+  document.querySelectorAll('[data-group]').forEach((container) => {
+    container.replaceChildren();
+    projects
+      .filter((project) => project.group === container.dataset.group && !project.placeholder)
+      .forEach((project) => {
+        const eager = Boolean(project.lead) && !eagerUsed;
+        if (eager) eagerUsed = true;
+        container.appendChild(createProjectCard(project, 'h3', { eager }));
+      });
+  });
 }
 
 export function renderProjectList(projects) {
@@ -402,10 +406,12 @@ export function createHomeUi({ onCloseSidebar } = {}) {
       fields.thumb.alt = copy.thumb(data.name);
       fields.desc.textContent = data.short_desc;
       fields.role.textContent = data.role || copy.roleDefault;
-      fields.status.textContent = data.featured ? 'Featured Project' : 'Portfolio Item';
+      fields.status.textContent = copy.groups[data.group] || '';
       fields.view.href = toRootPath(data.page || 'projects/index.html');
 
       updateRepoLink(fields.repo, data.repo);
+      // An unfinished "source link coming soon" button reads as a gap; hide it.
+      fields.repo.hidden = !data.repo;
       updateDemoLink(fields.demo, data.demo, data.demo_label);
 
       fields.tags.innerHTML = '';
