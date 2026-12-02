@@ -10,11 +10,6 @@
     "sha256": "43dfbbf1e6770339adc5440d87564978f04c3c517a60e02a16015d1aec0dac1d"
   },
   {
-    "file": "undelivered-desk.png",
-    "source": "Undelivered/output/prototype-preview/p03-evidence-desk.png",
-    "sha256": "38e7c5a67c5cd88914fdd7d019afe62f4935e8d8cec70059e370a64ffefebbfe"
-  },
-  {
     "file": "undelivered-history.png",
     "source": "Undelivered/output/prototype-preview/causal-history.png",
     "sha256": "d80a17285837092b293762ff5c53e5a089f260687800a7da06f8051f7d175a94"
@@ -69,5 +64,35 @@
     "source": "Vidi/src-tauri/src/badge.rs",
     "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
     "method": "Original Rust generator; serde annotations omitted for standalone compilation. SVG fit and polygons follow BadgeMark. Fixed timestamp 1794441600000; classic/court. Synthetic example metrics, not personal training records."
+  },
+  {
+    "file": "undelivered-showcase.webp",
+    "source": "Undelivered/output/prototype-preview/m5-desktop-showcase.png",
+    "sha256": "751415830ae6a992d7e9f1221e936dcf9cf03e91faf04edf0e2ca2ff123f9392"
+  },
+  {
+    "file": "undelivered-p01-desktop.webp",
+    "source": "Undelivered/output/prototype-preview/m1-desktop-p01-sticky.png",
+    "sha256": "b8db7fd82b3348b3391290ff84cb5397d31fbeddb6c951fad54e2a6d199cd429"
+  },
+  {
+    "file": "undelivered-river-atlas.webp",
+    "source": "Undelivered/output/prototype-preview/m2-mobile-river-atlas.png",
+    "sha256": "b50ffc2726d510430ad0427cc0db91659e7ff15db91d157512c60b1eaa567bbf"
+  },
+  {
+    "file": "undelivered-evidence-desk.webp",
+    "source": "Undelivered/output/prototype-preview/m45-mobile-evidence-desk.png",
+    "sha256": "35c098e3c4cfa6239cefda26033d38a8723ebf778ef421b5012925eff3c9c5cd"
+  },
+  {
+    "file": "undelivered-telemetry.webp",
+    "source": "Undelivered/output/prototype-preview/study-telemetry-drawer.png",
+    "sha256": "3b41eccbebb34224c2c0c65fd0249db007940394a1bac18e330155d94e3c146e"
+  },
+  {
+    "file": "undelivered-ending-seal.webp",
+    "source": "Undelivered/output/prototype-preview/m5-mobile-ending-seal.png",
+    "sha256": "c927d0acdc85fdb1cc866226044fd4aebc53554999301c4684710346756f18d8"
   }
 ]

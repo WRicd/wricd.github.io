@@ -1,6 +1,9 @@
 # Local verification output
 edge-*.png
 
+# Uncompressed master video kept locally; web playback uses aftermath-720p.mp4
+assets/videos/Aftermath.mp4
+
 # Dependencies and logs
 node_modules/
 npm-debug.log*

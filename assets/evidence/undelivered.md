@@ -1,13 +1,15 @@
 # 未达之书 / UNDELIVERED — 来源说明 / Source notes
 
-整理 / Compiled: 2026-11-12
+整理 / Compiled: 2026-11-30
 
-版本标记 0.17；部分 0.18 空间推论已接入，待整体验收。25 张运行展示图源于实拍；展示照片不等于玩家到场。档案正文为虚构，演练与正式记录分开。 / Version 0.17, partial 0.18 integration awaiting acceptance; field photography, fictional archives and training remain distinct.
+版本标记 0.21（2026-11-20）；已完成 0.18 实景空间谜题转正与虚实证据链合流、0.19 节点局部后果预览／双角色非对称动作／前任档案接力、0.20 HCI 实验会话与结构化日志导出、0.21 样式精修与批量统计脚本。25 张运行展示图源于实拍；展示照片不等于玩家到场。档案正文为虚构，演练、实验日志与正式玩家记录分开保存。 / Version 0.21 (2026-11-20): spatial puzzles and field-photo evidence chain integrated (0.18), local consequence preview / asymmetric role actions / archive relay (0.19), HCI controlled-study session and structured JSON/CSV telemetry export (0.20), responsive polish and batch statistics script (0.21). Field photography, fictional archives, training and study logs remain distinct.
 
 ## 本地依据 / Local source references
 
 - `Undelivered/docs/开发计划.md`
-  SHA-256: `8a2e4b81dad7ca276cad675f8256398bbd71934b2d05ca442668e430e8959fc5`
+  SHA-256: `d289f84aa93965905dfcf8cd84e5904652e1f9ebcd0435606bc8e06e150d1536`
+- `Undelivered/docs/HCI受控实验主试手册.md`
+  SHA-256: `6c991ee023e7de2d31952ebd7d17723de987c38f539c3a7da0bc2186daec745d`
 - `Undelivered/prototype/atlas/river-content.mjs`
   SHA-256: `7cf1afe7b77275f7390312b127f5a99a73436bfb79ee08f90269bc2443a47a01`
 - `Undelivered/prototype/atlas/investigation-content.mjs`

@@ -9,22 +9,46 @@ export const caseStudies = {
     cover: B('苏州河邮政建筑实拍；案例中的原型画面为虚构调查界面。', 'Field photograph of the postal building by Suzhou Creek. Prototype screens in this case depict a fictional investigation.'),
     sections: [
       section('letter', ['01 / 一封尚未寄出的信', '01 / A letter not yet sent'], [
-        ['来信要求修复一个失效地址，却没有要求玩家先相信它。开场把“记录可能出错”变成一个可以采取行动的问题。下面是原型的虚构来信摘录。', 'The letter asks for a broken address to be repaired without asking the reader to trust its account. The opening makes a questionable record into an actionable problem. The excerpt below is fictional text from the prototype.']
-      ], { widget: 'letter' }),
+        ['来信要求修复一个失效地址，却没有要求玩家先相信它。开场把“记录可能出错”变成一个可以采取行动的问题。下面是原型的虚构来信摘录，以及用于演示与受控实验的前端原型工作台。', 'The letter asks for a broken address to be repaired without asking the reader to trust its account. The opening turns a questionable record into an actionable problem. Below are a fictional excerpt from the prototype and the frontend bench used for demos and controlled study sessions.']
+      ], {
+        widget: 'letter',
+        images: [image('undelivered-showcase.webp', '前端原型演示台｜支持切换双人交接 × 含实拍（C1）、单人双视角（C3）、纯文本对照（C4）与核验练习室，右侧为 390×844 实时可交互手机视口。', 'Frontend prototype bench | Switches between paired handover + field photos (C1), single-player dual-role (C3), text-only baseline (C4) and the verification lab alongside a live 390×844 mobile viewport.')]
+      }),
       section('field-chain', ['02 / 看见、标记，再限定说法', '02 / Observe, mark, then limit the claim'], [
         ['选择一个不会泄露主线答案的旁页：“这把尺量的是什么”。修复者在实拍上标出用途牌面；审校者区分照片直接可见的内容与尚不能证明的推论。', 'A spoiler-light side investigation asks: “What does this scale measure?” The restorer marks its label in a field photograph; the reviewer separates visible information from unsupported inference.'],
         ['牌面支持“通航净高标尺”。它没有给出河底位置，因此不能直接推出当天水深。调查以一条修订后的有限判断收束，再回到主线。', 'The sign identifies a navigation-clearance gauge. It does not locate the riverbed, so its reading cannot establish water depth. A bounded, revised claim closes the investigation and returns the player to the main route.']
-      ], { images: [image('undelivered-clearance.jpg', '实地观察｜2026-11-03；图中标尺测量对象为通航净高。', 'Field observation | 2026-11-03. The gauge concerns navigational clearance.')], steps: B(['观察照片', '修复者标记', '审校者限定依据', '交换与修订', '保留判断或分歧'], ['Observe', 'Restorer marks', 'Reviewer checks scope', 'Exchange and revise', 'Retain a claim or disagreement']) }),
+      ], {
+        images: [
+          image('undelivered-clearance.jpg', '实地观察｜2026-11-03；图中标尺测量对象为通航净高。', 'Field observation | 2026-11-03. The gauge concerns navigational clearance.'),
+          image('undelivered-p01-desktop.webp', '前端原型｜P-01 桌面视图：邮政建筑实拍、四川路桥导视与桥头铜浮雕方位对照。', 'Frontend prototype | P-01 desktop view pairing postal-building photos, bridge signage and bronze-relief orientation checks.')
+        ],
+        steps: B(['观察照片', '修复者标记', '审校者限定依据', '交换与修订', '保留判断或分歧'], ['Observe', 'Restorer marks', 'Reviewer checks scope', 'Exchange and revise', 'Retain a claim or disagreement'])
+      }),
       section('two-roles', ['03 / 两种角色，不是同一道题做两次', '03 / Two roles, two readings'], [
         ['两位角色先保留各自的材料和判断，再交换摘录、提出质疑并修订。共同确认需要真实的协作条件；“未知”和保留分歧也可以继续。', 'Each role first retains its own materials and judgment, then exchanges excerpts, challenges a claim and revises. Joint confirmation has explicit conditions; uncertainty and disagreement remain valid ways forward.'],
         ['调查轨迹把材料、行动和判断串起来。玩家可以从关键行动前另起试读，再返回原记录；后续证据不会被带回更早的分支。', 'The investigation history connects materials, actions and judgments. Readers can branch from before a key action and return to the original record; later evidence is not carried back into earlier branches.']
-      ], { images: [image('undelivered-desk.png', '交互原型｜P03 摘录与对照入口，角色可切换；图中档案属于虚构材料。', 'Prototype | P03 excerpt-comparison entry with role switching. Its archives are fictional.'), image('undelivered-history.png', '交互原型｜因果回看与分支试读。', 'Prototype | Causal history and branch rereading.')] }),
+      ], {
+        images: [
+          image('undelivered-evidence-desk.webp', '前端原型｜P-03 移动端证据工作台：针对待核对说法标注“支持／冲突／尚不能证明”三态关系；档案属于虚构材料。', 'Frontend prototype | P-03 mobile evidence desk: tagging excerpts as supporting, conflicting or insufficient against a target claim. Archives are fictional.'),
+          image('undelivered-history.png', '前端原型｜因果回看与分支试读。', 'Frontend prototype | Causal history and branch rereading.')
+        ]
+      }),
       section('route', ['04 / 一条路线，三种调查侧重', '04 / One route, three investigative lenses'], [
         ['西藏路桥 → 浙江路桥 → 福建路桥 → 山西路桥 → 河南路桥 → 四川路桥／邮政 → 乍浦路桥 → 外白渡桥 → 外滩源。遗存与记忆、桥梁与建筑、自然与共生共享八桥六段的连续路线。', 'Tibet Road Bridge → Zhejiang Road Bridge → Fujian Road Bridge → Shanxi Road Bridge → Henan Road Bridge → Sichuan Road Bridge / Post → Zhapu Road Bridge → Waibaidu Bridge → Rockbund. Memory, built space and ecology share one continuous route.'],
-        ['当前主流程已接通，部分空间推论仍待整体验收。现场照片、虚构档案与独立演练分别标注；照片核对不冒充玩家到场记录，申请、受理、执行与公开也分别保留。', 'The main flow is connected; some spatial reasoning still awaits end-to-end acceptance. Field photos, fictional archives and independent training are labeled separately. Photo review is not a claim of a player’s field visit; request, acceptance, execution and publication remain distinct states.']
-      ])
+        ['从开场、P01—P04 到四结局的完整流程已接通，结局附单逐项回指空间与档案依据。现场照片、虚构档案与独立演练分别标注；照片核对不冒充玩家到场记录，申请、受理、执行与公开也分别保留。', 'The full arc from opening and P01–P04 to all four endings is connected, with ending schedules pointing back to spatial and archival evidence item by item. Field photos, fictional archives and independent training are labeled separately; photo review never poses as a player’s field visit, and request, acceptance, execution and publication remain distinct states.']
+      ], {
+        images: [
+          image('undelivered-river-atlas.webp', '前端原型｜八桥六段苏州河矢量拓扑地图与 P-01 沿河实地影像索引。', 'Frontend prototype | Eight-bridge Suzhou Creek vector topology map and P-01 riverside photo index.'),
+          image('undelivered-ending-seal.webp', '前端原型｜终章“重新编址”朱印与逐项回查依据的河岸空间修复附单。', 'Frontend prototype | Ending C “Re-addressing” seal and itemized riverside spatial repair schedule.')
+        ]
+      }),
+      section('study-design', ['05 / 从可玩原型到受控实验', '05 / From playable prototype to controlled study'], [
+        ['原型内置独立的实验会话抽屉，可在同设备双人交接与单人双视角、含实景照片核验与纯文本对照之间构成 2×2 条件，导出阅读时长、摘录命中、角色切换、质疑修订与分支试读的结构化 JSON / CSV 日志，并与正式玩家存档隔离。', 'An isolated study-session drawer configures a 2×2 design crossing collaboration mode (paired handover vs. solo dual-role) with evidence modality (field-photo verification vs. text-only), exporting structured JSON/CSV telemetry on reading time, excerpt hits, role switches, challenges and branch rereads separately from normal player saves.']
+      ], {
+        images: [image('undelivered-telemetry.webp', '前端原型｜HCI 实验会话配置与 JSON / CSV 行为指标导出抽屉（图中数值为本地走查示例，非真人被试数据）。', 'Frontend prototype | HCI study-session drawer with JSON/CSV behavioral telemetry export (numbers shown are from a local walkthrough, not human-subject data).')]
+      })
     ],
-    sources: B(['开发计划：2026-11-10；版本标记 0.17，部分 0.18 接入待验收。', '实地照片与路线调整；river-content.mjs、investigation-content.mjs。'], ['Development plan: 2026-11-10; version 0.17 with partial 0.18 integration awaiting acceptance.', 'Field-photo audit; river-content.mjs and investigation-content.mjs.'])
+    sources: B(['开发计划：2026-11-20；版本标记 0.21，25 张实拍展示图、双角色非对称动作与 HCI 实验日志导出已接入并通过自动化测试，待开展真人受控用户实验。', '实地照片与路线调整；river-content.mjs、investigation-content.mjs、HCI受控实验主试手册.md。'], ['Development plan: 2026-11-20; version 0.21 with 25 field photos, asymmetric two-role actions and HCI study telemetry export connected and covered by automated tests; human-subject evaluation pending.', 'Field-photo audit; river-content.mjs, investigation-content.mjs and HCI study manual.'])
   },
   'deed-visualization': {
     question: B('先让人愿意读，再让空间值得探索。', 'Invite reading before inviting exploration.'),

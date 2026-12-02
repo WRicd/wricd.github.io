@@ -13,10 +13,11 @@ Retrieved on 2026-11-11 from the portfolio owner's public projects. PNG experime
 | shieldrl-gridworld-unsafe.png | [SafeRL-Shield/safe_rl_gridworld/results/9x9_unsafe.png](https://github.com/WRicd/SafeRL-Shield/blob/main/safe_rl_gridworld/results/9x9_unsafe.png) | 9d45968d6f0c290d6f75a7967ce3c4fd4d8e3bd4 |
 | shieldrl-watertank-unsafe.png | [SafeRL-Shield/safe_rl_watertank/results/watertank_unsafe.png](https://github.com/WRicd/SafeRL-Shield/blob/main/safe_rl_watertank/results/watertank_unsafe.png) | 70a70ac9cfc585b3894d7026d8443970f2b8e4b8 |
 
-## Live project screenshots
+## Live project screenshots & gameplay media
 
 - deedscape-overview.jpg: immersive view of [DeedScape](https://wric.dpdns.org/), captured 2026-11-11 at 1280 × 720.
 - deedscape-top-view.jpg: top-down view of the same live project, captured 2026-11-11 at 1280 × 720.
+- aftermath-title.webp, aftermath-anomaly.webp, aftermath-ghost.webp, aftermath-absorb.webp, aftermath-level.webp, and `assets/videos/aftermath-720p.mp4`: transcoded / extracted from the local gameplay trailer `Aftermath.mp4` (SHA-256 `2b35416d1fc28ed1d6a27f934774b1a59881b5e669d2e83aa3621a8ea9c3eb66`, 1896 × 1080 H.264/AAC, 3m28s).
 
 ## Interpretation
 

@@ -328,14 +328,19 @@ export function renderProjectDetail(project) {
     els.tags.appendChild(tag);
   });
 
+  const coverFigure = document.querySelector('.detail-cover');
   if (data.video) {
     els.video.src = toRootPath(data.video);
+    els.video.poster = toRootPath(data.img);
     els.video.hidden = false;
     els.mediaNote.textContent = copy.videoAvailable;
+    if (coverFigure) coverFigure.hidden = !data.case_study;
   } else {
     els.video.hidden = true;
     els.video.removeAttribute('src');
+    els.video.removeAttribute('poster');
     els.mediaNote.textContent = copy.videoMissing;
+    if (coverFigure) coverFigure.hidden = false;
   }
   els.mediaNote.hidden = !data.video;
 }

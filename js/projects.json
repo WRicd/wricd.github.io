@@ -161,7 +161,7 @@
     "video": "",
     "case_study": true,
     "lead": true,
-    "secondary_img": "assets/images/cases/undelivered-desk.png",
+    "secondary_img": "assets/images/cases/undelivered-evidence-desk.webp",
     "entry_hash": "letter",
     "color": "#fffdf9",
     "orbit": 0.42,
@@ -191,10 +191,13 @@
         "Physics Engine",
         "2.5D",
         "Level Design"
-      ]
+      ],
+      "cta": "Watch trailer & details",
+      "gallery_title": "Gameplay Stills",
+      "gallery_note": "Stills captured from the gameplay trailer above (transcoded from 1080p capture to 720p for web playback)."
     },
-    "img": "assets/images/unity_game_cover.png",
-    "video": "",
+    "img": "assets/images/project-media/aftermath-title.webp",
+    "video": "assets/videos/aftermath-720p.mp4",
     "page": "projects/template.html?id=unity-game",
     "tags": [
       "Unity",
@@ -206,7 +209,48 @@
     "repo": "",
     "demo": "",
     "detail": true,
-    "group": "play"
+    "group": "play",
+    "cta": "观看宣传片与详情",
+    "gallery_title": "实机画面",
+    "gallery_note": "画面截取自上方实机宣传视频（由 1080p 录屏转码为 720p 网页播放版）。",
+    "gallery": [
+      {
+        "src": "assets/images/project-media/aftermath-anomaly.webp",
+        "width": 1280,
+        "height": 730,
+        "caption": "坍塌空间中的引力异常区域与角色光点探索。",
+        "en": {
+          "caption": "Exploring gravitational-anomaly zones amid fractured architecture."
+        }
+      },
+      {
+        "src": "assets/images/project-media/aftermath-ghost.webp",
+        "width": 1280,
+        "height": 730,
+        "caption": "剧情关卡：受引力异常影响化为“量子幽灵”的科研人员与场景叙事。",
+        "en": {
+          "caption": "Story level: researchers turned into “quantum ghosts” by gravitational anomalies."
+        }
+      },
+      {
+        "src": "assets/images/project-media/aftermath-absorb.webp",
+        "width": 1280,
+        "height": 730,
+        "caption": "解谜机制：利用引力异常场吸收量子幽灵、推进机关路径。",
+        "en": {
+          "caption": "Puzzle mechanic: using gravitational-anomaly fields to absorb quantum ghosts and clear the path."
+        }
+      },
+      {
+        "src": "assets/images/project-media/aftermath-level.webp",
+        "width": 1280,
+        "height": 730,
+        "caption": "横版室内关卡：聚光照明引导下的平台跳跃与物理触发机关。",
+        "en": {
+          "caption": "Side-scrolling interior level: spotlight-guided platforming and physics triggers."
+        }
+      }
+    ]
   },
   {
     "name": "DeedScape",

@@ -85,7 +85,7 @@ customElements.define('site-header', SiteHeader);
 
 // Shared footer: contact, GitHub and last-updated date. Update LAST_UPDATED
 // when publishing content changes.
-const LAST_UPDATED = '2026-11';
+const LAST_UPDATED = '2026-12';
 
 class SiteFooter extends HTMLElement {
   connectedCallback() {
