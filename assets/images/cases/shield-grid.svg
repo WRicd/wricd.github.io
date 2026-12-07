@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc"><title id="title">ShieldRL action filtering illustration</title><desc id="desc">A policy proposes moving right into a hazard. A shield filters the action before execution. This is a mechanism illustration, not experiment data.</desc><rect width="1200" height="750" fill="#e9e7df"/><g fill="none" stroke="#929992" stroke-width="2"><path d="M100 150H700V650H100Z M220 150V650 M340 150V650 M460 150V650 M580 150V650 M100 250H700 M100 350H700 M100 450H700 M100 550H700"/></g><g fill="#333c39"><rect x="462" y="252" width="116" height="96"/><rect x="462" y="352" width="116" height="96"/><rect x="462" y="452" width="116" height="96"/><circle cx="400" cy="400" r="26"/><path d="M400 365V290 M380 312L400 288L420 312" fill="none" stroke="#333c39" stroke-width="8"/></g><path d="M432 400H535 M516 382L536 400L516 418" fill="none" stroke="#b4aaa0" stroke-width="6" stroke-dasharray="9 7"/><g font-family="Arial,sans-serif" fill="#222e2a"><text x="100" y="90" font-size="26" letter-spacing="3">SHIELDRL / BEFORE EXECUTION</text><text x="770" y="280" font-size="47">Propose.</text><text x="770" y="350" font-size="47">Check.</text><text x="770" y="420" font-size="47">Act.</text><text x="770" y="520" font-size="22">Right → blocked</text><text x="770" y="560" font-size="22">Up → allowed</text><text x="100" y="710" font-size="19">Static mechanism illustration · Not a training replay</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">ShieldRL formal shield synthesis and proactive action masking</title>
+<desc id="desc">Unified greatest fixed-point shield synthesis for safety games and POMDP belief supports. Unsafe actions receive a minus-infinity mask before execution. Neural monitors show 0.43% and 0.79% false-safe rates in 9x9 and 15x9 grids (100% at obstacle boundaries) and 0 POMDP collisions.</desc>
+<rect width="1200" height="750" fill="#f0eee8"/>
+<g font-family="Arial,sans-serif" fill="#18252c">
+  <text x="70" y="88" font-size="22" letter-spacing="3">SHIELDRL / FORMAL SYNTHESIS &amp; FIDELITY AUDIT</text>
+  <text x="70" y="168" font-size="52">Filter unsafe actions before execution.</text>
+  <text x="70" y="216" font-size="22" fill="#465862">Greatest fixed-point solver (Safety Games + POMDP Belief Supports) · Proactive −∞ masking</text>
+</g>
+<g fill="none" stroke="#b6bec2" stroke-width="2">
+  <path d="M70 258H570V628H70Z M170 258V628 M270 258V628 M370 258V628 M470 258V628 M70 350.5H570 M70 443H570 M70 535.5H570"/>
+</g>
+<g fill="#263c49">
+  <rect x="372" y="260" width="96" height="88.5"/>
+  <rect x="372" y="352.5" width="96" height="88.5"/>
+  <rect x="372" y="445" width="96" height="88.5"/>
+  <circle cx="320" cy="489" r="23"/>
+</g>
+<path d="M320 458V394 M303 413L320 392L337 413" fill="none" stroke="#263c49" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M348 489H426" fill="none" stroke="#8a7f78" stroke-width="5" stroke-dasharray="8 6"/>
+<path d="M402 475L430 503 M430 475L402 503" fill="none" stroke="#8a3b32" stroke-width="5" stroke-linecap="round"/>
+<g font-family="Arial,sans-serif" fill="#18252c">
+  <text x="635" y="305" font-size="36">Propose · Mask (−∞) · Act</text>
+  <text x="635" y="352" font-size="21" fill="#465862">Right → masked out before arg max / ε-explore</text>
+  <text x="635" y="388" font-size="21" fill="#263c49">Up → certified winning support retained</text>
+  <path d="M635 426H1130" stroke="#b6bec2"/>
+  <text x="635" y="498" font-size="52">0.43% / 0.79%</text>
+  <text x="635" y="534" font-size="20" fill="#465862">Neural false-safe rate in 9×9 / 15×9 (100% at obstacle boundaries)</text>
+  <text x="635" y="592" font-size="24">0 collisions</text>
+  <text x="790" y="592" font-size="20" fill="#465862">POMDP (8 seeds × 500 ep)</text>
+  <text x="635" y="626" font-size="24">0.0% / 3.1%</text>
+  <text x="790" y="626" font-size="20" fill="#465862">WaterTank / Driving violations · 89 property tests</text>
+  <text x="70" y="700" font-size="18" fill="#465862">Pure Python/NumPy fixed-point synthesis · Exhaustive static + visitation-weighted fidelity audit</text>
+</g>
+</svg>

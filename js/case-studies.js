@@ -100,7 +100,7 @@ export const caseStudies = {
   },
   'academic-dandelion': {
     question: B('从一位学者，走进 3,545 位学者的合作网络。', 'From one scholar into a collaboration network of 3,545.'),
-    cover: B('关系图概念示意，非当前系统运行截图。', 'Conceptual relationship illustration, not a screenshot of the current running system.'),
+    cover: B('基于同济版 network_workunit.json 真实 igraph 布局坐标离线渲染的匿名合作网络拓扑（3,310 个连通节点、12,073 条合作边；界面运行截图待补充）。', 'Anonymized collaboration topology rendered directly from Tongji’s network_workunit.json igraph coordinates (3,310 connected nodes, 12,073 edges; live UI screenshot to be added).'),
     sections: [
       section('search-flow', ['01 / 围绕单一浏览任务串联 5 类异构学术成果', '01 / One browsing flow across five scholarly output types'], [
         ['同济版整合 3,545 位学者档案及论文、专著、专利、奖项、项目五类异构学术成果。访客从全文或拼音搜索一位学者开始，按院系、年份或成果量筛选合作拓扑，再下钻查看具体成果详情。', 'The Tongji platform integrates 3,545 scholar profiles across papers, books, patents, awards and projects. Visitors search by name or pinyin, filter collaborations by faculty, year or output volume, and drill into individual records.']
@@ -110,7 +110,7 @@ export const caseStudies = {
         ['微观层面将每位学者的历年成果数量与年份分布映射为三维球面极角坐标（蒲公英冠层），并通过 MySQL → Elasticsearch 六索引同步 + Redis 热数据缓存 → Flask API → React / Three.js 联动响应。', 'At the individual level, longitudinal outputs map onto 3D spherical polar coordinates (dandelion crowns), served through MySQL → six-index Elasticsearch sync + Redis hot caching → Flask APIs → React / Three.js.']
       ], { steps: B(['虚拟边预引导 igraph','三维球冠坐标映射','ES + Redis + Flask','React / Three.js 漫游'], ['Virtual-edge igraph','3D spherical crown','ES + Redis + Flask','React / Three.js view']) }),
       section('versions', ['03 / 两个院校版本与展示范围说明', '03 / Two campus versions and scope notes'], [
-        ['同济版（iDVxLab 合作开发）采用“蒲公英田”三维隐喻；港科大版包含教授检索、论文与专利管理及多维统计视图，两者分别维护院校数据范围。本页概念封面不冒充实时运行帧率基准。', 'Developed collaboratively at Tongji iDVxLab, the Tongji version uses the 3D Dandelion Field metaphor while the HKUST version maintains its own institutional scope and statistical views. The conceptual cover is not presented as a runtime framerate benchmark.']
+        ['同济版（iDVxLab 合作开发）采用“蒲公英田”三维隐喻；港科大版包含教授检索、论文与专利管理及多维统计视图，两者分别维护院校数据范围。上方封面直接由同济版 igraph 静态拓扑数据匿名绘制，待后续替换为前端实机运行截图。', 'Developed collaboratively at Tongji iDVxLab, the Tongji version uses the 3D Dandelion Field metaphor while the HKUST version maintains its own institutional scope and statistical views. The cover above is plotted directly from anonymized Tongji igraph coordinates and will be paired with live UI screenshots.']
       ])
     ], sources: B(['同济版：network_new.py、backend/routes/tools.py、ES_import.py、frontend/my-app/src/nw_3d.js；港科大版：README 与 api_routes.py。'], ['Tongji: network_new.py, backend/routes/tools.py, ES_import.py, frontend/my-app/src/nw_3d.js. HKUST: README and api_routes.py.'])
   },
@@ -131,12 +131,12 @@ export const caseStudies = {
       section('assumptions', ['03 / 跨四类环境验证与形式化假设边界', '03 / Validation across four environments and formal scope'], [
         ['跨 4 类环境通过 89 项不变式与性质测试：水箱水位控制违规率由未屏蔽基线的 79.7%–92.1% 降至 0.0%（神经监督器在 1,188 对状态-动作上零误差模仿精确盾牌）；POMDP 网格（8 种子 × 500 幕）常开信念支持盾牌实现 0 碰撞（无盾基线 1,325 次），并复现平滑退出（67 次）显著优于骤停（204 次）。', 'Across 4 environments and 89 property tests: water-tank violations drop from 79.7%–92.1% to 0.0% (with exact neural imitation across all 1,188 state–action pairs); POMDP belief-support shielding reaches 0 collisions over 8 seeds × 500 episodes (vs. 1,325 unshielded), and smooth switch-off (67) outperforms abrupt termination (204).'],
         ['连续简化自动驾驶中，前瞻监督器将碰撞率由 81.1% 压降至 3.1%（回报由 37.5 升至 118.1），因采用有限步近似物理模型仍保留非零残余碰撞——精确盾牌的零违规保证严格依赖给定转移支持模型与运行时信念跟踪假设。', 'In continuous simplified driving, lookahead shielding cuts collisions from 81.1% to 3.1% (lifting return from 37.5 to 118.1), retaining nonzero residual crashes under an approximate kinematic model—illustrating that zero-violation guarantees hold strictly within the supplied transition-support model.']
-      ], { images: [{ src: 'assets/images/project-media/shieldrl-driving-crashes.png', caption: B('连续简化驾驶实验｜碰撞率由 81.1% 降至 3.1%（近似前瞻模型不宣称形式化零碰撞）。', 'Simplified continuous driving | Collisions cut from 81.1% to 3.1% under approximate lookahead.') }] })
+      ], { images: [image('shield-driving-crashes.webp', '连续简化驾驶跨种子实验（均值 ± 95% CI）｜前瞻屏蔽将碰撞率由 81.1% 压降至 3.1%。', 'Simplified continuous driving across seeds (mean ± 95% CI) | Lookahead shielding cuts crashes from 81.1% to 3.1%.')] })
     ], sources: B(['shield_synthesis/（统一最大不动点求解器）；analysis/r1_fidelity_analysis.py；89 项 pytest 性质测试套件。'], ['shield_synthesis/ (unified greatest fixed-point solver); analysis/r1_fidelity_analysis.py; 89-test property suite.'])
   },
   ts2r: {
     question: B('报告中的这句话，来自哪一段信号？', 'Which part of the signal supports this sentence?'),
-    cover: B('NASA B0005 第 168 个放电周期；原项目多通道电压与温度遥测图。', 'NASA B0005, discharge cycle 168. Multi-channel voltage and temperature telemetry.'),
+    cover: B('依据 NASA B0005 第 168 周期分窗遥测与跨电芯审计结果制作的语义回溯示意。', 'Traceable reporting overview derived from NASA B0005 cycle-168 sliding-window telemetry and cross-cell audit results.'),
     sections: [
       section('report-example', ['01 / 50 点滑窗形态映射：从一句话回到实测区间', '01 / 50-point sliding-window mapping: trace each sentence to measurements'], [
         ['将 NASA 锂电多通道老化数据（B0005 / B0006 / B0007 共 504 个放电周期）按 50 点滑窗量化趋势、均值、极值与相对时间位置，生成逐句可回溯的双语语义报告。点选下方任一语句即可定位对应测量区间与触发规则。', 'Multi-channel NASA battery aging telemetry (504 discharge cycles across B0005, B0006 and B0007) is segmented via a 50-point sliding window to quantify trends, extrema and timing into sentence-traceable bilingual reports. Select a statement below to highlight its measured interval and rule.']
@@ -145,7 +145,11 @@ export const caseStudies = {
         ['为阻断标签泄漏，预测输入显式剥离报告诊断结论段、容量与 SOH，构建 63 维纯遥测与历史差分因果协议（两方向物理电芯完全隔离 × 未来 1、5、10 周期），并通过“测试集篡改不影响训练张量”等机读泄漏审计。', 'To block label leakage, diagnostic conclusions, capacity and SOH are stripped from inputs under a 63-dim V/I/T causal protocol (two physical cross-cell split directions × 1-, 5- and 10-cycle horizons), verified by automated machine-readable leakage audits.'],
         ['实验对比 6 类架构并提出时域感知自适应语义门控 g_k = σ(W[z_n, z_r, e_k]) 及 5 组同规格消融：剥离诊断结论的独立报告分支（report_only）在 5/6 跨电芯 × 时域配置上 F1 优于纯数值基线，100 次置换检验确认全部 6 组 AUROC 显著（p = 0.010，0.822–0.926）。', 'Benchmarking 6 architectures and Horizon-Aware Adaptive Semantic Gating g_k = σ(W[z_n, z_r, e_k]) with 5 matched ablations shows that the conclusion-free report_only branch outperforms numeric_only in F1 across 5/6 cross-cell × horizon settings, with 100 permutation tests confirming AUROC significance (p = 0.010, 0.822–0.926) in all 6 settings.']
       ], {
-        metrics: B([['5 / 6','单分支 F1 优于数值基线'],['p = 0.010','6 组置换检验 AUROC 显著性'],['504','NASA 锂电放电周期']], [['5 / 6','Report-only F1 > numeric baseline'],['p = 0.010','Permutation AUROC across all 6'],['504','NASA discharge cycles']])
+        metrics: B([['5 / 6','单分支 F1 优于数值基线'],['p = 0.010','6 组置换检验 AUROC 显著性'],['504','NASA 锂电放电周期']], [['5 / 6','Report-only F1 > numeric baseline'],['p = 0.010','Permutation AUROC across all 6'],['504','NASA discharge cycles']]),
+        images: [
+          image('ts2r-architecture.webp', '表征与融合架构对比｜纯数值分支、去诊断语义报告分支与时域感知自适应语义门控。', 'Representation & fusion comparison | Numeric-only baseline, diagnosis-free report branch and Horizon-Aware Adaptive Semantic Gating.'),
+          image('ts2r-permutation.webp', '100 次语义置换显著性检验｜全部 6 组跨电芯 × 时域配置 AUROC 经验显著性 p = 0.010。', '100-iteration semantic permutation test | Empirical AUROC significance p = 0.010 across all 6 cross-cell × horizon settings.')
+        ]
       }),
       section('negative-result', ['03 / 融合校准边界审计：为什么高 AUROC 与固定阈值 F1 需要分层解释', '03 / Fusion calibration boundary: why high AUROC and fixed-threshold F1 diverge'], [
         ['进一步在匹配网络宽度、联合样本与优化器的自适应门控融合消融中审计发现：小样本跨电芯分布偏移会导致固定分类阈值校准偏移（可能同时出现 0.945 的高 AUROC 与偏低的固定阈值 F1），复杂门控融合相对移除报告支路在固定阈值 F1 上并未一致获益。', 'Matched-width ablations of the full adaptive fusion network further reveal a small-sample cross-cell threshold-calibration boundary: under cross-cell distribution shift, high ranking AUROC (up to 0.945) can coexist with miscalibrated fixed-threshold F1, so complex gated fusion does not yield uniform fixed-threshold F1 gains over removing the report branch.'],

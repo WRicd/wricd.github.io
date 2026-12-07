@@ -13,7 +13,6 @@ OUT.mkdir(parents=True, exist_ok=True)
 SOURCES = {
     'undelivered-river.jpg': 'Undelivered/prototype/assets/field/postal-clock.jpg',
     'undelivered-clearance.jpg': 'Undelivered/prototype/assets/field/clearance.jpg',
-    'undelivered-desk.png': 'Undelivered/output/prototype-preview/p03-evidence-desk.png',
     'undelivered-history.png': 'Undelivered/output/prototype-preview/causal-history.png',
     'deedscape-prelude.png': 'DeedScape/docs/previews/continuous-narrative-desktop.png',
     'deedscape-reader.png': 'DeedScape/docs/previews/soft-light-reader-desktop.png',
@@ -23,7 +22,6 @@ SOURCES = {
     'ad-horizons.png': 'AD-TabFusion/outputs/phase_d/figures/mci_risk_by_horizon.png',
     'shield-fidelity.png': 'ShieldRL/analysis/r1_fidelity_scatter.png',
     'ts2r-signal.png': 'TS2R/results/figures/b0005_voltage_temperature.png',
-    'ts2r-cross-battery.png': 'TS2R/results/figures/horizon_f1_comparison.png',
 }
 manifest = []
 for name, relative in SOURCES.items():

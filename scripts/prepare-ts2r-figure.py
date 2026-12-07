@@ -64,13 +64,6 @@ for row_index, split in enumerate(splits):
 fig.text(.075, .062, '3 batteries · 504 cycles in source cohort · seed 20260811 · matched joint training', fontsize=11)
 fig.text(.075, .032, 'Pooled test-cycle F1. Correlated cycles and overlapping horizons; no significance test. Risk includes persistence.', fontsize=10)
 OUT.mkdir(parents=True, exist_ok=True)
-fig.savefig(OUT / 'ts2r-matched-ablation.png', dpi=150, facecolor=fig.get_facecolor())
 fig.savefig(OUT / 'ts2r-matched-ablation.svg', facecolor=fig.get_facecolor())
 plt.close(fig)
-sources = [SOURCE / 'validation/matched_ablation_deltas.csv', SOURCE / 'adaptive_ablation.csv']
-manifest = {'files': ['ts2r-matched-ablation.png', 'ts2r-matched-ablation.svg'],
-            'method': 'Plot original matched ablation F1, test sample counts and report-branch deltas; no model rerun.',
-            'sources': [{'path': str(p.relative_to(ROOT.parent)).replace('\\', '/'),
-                         'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
-(OUT / 'ts2r-matched-ablation.sources.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
-print('Rendered 6 matched TS2R settings from the current audit CSVs.')
+print('Rendered 6 matched TS2R settings (SVG) from the current audit CSVs.')

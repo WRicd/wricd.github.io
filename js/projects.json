@@ -114,7 +114,7 @@
         "Statistical Audit"
       ]
     },
-    "img": "assets/images/cases/ts2r-signal.png",
+    "img": "assets/images/cases/ts2r-cover.svg",
     "tags": [
       "Time Series",
       "Traceable Reports",
@@ -331,7 +331,7 @@
         "MySQL"
       ]
     },
-    "img": "assets/images/dandelion.webp",
+    "img": "assets/images/cases/dandelion-cover.webp",
     "tags": [
       "React",
       "Three.js",
@@ -373,7 +373,7 @@
         "Generative Art"
       ]
     },
-    "img": "assets/images/cases/vidi-02-card.webp",
+    "img": "assets/images/cases/vidi-cover.webp",
     "tags": [
       "Rust",
       "Tauri",

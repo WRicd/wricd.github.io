@@ -55,11 +55,6 @@
     "sha256": "3cd7be5a32a1bdcc6b3697286523f0f7c786d05e841ed1567a22b43fde0ca244"
   },
   {
-    "file": "ts2r-cross-battery.png",
-    "source": "TS2R/results/figures/horizon_f1_comparison.png",
-    "sha256": "0a8e869edc7e92e122dce2cb1a43e3eec7b7612c2cfe20ab1730ff05e8c8ee4c"
-  },
-  {
     "file": "vidi-01.svg, vidi-02.svg, vidi-03.svg",
     "source": "Vidi/src-tauri/src/badge.rs",
     "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
@@ -99,5 +94,32 @@
     "file": "undelivered-async-relay.webp",
     "source": "Undelivered/output/prototype-preview/v2-mobile-async-relay.png",
     "sha256": "e4fd30c2246e342f5bf94f732598755e81726664fdc59204f2bb530c7c7fc35c"
+  },
+  {
+    "file": "dandelion-cover.webp",
+    "source": "Dandelion/backend/static/network_workunit.json",
+    "sha256": "1542be4e504b0bdb25c3d41ca11194c807d2dc97ce4bcfd9cb85223acfedbe37",
+    "method": "Direct anonymized topology render of 3,310 connected nodes and 12,073 collaboration edges from Tongji igraph layout."
+  },
+  {
+    "file": "ts2r-architecture.webp",
+    "source": "Archive/TS2R/docs/figures/fig3_representation_comparison.png",
+    "sha256": "032695c2505d92c5e9d24cb465478ea82c3f09608c931d8528f21ba60c18c578"
+  },
+  {
+    "file": "ts2r-permutation.webp",
+    "source": "Archive/TS2R/docs/figures/fig8_permutation_test.png",
+    "sha256": "971d9dda8257a739698b6c0257a4a7599b5c5c1f705d2806ad76fb88f2c84227"
+  },
+  {
+    "file": "shield-driving-crashes.webp",
+    "source": "Archive/ShieldRL/safe_rl_driving_simplified/results/driving_crashes.png",
+    "sha256": "e1d84d676b0ab77df21fd20ba061a09bb89ec63f758710cf50547d6bb8a37285"
+  },
+  {
+    "file": "vidi-cover.webp",
+    "source": "Vidi/src-tauri/src/badge.rs",
+    "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
+    "method": "16:10 comparison triptych composed from vidi-01.svg, vidi-02.svg and vidi-03.svg exported by the original Rust generator."
   }
 ]

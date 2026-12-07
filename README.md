@@ -22,11 +22,8 @@ Richard Wang 的个人作品集主页——静态站点，Three.js 星空交互�
 ├── index.html                     # 中文主页：Three.js 星空 + 精选项目 + 侧边栏
 ├── 404.html                       # GitHub Pages 404 页（双语）
 ├── robots.txt / sitemap.xml       # 搜索收录（暂用 wricd.github.io，换域名时同步更新）
-├── DESIGN/                        # 设计系统（唯一样式来源）
-│   ├── DESIGN.md                  # 样式规范：色彩、字阶、间距、组件、Do/Don't
-│   ├── tokens.json                # W3C 设计令牌
-│   ├── theme.css                  # Tailwind v4 @theme 版令牌
-│   └── variables.css              # CSS 自定义属性版令牌
+├── DESIGN/
+│   └── DESIGN.md                  # 唯一样式规范：色彩、字阶、间距、组件、Do/Don't
 ├── css/style.css                  # 全局样式（实现 DESIGN.md，含无障碍适配与打印样式）
 ├── js/
 │   ├── main.js                    # 主页入口：协调数据、星空、UI
@@ -122,8 +119,6 @@ node scripts/generate-sitemap.mjs
 需要重新导出时，在相邻目录准备原项目仓库，再运行 `python scripts/prepare-case-media.py`。
 脚本需要 Python、Node.js、Rust 及 `wasm32-wasip1` target；Vidi 使用原 Rust 生成器导出 SVG，页面切换的是三组预生成样例。
 
-TS2R 审计对照图由 `python scripts/prepare-ts2r-figure.py` 单独生成，需要 Matplotlib；输入为相邻 TS2R 仓库的当前审计 CSV，输出包含 PNG、SVG 和来源摘要。
-
-本轮范围、验收与待补媒体见 `docs/portfolio-update-2026-11-12.md`。
+TS2R 审计对照图由 `python scripts/prepare-ts2r-figure.py` 单独生成，需要 Matplotlib；输入为相邻 TS2R 仓库的当前审计 CSV，输出 SVG 图表。
 
 简历 PDF（ssets/resume/）与分享图（ssets/og/）由本地 Edge 无头模式生成；修改简历或首屏后需重新导出。
