@@ -1,8 +1,8 @@
 # Academic Dandelion — 来源说明 / Source notes
 
-整理 / Compiled: 2026-11-12
+整理 / Compiled: 2026-12-07
 
-两个院校版本合为一个案例，数据范围仍分别维护。现有封面为概念图；没有用源码推断实际性能或个人独占贡献。 / Two campus versions with separate data scopes. The cover is conceptual. Source inspection does not establish rendering benchmarks or exclusive individual authorship.
+同济版（iDVxLab 合作开发）整合 3,545 位学者与论文、专著、专利、奖项、项目五类异构成果，采用 igraph 低度数虚拟边预引导 + 10,000 轮 graphopt 布局、三维球冠坐标映射与 MySQL / Redis / Elasticsearch 多索引同步检索；港科大版维护独立院校数据范围。现有封面为概念示意，不作为运行时帧率基准。 / Tongji version covers 3,545 scholars across 5 output types with virtual-edge igraph layout, 3D spherical crown mapping and MySQL/Redis/Elasticsearch search; HKUST version maintains separate institutional data. Conceptual cover only.
 
 ## 本地依据 / Local source references
 

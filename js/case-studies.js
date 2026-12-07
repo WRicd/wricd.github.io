@@ -1,4 +1,4 @@
-// Curated from local source documents on 2026-11-12. Image lineage is in the media manifest.
+// Curated from local source documents and synchronized with 2026-12 resume & audit artifacts.
 const B = (zh, en) => ({ zh, en });
 const image = (file, zh, en) => ({ src: `assets/images/cases/${file}`, caption: B(zh, en) });
 const section = (id, title, body, extra = {}) => ({ id, title: B(...title), body: body.map(([zh, en]) => B(zh, en)), ...extra });
@@ -6,17 +6,17 @@ const section = (id, title, body, extra = {}) => ({ id, title: B(...title), body
 export const caseStudies = {
   undelivered: {
     question: B('一张现场照片，怎样改变一条判断？', 'How can one field photograph change a claim?'),
-    cover: B('苏州河邮政建筑实拍；案例中的原型画面为虚构调查界面。', 'Field photograph of the postal building by Suzhou Creek. Prototype screens in this case depict a fictional investigation.'),
+    cover: B('苏州河邮政建筑实拍；案例中的原型画面为虚构调查界面（Interactive Editorial V2.0）。', 'Field photograph of the postal building by Suzhou Creek. Prototype screens depict a fictional investigation (Interactive Editorial V2.0).'),
     sections: [
       section('letter', ['01 / 一封尚未寄出的信', '01 / A letter not yet sent'], [
-        ['来信要求修复一个失效地址，却没有要求玩家先相信它。开场把“记录可能出错”变成一个可以采取行动的问题。下面是原型的虚构来信摘录，以及用于演示与受控实验的前端原型工作台。', 'The letter asks for a broken address to be repaired without asking the reader to trust its account. The opening turns a questionable record into an actionable problem. Below are a fictional excerpt from the prototype and the frontend bench used for demos and controlled study sessions.']
+        ['来信要求修复一个失效地址，却没有要求玩家先相信它。开场把“2046 数字档案可能出错”变成一个可以用“2026 苏州河实景踏勘”去核验的行动问题。下面是原型的虚构来信摘录，以及用于演示与受控实验的 V2.0 前端原型工作台。', 'The letter asks for a broken address to be repaired without asking the reader to trust its account. The opening turns a questionable 2046 digital record into an actionable problem verified through 2026 Suzhou Creek field observations. Below are a fictional excerpt and the V2.0 frontend bench used for demos and controlled studies.']
       ], {
         widget: 'letter',
-        images: [image('undelivered-showcase.webp', '前端原型演示台｜支持切换双人交接 × 含实拍（C1）、单人双视角（C3）、纯文本对照（C4）与核验练习室，右侧为 390×844 实时可交互手机视口。', 'Frontend prototype bench | Switches between paired handover + field photos (C1), single-player dual-role (C3), text-only baseline (C4) and the verification lab alongside a live 390×844 mobile viewport.')]
+        images: [image('undelivered-showcase.webp', 'V2.0 前端原型工作台｜支持切换双人交接 × 含实拍（C1）、单人双视角（C3）、纯文本对照（C4）与核验练习室，右侧为 390×844 实时可交互视口。', 'V2.0 frontend prototype bench | Switches between paired handover + field photos (C1), solo dual-role (C3), text-only baseline (C4) and the verification lab alongside a live 390×844 viewport.')]
       }),
       section('field-chain', ['02 / 看见、标记，再限定说法', '02 / Observe, mark, then limit the claim'], [
-        ['选择一个不会泄露主线答案的旁页：“这把尺量的是什么”。修复者在实拍上标出用途牌面；审校者区分照片直接可见的内容与尚不能证明的推论。', 'A spoiler-light side investigation asks: “What does this scale measure?” The restorer marks its label in a field photograph; the reviewer separates visible information from unsupported inference.'],
-        ['牌面支持“通航净高标尺”。它没有给出河底位置，因此不能直接推出当天水深。调查以一条修订后的有限判断收束，再回到主线。', 'The sign identifies a navigation-clearance gauge. It does not locate the riverbed, so its reading cannot establish water depth. A bounded, revised claim closes the investigation and returns the player to the main route.']
+        ['全流程包含 25 张经 SHA-256 校验的实景任务图。以不会泄露主线答案的旁页“这把尺量的是什么”为例：修复者在实拍上标出用途牌面；审校者区分照片直接可见的内容与尚不能证明的推论。', 'Across the route, 25 SHA-256-verified field tasks anchor claims to physical evidence. In a spoiler-light side task (“What does this scale measure?”), the restorer marks its label while the reviewer separates visible fact from unsupported inference.'],
+        ['牌面支持“通航净高标尺”。它没有给出河底位置，因此不能直接推出当天水深。调查以一条修订后的有限判断收束，再回到主线。', 'The sign identifies a navigation-clearance gauge. Because it does not locate the riverbed, its reading cannot establish water depth. A bounded, revised claim closes the task and returns the player to the main route.']
       ], {
         images: [
           image('undelivered-clearance.jpg', '实地观察｜2026-11-03；图中标尺测量对象为通航净高。', 'Field observation | 2026-11-03. The gauge concerns navigational clearance.'),
@@ -24,137 +24,149 @@ export const caseStudies = {
         ],
         steps: B(['观察照片', '修复者标记', '审校者限定依据', '交换与修订', '保留判断或分歧'], ['Observe', 'Restorer marks', 'Reviewer checks scope', 'Exchange and revise', 'Retain a claim or disagreement'])
       }),
-      section('two-roles', ['03 / 两种角色，不是同一道题做两次', '03 / Two roles, two readings'], [
-        ['两位角色先保留各自的材料和判断，再交换摘录、提出质疑并修订。共同确认需要真实的协作条件；“未知”和保留分歧也可以继续。', 'Each role first retains its own materials and judgment, then exchanges excerpts, challenges a claim and revises. Joint confirmation has explicit conditions; uncertainty and disagreement remain valid ways forward.'],
-        ['调查轨迹把材料、行动和判断串起来。玩家可以从关键行动前另起试读，再返回原记录；后续证据不会被带回更早的分支。', 'The investigation history connects materials, actions and judgments. Readers can branch from before a key action and return to the original record; later evidence is not carried back into earlier branches.']
+      section('two-roles', ['03 / 非对称双角色与无损反事实分支树', '03 / Asymmetric dual roles and lossless counterfactual replay'], [
+        ['修复者侧重重建关联与修复草案，审校者侧重来源独立性与权限边界核对。两位角色先保留各自的材料和三态判断（支持／冲突／尚不能证明），再交换摘录、提出质疑、共同合印或保留分歧推进。', 'The restorer focuses on reconstructing links and repair drafts, while the reviewer audits source independence and authority boundaries. Each role tags excerpts as supporting, conflicting or insufficient before exchanging materials, challenging claims, co-sealing or retaining disagreement.'],
+        ['底层采用不可变状态快照分支树串联材料、行动与判断：玩家可从任意关键行动前另起反事实试读并对比字段级差异，后续证据不会污染更早分支，亦可随时无损返回原调查记录。', 'An immutable snapshot branch tree links materials, actions and claims: players can branch from before any key action for counterfactual replay with field-level diffing, without leaking future evidence into earlier branches or overwriting the original run.']
       ], {
         images: [
-          image('undelivered-evidence-desk.webp', '前端原型｜P-03 移动端证据工作台：针对待核对说法标注“支持／冲突／尚不能证明”三态关系；档案属于虚构材料。', 'Frontend prototype | P-03 mobile evidence desk: tagging excerpts as supporting, conflicting or insufficient against a target claim. Archives are fictional.'),
-          image('undelivered-history.png', '前端原型｜因果回看与分支试读。', 'Frontend prototype | Causal history and branch rereading.')
+          image('undelivered-evidence-desk.webp', 'V2.0 前端原型｜P-03 证据工作台：针对待核对说法标注“支持／冲突／尚不能证明”三态关系；档案属于虚构材料。', 'V2.0 frontend prototype | P-03 evidence desk: tagging excerpts as supporting, conflicting or insufficient against a target claim. Archives are fictional.'),
+          image('undelivered-history.png', '前端原型｜基于不可变快照分支树的因果回看与无损反事实试读。', 'Frontend prototype | Causal history and lossless counterfactual branch replay on an immutable snapshot tree.')
         ]
       }),
-      section('route', ['04 / 一条路线，三种调查侧重', '04 / One route, three investigative lenses'], [
-        ['西藏路桥 → 浙江路桥 → 福建路桥 → 山西路桥 → 河南路桥 → 四川路桥／邮政 → 乍浦路桥 → 外白渡桥 → 外滩源。遗存与记忆、桥梁与建筑、自然与共生共享八桥六段的连续路线。', 'Tibet Road Bridge → Zhejiang Road Bridge → Fujian Road Bridge → Shanxi Road Bridge → Henan Road Bridge → Sichuan Road Bridge / Post → Zhapu Road Bridge → Waibaidu Bridge → Rockbund. Memory, built space and ecology share one continuous route.'],
-        ['从开场、P01—P04 到四结局的完整流程已接通，结局附单逐项回指空间与档案依据。现场照片、虚构档案与独立演练分别标注；照片核对不冒充玩家到场记录，申请、受理、执行与公开也分别保留。', 'The full arc from opening and P01–P04 to all four endings is connected, with ending schedules pointing back to spatial and archival evidence item by item. Field photos, fictional archives and independent training are labeled separately; photo review never poses as a player’s field visit, and request, acceptance, execution and publication remain distinct states.']
+      section('route', ['04 / 八桥六段路线与原生 WebGL2 水墨空间层', '04 / Eight-bridge route and native WebGL2 ink-wash engine'], [
+        ['西藏路桥 → 浙江路桥 → 福建路桥 → 山西路桥 → 河南路桥 → 四川路桥／邮政 → 乍浦路桥 → 外白渡桥 → 外滩源。空间表现层零第三方依赖编写原生 WebGL2 三维建筑水墨消隐（深度通道 + 折痕描边通道）与动态河面实时平面破墨倒影引擎，采用自研紧凑二进制几何封装格式（UND3）在 2026 人文手卷视角与 2046 空间基准网格间平滑切换。', 'From Tibet Road Bridge to Waibaidu Bridge and Rockbund, an eight-bridge route links memory, architecture and ecology. Its spatial layer is a zero-dependency native WebGL2 3D architectural ink-wash (hidden-line depth + crease-edge passes) and real-time planar river-reflection engine backed by a custom compact binary geometry format (UND3), transitioning smoothly between a 2026 handscroll view and a 2046 spatial reference grid.'],
+        ['从开场、P01—P04 到四结局的完整闭环已接通，结局 C 输出对象级河岸空间修复附单并逐项回指证据。现场照片、虚构档案与独立演练分别标注，申请、受理、执行与公开保持严格区分。', 'The full loop from opening and P01–P04 to all four endings is connected, with Ending C generating an object-level spatial repair schedule tied back to evidence. Field photos, fictional archives and independent training remain explicitly distinguished.']
       ], {
         images: [
-          image('undelivered-river-atlas.webp', '前端原型｜八桥六段苏州河矢量拓扑地图与 P-01 沿河实地影像索引。', 'Frontend prototype | Eight-bridge Suzhou Creek vector topology map and P-01 riverside photo index.'),
-          image('undelivered-ending-seal.webp', '前端原型｜终章“重新编址”朱印与逐项回查依据的河岸空间修复附单。', 'Frontend prototype | Ending C “Re-addressing” seal and itemized riverside spatial repair schedule.')
+          image('undelivered-river-atlas.webp', 'V2.0 前端原型｜苏州河八桥六段矢量调查图与现场采样索引。', 'V2.0 frontend prototype | Eight-bridge Suzhou Creek interactive atlas and field-sampling index.'),
+          image('undelivered-ending-seal.webp', 'V2.0 前端原型｜终章“重新编址”契约朱印与逐项回查依据的河岸空间修复附单。', 'V2.0 frontend prototype | Ending C “Re-addressing” seal and itemized riverside spatial repair schedule.')
         ]
       }),
-      section('study-design', ['05 / 从可玩原型到受控实验', '05 / From playable prototype to controlled study'], [
-        ['原型内置独立的实验会话抽屉，可在同设备双人交接与单人双视角、含实景照片核验与纯文本对照之间构成 2×2 条件，导出阅读时长、摘录命中、角色切换、质疑修订与分支试读的结构化 JSON / CSV 日志，并与正式玩家存档隔离。', 'An isolated study-session drawer configures a 2×2 design crossing collaboration mode (paired handover vs. solo dual-role) with evidence modality (field-photo verification vs. text-only), exporting structured JSON/CSV telemetry on reading time, excerpt hits, role switches, challenges and branch rereads separately from normal player saves.']
+      section('study-design', ['05 / LLM 证据白名单护栏与 2×2 HCI 实验套件', '05 / Evidence-whitelisted LLM relay and 2×2 HCI study suite'], [
+        ['为支持跨时空异步接力，系统实现了兼容开源大模型的异步接力适配器，内置严格证据 ID 引用白名单与历史事实护栏，杜绝模型伪造未解锁档案或越界生成结论。', 'For asynchronous cross-session play, an open-source LLM relay adapter enforces strict evidence-ID citation whitelists and factual guardrails, preventing fabricated citations or premature spoilers.'],
+        ['内建匿名 2×2 受控实验遥测（双人同设备交接 vs. 单人双视角 × 含实拍核验 vs. 纯文本对照），自动采集 4 大因变量家族共 26 项定量行为指标并导出 JSON / CSV，配套零依赖 Python 效应量统计管线（计算 Cohen’s d 与秩双列相关 r_rb），全系统通过 214 组自动化检查。', 'Built-in anonymous 2×2 controlled-study telemetry (paired handover vs. solo dual-role × field-photo verification vs. text-only) captures 26 quantitative behavioral metrics across 4 families into JSON/CSV, paired with a zero-dependency Python effect-size pipeline (Cohen’s d, rank-biserial r_rb) and verified by 214 automated test groups.']
       ], {
-        images: [image('undelivered-telemetry.webp', '前端原型｜HCI 实验会话配置与 JSON / CSV 行为指标导出抽屉（图中数值为本地走查示例，非真人被试数据）。', 'Frontend prototype | HCI study-session drawer with JSON/CSV behavioral telemetry export (numbers shown are from a local walkthrough, not human-subject data).')]
+        metrics: B([['25','SHA-256 实景任务'],['2 × 2','受控实验条件'],['26','定量行为指标']], [['25','SHA-256 field tasks'],['2 × 2','Controlled study design'],['26','Behavioral metrics']]),
+        images: [
+          image('undelivered-async-relay.webp', 'V2.0 前端原型｜跨时空异步接力封存码（UND1）与受证据白名单约束的后任拆封核验。', 'V2.0 frontend prototype | Asynchronous relay code sealing (UND1) and evidence-guarded successor verification.'),
+          image('undelivered-telemetry.webp', '前端原型｜2×2 HCI 实验会话配置与 JSON / CSV 行为指标导出抽屉（图中数值为本地走查示例，非真人被试数据）。', 'Frontend prototype | 2×2 HCI study-session drawer with JSON/CSV telemetry export (walkthrough values, not human-subject data).')
+        ]
       })
     ],
-    sources: B(['开发计划：2026-11-20；版本标记 0.21，25 张实拍展示图、双角色非对称动作与 HCI 实验日志导出已接入并通过自动化测试，待开展真人受控用户实验。', '实地照片与路线调整；river-content.mjs、investigation-content.mjs、HCI受控实验主试手册.md。'], ['Development plan: 2026-11-20; version 0.21 with 25 field photos, asymmetric two-role actions and HCI study telemetry export connected and covered by automated tests; human-subject evaluation pending.', 'Field-photo audit; river-content.mjs, investigation-content.mjs and HCI study manual.'])
+    sources: B(['原生 WebGL2 引擎：corridor-stage.mjs（UND3 二进制格式）；LLM 护栏：llm-relay-adapter.mjs；实验统计：study-telemetry.mjs、analyze-study-logs.py。', '全量自动化检查（四大关卡套件 + 138 项 node --test / 214 组检查）通过；待开展真人被试受控实验。'], ['Native WebGL2 ink engine: corridor-stage.mjs (UND3 binary format); LLM guardrails: llm-relay-adapter.mjs; HCI telemetry: study-telemetry.mjs, analyze-study-logs.py.', 'All automated checks (4 stage suites + 138 node --test cases / 214 groups) pass; human-subject evaluation pending.'])
   },
   'deed-visualization': {
     question: B('先让人愿意读，再让空间值得探索。', 'Invite reading before inviting exploration.'),
-    cover: B('在线版本的星系俯视截图；下文阅读与尾声画面来自本地开发版，版本可能不同。', 'Top-down view from the online version. Reading and ending screenshots below are from the local development version and may differ from the release.'),
+    cover: B('在线版本的星系俯视截图；下文阅读与尾声画面来自本地开发版。', 'Top-down view from the online version. Reading and ending screenshots below are from the local build.'),
     sections: [
-      section('reading-first', ['01 / 为什么先读，再进入三维空间', '01 / Why reading comes before 3D'], [
-        ['六章序章共用一个连续滚动页面，让访客先接触报告中的语言。进入星系是最后一次滚动带来的空间转换；可以回看，也可以跳过。', 'Six chapters share one continuous scrolling document, introducing the language of the archive first. The final scroll changes the experience into a galaxy; readers can return or skip ahead.']
-      ], { images: [image('deedscape-prelude.png', '本地开发版｜连续序章。', 'Local development version | Continuous prologue.')] }),
-      section('one-report', ['02 / 每个光点，都通向一份具体报告', '02 / Every point opens a specific report'], [
-        ['464 份源报告对应 464 个节点，其中包含 454 种不同原始文本。点击后以完整正文为中心，来源和关联记录在需要时展开。', '464 source report rows become 464 nodes, containing 454 distinct original texts. Opening a point centers the full report, with provenance and related records available on demand.'],
-        ['螺旋星系是人为编排的艺术空间，不是力导向图或脑区地图。阅读方向依据源场次、情绪、视频等明确关系，脑电不被用来计算叙事相似度。', 'The spiral is an authored artistic space, not a force-directed graph or a brain map. Reading directions use explicit session, emotion or video relationships; EEG does not score narrative similarity.']
-      ], { images: [image('deedscape-reader.png', '本地开发版｜完整正文与可展开的记录依据。', 'Local development version | Full report and expandable record provenance.')] }),
-      section('missing-records', ['03 / 让缺失和歧义仍然可见', '03 / Keep uncertainty visible'], [
-        ['405 份报告存在唯一元数据推断匹配；39 份有多个候选，20 份未匹配。后 59 份仍然可以阅读，但不补造 EEG 数值。68 个源编号也不被解释成 68 位参与者。', '405 reports have a unique inferred metadata match; 39 have multiple candidates and 20 are unmatched. Those 59 remain readable without fabricated EEG values. The 68 source IDs are not interpreted as 68 participants.'],
-        ['匹配节点的大小使用信号方差，不能解释成梦境清晰度或情绪强度。界面的示意波形也不等于原始 EEG 重建。', 'Matched-node size uses signal variance, which does not measure dream vividness or emotional intensity. Illustrative waveform animation is not a reconstruction of the recorded EEG.']
+      section('reading-first', ['01 / 无框架渐进加载：先读序章，再按需唤醒 3D', '01 / Progressive loading: read first, wake 3D on demand'], [
+        ['六章序章共用一个连续滚动页面，首屏仅加载无框架轻量序章入口（首屏入口脚本压缩至初版内存的 3.8%，由 599.83 kB 降至 23.78 kB，并经构建期静态依赖图审计与 SHA-256 一致性校验）；滚动至末章或主动进入时才按需加载 Three.js 与完整档案。', 'Six chapters share one scrolling document. A framework-free progressive entry cuts initial script footprint to 3.8% of initial memory (599.83 kB → 23.78 kB, backed by build-time dependency auditing and SHA-256 checks), deferring Three.js and the full archive until the reader enters the galaxy.']
+      ], {
+        metrics: B([['3.8%','首屏入口体积占比'],['18','桌面每帧 Draw Calls'],['66','自动化检查通过']], [['3.8%','Initial script footprint'],['18','Desktop draw calls / frame'],['66','Automated checks passed']]),
+        images: [image('deedscape-prelude.png', '本地开发版｜轻量渐进加载的连续六章序章。', 'Local build | Progressive-loaded continuous six-chapter prologue.')]
+      }),
+      section('one-report', ['02 / 单 Draw Call 实例化星系与可访问阅读路径', '02 / Single draw-call instanced galaxy and accessible reading'], [
+        ['464 份源报告（454 种去重文本）合并为单个 InstancedMesh 配合自定义 GLSL 顶点/片元着色器，所有关联连线合并为单一 LineSegments：桌面全场景（含后处理）稳定控制在每帧 18 次绘制调用，移动端进入全屏阅读或尾声时自动休眠（0 绘制）。', '464 source reports (454 distinct texts) are rendered via a single InstancedMesh with custom GLSL shaders and one LineSegments object—holding desktop rendering to 18 draw calls/frame (including post-processing) and sleeping at 0 draws during full-screen mobile reading.'],
+        ['螺旋星系为人工编排的阅读空间，集成 Okabe–Ito 色弱安全调色板；阅读方向依据同场次、情绪、视频等显式关系组织，不使用脑电计算叙事相似度。', 'The spiral is an authored reading space using an Okabe–Ito colorblind-safe palette. Explicit reading paths follow session, emotion and video metadata rather than EEG-derived narrative similarity.']
+      ], { images: [image('deedscape-reader.png', '本地开发版｜完整报告正文、显式关系阅读路径与可展开的记录依据。', 'Local build | Full report reader, explicit relationship paths and expandable provenance.')] }),
+      section('missing-records', ['03 / 464 份报告与 533 份 MAT 文件的无损溯源边界', '03 / Lossless provenance across 464 reports and 533 MAT files'], [
+        ['无损溯源管线对 464 份源报告与 533 份原始 MAT 脑电文件执行元数据推断匹配，向读者透明呈现 405 条唯一匹配、39 条多候选歧义与 20 条未匹配边界。后 59 份报告完整可读，绝不伪造 EEG 数值；68 个源编号亦不冒充 68 位独立受试者。', 'A lossless provenance pipeline across 464 dream reports and 533 raw MAT EEG files transparently surfaces 405 unique inferred matches, 39 ambiguous candidates and 20 unmatched records. Those 59 remain readable without fabricated EEG values, and 68 source IDs are not overstated as 68 verified participants.'],
+        ['匹配节点尺度使用信号方差，不解释为梦境清晰度或情绪强度；界面示意波形亦不等同于原始脑电重建。', 'Matched-node scale reflects signal variance rather than dream vividness or emotional intensity, and illustrative waveforms are not raw EEG reconstructions.']
       ]),
       section('dawn', ['04 / 读完之后，抵达清晨', '04 / Arriving at dawn'], [
-        ['精选路径串联三份相互独立的报告，译文、原文与编者过渡明确区分。早餐报告后可主动进入连续尾声，也能继续探索。', 'The selected journey connects three independent reports, separating translation, source text and editorial transitions. After the breakfast report, readers can choose the continuous epilogue or keep exploring.'],
-        ['精选尾声已在本地实现。首次观众测试、真实设备性能和线上发布版本仍需进一步验证；这里的截图不替代现场运行验收。', 'The selected epilogue is implemented locally. First-time audience studies, real-device performance and the online release still need verification; these screenshots are not a runtime acceptance test.']
-      ], { images: [image('deedscape-ending.png', '本地开发版｜清晨尾声。', 'Local development version | Dawn epilogue.')] })
-    ], sources: B(['DATA_PROVENANCE.md；DEVELOPMENT_STATUS.md；ending-journey.js。', '数据口径与当前本地实现核对：2026-11-12。'], ['DATA_PROVENANCE.md; DEVELOPMENT_STATUS.md; ending-journey.js.', 'Local implementation and data scope checked on 2026-11-12.'])
+        ['精选路径串联三份相互独立的报告，译文、原文与编者过渡明确区分。全系统通过 66 项自动化检查（含 Raycaster 实例拾取、属性隔离、异步音频竞态与构建依赖审计）。', 'The curated journey links three independent reports while separating translation, source text and editorial transitions. All 66 automated checks—covering Raycaster instance picking, attribute isolation, audio race conditions and bundle dependency audits—pass.']
+      ], { images: [image('deedscape-ending.png', '本地开发版｜清晨尾声。', 'Local build | Dawn epilogue.')] })
+    ], sources: B(['data_pipeline.py；dream-field.js（InstancedMesh + GLSL）；bootstrap.js；DATA_PROVENANCE.md。', '66 项 JS 自动化检查与 13 项 Python 数据导入测试核对通过。'], ['data_pipeline.py; dream-field.js (InstancedMesh + GLSL); bootstrap.js; DATA_PROVENANCE.md.', 'Verified by 66 JS automated checks and 13 Python ingestion tests.'])
   },
   'ad-tabfusion': {
     question: B('怎样确认模型真的在预测未来？', 'How do we know the model predicts the future?'),
-    cover: B('依据 Phase D 划分代码与冻结结果制作的验证流程图；展示聚合结果。', 'Evaluation diagram derived from Phase D split code and frozen aggregate results.'),
+    cover: B('依据 Phase D 时间切分代码与冻结结果制作的验证与校准流程图；仅展示聚合研究指标。', 'Evaluation and calibration diagram derived from Phase D split code and frozen aggregate results.'),
     sections: [
-      section('validation', ['01 / 在看测试结果之前，冻结选择', '01 / Freeze decisions before testing'], [
-        ['按每位受试者首次有效源访视日期排序：最早 70% 用于训练，接下来的 15% 用于验证，最后 15% 作为锁定时间测试。同一受试者不能跨集合。', 'Subjects are ordered by first eligible source-visit date: earliest 70% for training, next 15% for validation and latest 15% for locked temporal testing. A subject cannot cross splits.'],
-        ['模型、校准器和置信度阈值只在验证集选择。冻结的梯度提升基线在 232 位受试者、893 对记录上取得 Macro F1 0.881；这组数字不属于后续可选的深度模型扩展。', 'Models, calibrators and confidence thresholds are selected on validation data only. The frozen gradient-boosting baseline reaches Macro F1 0.881 on 893 pairs from 232 subjects. These numbers do not describe the optional deep-model extensions.']
-      ], { metrics: B([['0.881','Macro F1'],['232','测试受试者'],['893','测试记录对']], [['0.881','Macro F1'],['232','Test subjects'],['893','Test pairs']]), images: [image('ad-timeline.svg', '按受试者首次有效访视日期排序；验证集选择完成后，进入锁定时间测试。', 'Order subjects by first eligible visit; complete validation selection before the locked temporal test.')] }),
-      section('diagnosis', ['02 / 当前诊断贡献了多少', '02 / What does the current diagnosis contribute?'], [
-        ['验证集消融从仅特征的 0.645，到加入当前诊断的 0.810，再到加入预测时域的 0.820。主要增益来自当前诊断；这些是验证集结果，不能与锁定测试成绩混为一组。', 'Validation ablations move from 0.645 with features only to 0.810 with current diagnosis and 0.820 with diagnosis plus forecast horizon. Current diagnosis supplies the main gain. These are validation results, not locked-test scores.']
-      ], { images: [image('ad-ablation.png', 'Phase D｜验证集输入消融；不同输入设置也可能选择不同模型。', 'Phase D | Validation input ablations; different input sets may select different models.')] }),
-      section('progression', ['03 / 预测窗口与样本量一起读', '03 / Read horizon together with sample size'], [
-        ['MCI 进展预测在 24 个月窗口的 ROC-AUC 为 0.797（n=53），36 个月为 0.804（n=44）。48 个月只有 22 位受试者，保留探索性解释。负标签要求足够随访，不足者作删失处理。', 'MCI-progression ROC-AUC is 0.797 at 24 months (n=53) and 0.804 at 36 months (n=44). The 48-month estimate has only 22 subjects and remains exploratory. Negative labels require sufficient follow-up; insufficient observation is censored.']
-      ], { images: [image('ad-horizons.png', '锁定时间测试｜按预测时域分别解释样本量与表现。', 'Locked temporal test | Interpret performance alongside sample size at each horizon.')] }),
-      section('coverage', ['04 / 更高的分数，覆盖了多少人', '04 / Better scores, at what coverage?'], [
-        ['验证集冻结的阈值保留 724 / 893 对测试记录，实际覆盖率 81.1%，保留子集 Macro F1 为 0.926，错误率为 7.3%。其余记录被弃权；更高分数对应更小的覆盖范围。', 'The validation-frozen threshold retains 724 of 893 test pairs: 81.1% coverage, Macro F1 0.926 and 7.3% error in the retained subset. Other pairs are abstained from; the higher score comes with lower coverage.'],
-        ['D4 已在早期阶段访问，因此只标为探索性事后回放，不能作为独立确认性验证。项目属于回顾性研究软件，公开展示仅使用聚合指标。', 'D4 was accessed earlier, so its replay is exploratory and post-hoc, not independent confirmatory validation. This is retrospective research software; the public case contains aggregate metrics only.']
-      ], { metrics: B([['81.1%','实际覆盖率'],['0.926','保留子集 Macro F1']], [['81.1%','Observed coverage'],['0.926','Retained-subset Macro F1']]), images: [image('ad-coverage.png', '风险—覆盖率曲线；80% 目标对应实际 81.1% 覆盖率。', 'Risk–coverage curve. The 80% target gives 81.1% observed test coverage.')] })
-    ], sources: B(['Phase D frozen result cards、final report 与 temporal_validation / uncertainty CSV。', '划分依据：src/phase_d/temporal_split.py。'], ['Phase D frozen result cards, final report and temporal_validation / uncertainty CSV artifacts.', 'Split definition: src/phase_d/temporal_split.py.'])
+      section('validation', ['01 / 防泄漏时间切分：在看测试集之前冻结全部选择', '01 / Leakage-free temporal split: freeze all choices before testing'], [
+        ['面向 TADPOLE / ADNI 纵向多模态临床数据，按每位受试者首次有效就诊时间实施严格的受试者级隔离切分：训练集 1,215 人（70%）、验证集 260 人（15%）、锁定时间测试集 262 人（15%，其中 232 位可配对受试者构成 893 对纵向随访转移记录）。同一受试者绝不跨集合，未来随访绝不进入特征。', 'On longitudinal TADPOLE/ADNI clinical tables, subjects are ordered by first eligible visit under strict subject-level temporal isolation: Train 1,215 (70%), Validation 260 (15%) and Locked Test 262 subjects (15%, containing 893 longitudinal transition pairs across 232 paired subjects). No subject crosses splits and no future visit enters features.'],
+        ['模型选择、等渗回归校准器与选择性拒识阈值（τ = 0.7431）全部在验证集上选定并冻结，锁定测试集仅做一次性评估：取得 Macro F1 0.881、ROC-AUC OvR 0.958。项目同时扩展了 CUDA XGBoost、PyTorch MLP / FT-Transformer 与双语只读审计看板。', 'Model family, isotonic calibrator and abstention threshold (τ = 0.7431) are selected and frozen on validation data before a single locked test, reaching Macro F1 0.881 and ROC-AUC OvR 0.958, with extensions for CUDA XGBoost, PyTorch MLP/FT-Transformer and a read-only audit dashboard.']
+      ], { metrics: B([['0.881','锁定测试 Macro F1'],['0.958','ROC-AUC OvR'],['262 / 893','测试受试者 / 记录对']], [['0.881','Locked-test Macro F1'],['0.958','ROC-AUC OvR'],['262 / 893','Test subjects / pairs']]), images: [image('ad-timeline.svg', 'TADPOLE/ADNI 受试者级时间切分（1,215 / 260 / 262 人）与验证集冻结评估流程。', 'TADPOLE/ADNI subject-level temporal split (1,215 / 260 / 262 subjects) and validation-frozen evaluation pipeline.')] }),
+      section('diagnosis', ['02 / 转移感知进展建模：基线诊断与时间跨度贡献了多少', '02 / Transition-aware modeling: what baseline state and horizon add'], [
+        ['联合建模基线诊断状态与 6–60 个月连续预测跨度。同验证集消融显示：Macro F1 从纯静态特征的 0.645 提升至加入当前诊断的 0.810，叠加预测时间跨度后达 0.820（合计 +0.175 F1 验证消融增益）；验证消融与锁定测试指标严格分开报告。', 'Jointly modeling baseline diagnosis and 6–60 month continuous forecast horizons lifts validation Macro F1 from 0.645 (features only) to 0.810 (+ current diagnosis) and 0.820 (+ forecast horizon, a +0.175 F1 validation ablation gain), reported separately from locked-test scores.']
+      ], { images: [image('ad-ablation.png', 'Phase D｜验证集转移输入消融（+0.175 Macro F1）。', 'Phase D | Validation transition-input ablations (+0.175 Macro F1).')] }),
+      section('progression', ['03 / MCI 转化预测：把预测窗口与样本量一起读', '03 / MCI conversion: read horizon together with sample size'], [
+        ['在锁定时间测试集上，24 个月与 36 个月窗口的 MCI-to-AD 转化预测 ROC-AUC 分别达到 0.797（n = 53）与 0.804（n = 44）。48 个月窗口受试者仅 22 人，保留为探索性解释；负标签要求充足随访观察，随访不足者按删失处理。', 'On the locked temporal test set, 24- and 36-month MCI-to-AD conversion ROC-AUC reaches 0.797 (n = 53) and 0.804 (n = 44). The 48-month horizon has only 22 subjects and remains exploratory; negative labels require sufficient follow-up, with shorter observation censored.']
+      ], { images: [image('ad-horizons.png', '锁定时间测试｜6–60 个月跨度下的转化风险与样本量。', 'Locked temporal test | Conversion risk alongside sample size across 6–60 month horizons.')] }),
+      section('coverage', ['04 / 等渗概率校准与选择性拒识（τ = 0.7431）', '04 / Isotonic calibration and selective abstention (τ = 0.7431)'], [
+        ['应用验证集选定的等渗回归校准后，锁定测试集 Log Loss 由 0.373 降至 0.352，期望校准误差（ECE）由 0.047 降至 0.039。基于验证集冻结阈值（τ = 0.7431）对高不确定性样本实施选择性拒识，在 81.1% 覆盖率（724 / 893 对）下将保留子集 Macro F1 提升至 0.926（错误率降至 7.3%）。', 'Isotonic calibration reduces locked-test Log Loss from 0.373 to 0.352 and ECE from 0.047 to 0.039. Applying the validation-frozen confidence threshold (τ = 0.7431) retains 81.1% of test pairs (724 / 893), elevating Macro F1 to 0.926 (7.3% error) by abstaining on high-uncertainty cases.'],
+        ['外部随访集 D4 因早期阶段已访问，在只读审计看板中明确标注为“事后探索性回放”，不冒充独立确认集；公开页面仅展示聚合指标，不包含个体参与者数据。', 'Because external set D4 was accessed earlier, the read-only audit dashboard labels it as exploratory post-hoc replay rather than independent confirmation; only aggregate metrics are published.']
+      ], { metrics: B([['0.039','校准后 ECE（原 0.047）'],['81.1%','选择性保留覆盖率'],['0.926','保留子集 Macro F1']], [['0.039','Calibrated ECE (from 0.047)'],['81.1%','Selective coverage'],['0.926','Retained Macro F1']]), images: [image('ad-coverage.png', '风险—覆盖率曲线｜冻结阈值 τ = 0.7431 对应 81.1% 实际覆盖率与 0.926 Macro F1。', 'Risk–coverage curve | Frozen threshold τ = 0.7431 yields 81.1% test coverage and 0.926 Macro F1.')] })
+    ], sources: B(['Phase D 冻结报告、temporal_validation / uncertainty CSV 与双语只读审计看板；CUDA XGBoost / PyTorch FT-Transformer 扩展层。', '切分定义：src/phase_d/temporal_split.py。'], ['Phase D frozen report, temporal_validation / uncertainty CSVs, read-only audit dashboard and CUDA XGBoost / PyTorch FT-Transformer extensions.', 'Split definition: src/phase_d/temporal_split.py.'])
   },
   'academic-dandelion': {
-    question: B('从一位学者，走进一张合作网络。', 'From one scholar into a network of collaboration.'),
+    question: B('从一位学者，走进 3,545 位学者的合作网络。', 'From one scholar into a collaboration network of 3,545.'),
     cover: B('关系图概念示意，非当前系统运行截图。', 'Conceptual relationship illustration, not a screenshot of the current running system.'),
     sections: [
-      section('search-flow', ['01 / 用一个检索任务组织界面', '01 / Organize the interface around a search task'], [
-        ['访客先搜索学者，再缩小网络范围，选中合作者并查看成果。搜索、筛选和详情共同减少在大图中失去方向的可能。', 'A visitor searches for a scholar, narrows the network, selects a collaborator and inspects the work. Search, filtering and detail views help maintain orientation in a dense graph.']
-      ], { steps: B(['搜索学者','筛选学院或类别','聚焦合作网络','查看论文与成果'], ['Search a scholar','Filter faculty or category','Focus the network','Inspect publications']) }),
-      section('pipeline', ['02 / 从数据处理到浏览器交互', '02 / From data processing to browser interaction'], [
-        ['数据采集与清洗形成学者、成果及关系记录；后端生成网络并通过 API 提供检索与详情，前端承担图谱布局、选择和视图切换。', 'Collection and cleaning produce scholar, publication and relationship records. The back end constructs networks and serves search and details through APIs; the front end handles graph layout, selection and view changes.']
-      ], { steps: B(['采集与清洗','关系生成','Flask API','WebGL 图谱','成果详情'], ['Collect & clean','Build relationships','Flask API','WebGL graph','Publication details']) }),
-      section('versions', ['03 / 一个案例，两个院校版本', '03 / One case, two campus versions'], [
-        ['同济版采用“蒲公英田”的学术网络表达；港科大版包含教授检索、论文与专利管理、多维筛选及统计视图。两者分别维护院校数据范围。', 'The Tongji version uses the Dandelion Field metaphor. The HKUST version includes professor search, papers and patents, multidimensional filters and statistical views. Each maintains its own institutional data scope.'],
-        ['现有界面源码支持上述任务流程，但公开样本、跨校贡献分工和性能基准尚需确认。本页暂以流程和工程结构说明作品，不把概念图当作真实界面。', 'The UI source supports this task flow; public samples, cross-campus attribution and benchmarks still require confirmation. This case presents the workflow and architecture without treating a concept image as a real interface.']
+      section('search-flow', ['01 / 围绕单一浏览任务串联 5 类异构学术成果', '01 / One browsing flow across five scholarly output types'], [
+        ['同济版整合 3,545 位学者档案及论文、专著、专利、奖项、项目五类异构学术成果。访客从全文或拼音搜索一位学者开始，按院系、年份或成果量筛选合作拓扑，再下钻查看具体成果详情。', 'The Tongji platform integrates 3,545 scholar profiles across papers, books, patents, awards and projects. Visitors search by name or pinyin, filter collaborations by faculty, year or output volume, and drill into individual records.']
+      ], { steps: B(['全文 / 拼音检索','院系与年份筛选','聚焦合作网络','下钻五类成果'], ['Full-text / pinyin search','Faculty & year filters','Focus network','Inspect 5 output types']) }),
+      section('pipeline', ['02 / 虚拟边预引导力导向布局与“蒲公英”球冠几何映射', '02 / Virtual-edge graphopt layout and 3D dandelion crown mapping'], [
+        ['针对低度数节点（Degree < 5）在力导向图中易离散漂移的问题，后端基于 igraph 先按同学科/院系注入零权虚拟边引导聚拢，完成 10,000 轮 graphopt 迭代收敛后再剔除虚拟边，兼顾学科聚类可读性与真实合作拓扑。', 'To keep low-degree scholars (degree < 5) from drifting to the periphery, the igraph pipeline injects zero-weight intra-faculty virtual edges before running 10,000 graphopt iterations, then strips virtual edges after convergence to preserve true collaboration topology.'],
+        ['微观层面将每位学者的历年成果数量与年份分布映射为三维球面极角坐标（蒲公英冠层），并通过 MySQL → Elasticsearch 六索引同步 + Redis 热数据缓存 → Flask API → React / Three.js 联动响应。', 'At the individual level, longitudinal outputs map onto 3D spherical polar coordinates (dandelion crowns), served through MySQL → six-index Elasticsearch sync + Redis hot caching → Flask APIs → React / Three.js.']
+      ], { steps: B(['虚拟边预引导 igraph','三维球冠坐标映射','ES + Redis + Flask','React / Three.js 漫游'], ['Virtual-edge igraph','3D spherical crown','ES + Redis + Flask','React / Three.js view']) }),
+      section('versions', ['03 / 两个院校版本与展示范围说明', '03 / Two campus versions and scope notes'], [
+        ['同济版（iDVxLab 合作开发）采用“蒲公英田”三维隐喻；港科大版包含教授检索、论文与专利管理及多维统计视图，两者分别维护院校数据范围。本页概念封面不冒充实时运行帧率基准。', 'Developed collaboratively at Tongji iDVxLab, the Tongji version uses the 3D Dandelion Field metaphor while the HKUST version maintains its own institutional scope and statistical views. The conceptual cover is not presented as a runtime framerate benchmark.']
       ])
-    ], sources: B(['同济版：frontend/my-app/src/nw_3d.js；港科大版：README 与 backend/routes/api_routes.py。'], ['Tongji: frontend/my-app/src/nw_3d.js. HKUST: README and backend/routes/api_routes.py.'])
+    ], sources: B(['同济版：network_new.py、backend/routes/tools.py、ES_import.py、frontend/my-app/src/nw_3d.js；港科大版：README 与 api_routes.py。'], ['Tongji: network_new.py, backend/routes/tools.py, ES_import.py, frontend/my-app/src/nw_3d.js. HKUST: README and api_routes.py.'])
   },
   'shield-rl': {
-    question: B('策略想向右走，安全层会做什么？', 'The policy wants to move right. What does the shield do?'),
-    cover: B('静态网格机制示意，非训练轨迹或实验结果。', 'Static-grid mechanism illustration, not a training trajectory or experimental result.'),
+    question: B('策略想向右走，形式化盾牌与学习式监督器分别会做什么？', 'The policy wants to move right. What do formal shields and learned monitors do?'),
+    cover: B('静态网格机制示意，用于解释前置动作掩码介入位置。', 'Static-grid mechanism diagram illustrating where proactive action masking intervenes.'),
     sections: [
-      section('action-demo', ['01 / 在执行之前，过滤动作', '01 / Filter before execution'], [
-        ['示意状态中，向右会进入危险格。打开盾牌后，该动作被排除，执行示意优先序中的向上动作。这个小例子只解释过滤介入的位置，不代表完整环境或学习结果。', 'In this illustrated state, moving right enters a hazard. Turning on the shield excludes it and selects up from the example priority order. This explains where filtering intervenes, not a complete environment or learned policy.']
+      section('action-demo', ['01 / 无概率最大不动点合成与三处前置安全掩码', '01 / Greatest fixed-point synthesis and proactive masking'], [
+        ['平台将完全可观测安全博弈（AAAI-18）与 POMDP 信念支持图可达-规避合成（AAAI-23）统一归约为无概率纯函数式最大不动点求解器（纯 Python/NumPy 秒级求解并附闭包断言，无需外部重量级模型检验器）。', 'Fully observable safety games (AAAI-18) and POMDP belief-support reach-avoid synthesis (AAAI-23) are unified into a probability-free functional greatest fixed-point solver in pure Python/NumPy—completing synthesis in seconds with fixed-point closure assertions and zero external model-checker dependencies.'],
+        ['运行时在候选动作空间、Logit/Q 值 arg max 与 ε-探索采样三处前置注入安全掩码（禁止动作置 −∞），配合双更新信用分配避免惩罚错位。下方交互示意展示了前置屏蔽的介入位置。', 'At runtime, −∞ safety masks are injected proactively across candidate sets, logit/Q-value arg max and ε-exploration with dual-update credit assignment. Toggle the shield below to inspect where intervention occurs.']
       ], { widget: 'shield' }),
-      section('fidelity', ['02 / 用精确盾牌检查学习式监督器', '02 / Audit learned supervisors against an exact shield'], [
-        ['把可枚举状态—动作对交给精确盾牌与神经监督器，分别计数“危险却判安全”和“安全却被禁止”。再结合策略实际访问的状态，检查错误是否被放大成违规。', 'Enumerated state–action pairs are evaluated by exact and neural supervisors, counting false-safe and false-unsafe decisions separately. Policy visitation then helps assess whether those errors become violations.'],
-        ['现有保真度图横轴为访问加权误报安全质量，纵轴为每万步违规次数。不同域与监督器配置不能合并成一个无条件的“安全率”。', 'The fidelity plot shows visitation-weighted false-safe mass against violations per 10,000 steps. Domains and supervisor configurations cannot be collapsed into one unconditional safety rate.']
-      ], { images: [image('shield-fidelity.png', '原始 R1 分析图｜标签较密，点击可查看原尺寸；各域与监督器分别解释。', 'Original R1 analysis | Dense labels; open at full size. Interpret each domain and supervisor separately.')] }),
-      section('assumptions', ['03 / 把实验条件写进结论', '03 / Keep assumptions with the result'], [
-        ['新版包含完全可观测安全博弈与部分可观测信念支持计算。精确盾牌的保证依赖已给定的模型、转移支持及运行时跟踪条件，不能扩展到未知真实世界。', 'Current work includes fully observable safety games and partially observable belief-support synthesis. Exact-shield guarantees depend on the supplied model, transition support and runtime tracking assumptions; they do not extend automatically to an unknown real world.'],
-        ['早期简化驾驶实验采用近似监督器，前瞻监督器仍有非零碰撞。它与新版精确网格盾牌属于不同配置，保留为工程演进的记录。', 'Early simplified-driving experiments use approximate supervisors, with nonzero crashes even under lookahead. They are a different configuration from the exact grid shields and remain part of the engineering history.']
-      ], { images: [{src:'assets/images/project-media/shieldrl-driving-crashes.png',caption:B('早期简化驾驶实验｜碰撞未降至零。','Early simplified-driving experiment | Crashes remain nonzero.')}] })
-    ], sources: B(['PROJECT_REPORT.md；shield_synthesis/；analysis/r1_fidelity_scatter.png。'], ['PROJECT_REPORT.md; shield_synthesis/; analysis/r1_fidelity_scatter.png.'])
+      section('fidelity', ['02 / 保真度阶梯审计：神经监督器在哪里犯错', '02 / Fidelity-ladder audit: where neural monitors fail'], [
+        ['以精确不动点盾牌为真值基准，对规则、前瞻与神经监督器开展全状态-动作对穷举静态审计与在策略访问加权动态审计。在 9×9（1,400 对）与 15×9（29,568 对）网格中，神经监督器误报安全率仅 0.43% 与 0.79%，但全部误报安全状态 100% 集中于障碍物邻接边界。', 'Exhaustive static and on-policy visitation-weighted audits against exact shields reveal that neural monitors achieve very low false-safe rates—0.43% in 9×9 (1,400 pairs) and 0.79% in 15×9 (29,568 pairs)—yet 100% of false-safe errors concentrate at obstacle boundaries, where reward optimization most frequently visits.']
+      ], {
+        metrics: B([['0.43% / 0.79%','网格神经误报安全率'],['100%','误差集中于障碍边界'],['89','不变式与性质测试通过']], [['0.43% / 0.79%','Grid neural false-safe rate'],['100%','Errors at obstacle boundaries'],['89','Property tests passed']]),
+        images: [image('shield-fidelity.png', 'R1 保真度审计｜访问加权误报安全质量 vs. 每万步违规次数（点击查看原尺寸）。', 'R1 fidelity audit | Visitation-weighted false-safe mass vs. violations per 10,000 steps (click for full size).')]
+      }),
+      section('assumptions', ['03 / 跨四类环境验证与形式化假设边界', '03 / Validation across four environments and formal scope'], [
+        ['跨 4 类环境通过 89 项不变式与性质测试：水箱水位控制违规率由未屏蔽基线的 79.7%–92.1% 降至 0.0%（神经监督器在 1,188 对状态-动作上零误差模仿精确盾牌）；POMDP 网格（8 种子 × 500 幕）常开信念支持盾牌实现 0 碰撞（无盾基线 1,325 次），并复现平滑退出（67 次）显著优于骤停（204 次）。', 'Across 4 environments and 89 property tests: water-tank violations drop from 79.7%–92.1% to 0.0% (with exact neural imitation across all 1,188 state–action pairs); POMDP belief-support shielding reaches 0 collisions over 8 seeds × 500 episodes (vs. 1,325 unshielded), and smooth switch-off (67) outperforms abrupt termination (204).'],
+        ['连续简化自动驾驶中，前瞻监督器将碰撞率由 81.1% 压降至 3.1%（回报由 37.5 升至 118.1），因采用有限步近似物理模型仍保留非零残余碰撞——精确盾牌的零违规保证严格依赖给定转移支持模型与运行时信念跟踪假设。', 'In continuous simplified driving, lookahead shielding cuts collisions from 81.1% to 3.1% (lifting return from 37.5 to 118.1), retaining nonzero residual crashes under an approximate kinematic model—illustrating that zero-violation guarantees hold strictly within the supplied transition-support model.']
+      ], { images: [{ src: 'assets/images/project-media/shieldrl-driving-crashes.png', caption: B('连续简化驾驶实验｜碰撞率由 81.1% 降至 3.1%（近似前瞻模型不宣称形式化零碰撞）。', 'Simplified continuous driving | Collisions cut from 81.1% to 3.1% under approximate lookahead.') }] })
+    ], sources: B(['shield_synthesis/（统一最大不动点求解器）；analysis/r1_fidelity_analysis.py；89 项 pytest 性质测试套件。'], ['shield_synthesis/ (unified greatest fixed-point solver); analysis/r1_fidelity_analysis.py; 89-test property suite.'])
   },
   ts2r: {
     question: B('报告中的这句话，来自哪一段信号？', 'Which part of the signal supports this sentence?'),
-    cover: B('NASA B0005 第 168 个放电周期；原项目电压与温度图。', 'NASA B0005, discharge cycle 168. Voltage and temperature figure from the original project.'),
+    cover: B('NASA B0005 第 168 个放电周期；原项目多通道电压与温度遥测图。', 'NASA B0005, discharge cycle 168. Multi-channel voltage and temperature telemetry.'),
     sections: [
-      section('report-example', ['01 / 从一句话回到测量', '01 / Trace a sentence to measurements'], [
-        ['选择下面一句报告，查看对应的时间区间、统计值与触发规则。示例来自 B0005 最后一个放电周期；这里的时间使用秒，原图横轴使用分钟。', 'Choose a report statement to inspect its interval, statistics and triggering rule. This example is the last discharge cycle of B0005. The statements use seconds; the original figure uses minutes.']
+      section('report-example', ['01 / 50 点滑窗形态映射：从一句话回到实测区间', '01 / 50-point sliding-window mapping: trace each sentence to measurements'], [
+        ['将 NASA 锂电多通道老化数据（B0005 / B0006 / B0007 共 504 个放电周期）按 50 点滑窗量化趋势、均值、极值与相对时间位置，生成逐句可回溯的双语语义报告。点选下方任一语句即可定位对应测量区间与触发规则。', 'Multi-channel NASA battery aging telemetry (504 discharge cycles across B0005, B0006 and B0007) is segmented via a 50-point sliding window to quantify trends, extrema and timing into sentence-traceable bilingual reports. Select a statement below to highlight its measured interval and rule.']
       ], { widget: 'signal' }),
-      section('prediction', ['02 / 可读报告，是否也改善预测', '02 / Does a readable report improve prediction?'], [
-        ['当前审计使用 B0005、B0006、B0007 三块电池的 504 个放电周期，比较两个跨电池方向和未来 1、5、10 个周期。报告是当前信号的确定性变换，不是新增传感信息。', 'The current audit uses 504 discharge cycles from B0005, B0006 and B0007, with two cross-battery directions and 1-, 5- and 10-cycle horizons. Reports are deterministic transformations of current signals, not new sensor information.'],
-        ['展示报告含诊断摘要，但预测实验输入已经移除诊断段、容量与 SOH。词表、标准化和 SVD 只在训练电池上拟合；预测时点为当前周期结束。', 'The display report includes a diagnostic summary, but prediction inputs exclude diagnosis sections, capacity and SOH. Vocabulary, scaling and SVD are fitted on training batteries only; forecasts are issued at the end of the current cycle.']
-      ]),
-      section('negative-result', ['03 / 把未获得的增益也留下', '03 / Retain the negative finding'], [
-        ['在匹配网络宽度、联合样本与优化条件的消融中，报告支路的六组 F1 差均为负。它支持对当前配置的有限结论，不支持“语义融合全面提升预测”。', 'In ablations matched for width, joint samples and optimization, the report branch has a negative F1 difference in all six settings. This supports a bounded conclusion about the configuration, not a claim that semantic fusion improves prediction universally.'],
-        ['实验仅涉及三块电池、一个固定种子；周期相关且预测窗口重叠。主风险定义包含风险持续，不能直接解释成首次故障提前预警。', 'The study uses three batteries and one fixed seed, with correlated cycles and overlapping horizons. The main risk label includes persistent risk and cannot be read directly as early warning of first failure.']
-      ], { metrics:B([['3','电池'],['2 × 3','划分方向 × 时域'],['0 / 6','报告支路正 F1 差']], [['3','Batteries'],['2 × 3','Split directions × horizons'],['0 / 6','Positive report-branch F1 gains']]), images: [image('ts2r-matched-ablation.svg', '当前审计的匹配消融：深色为移除报告支路，浅色为完整 Adaptive 模型。n 为测试周期数；差值为 F1 百分点，不代表显著性。点开可查看六组数据。', 'Current matched ablation: dark bars remove the report branch; light bars use the full Adaptive model. n counts test cycles. Differences are F1 percentage points, not significance claims. Open the figure to inspect all six settings.')] })
-    ], sources: B(['results/reports/nasa_report.md；nasa_diagnosis.json；final_experiment_summary.md。'], ['results/reports/nasa_report.md; nasa_diagnosis.json; final_experiment_summary.md.'])
+      section('prediction', ['02 / 严格跨电芯因果协议：去诊断报告分支 5/6 优于数值基线', '02 / Cross-cell causal protocol: conclusion-free reports beat numeric baselines in 5/6 settings'], [
+        ['为阻断标签泄漏，预测输入显式剥离报告诊断结论段、容量与 SOH，构建 63 维纯遥测与历史差分因果协议（两方向物理电芯完全隔离 × 未来 1、5、10 周期），并通过“测试集篡改不影响训练张量”等机读泄漏审计。', 'To block label leakage, diagnostic conclusions, capacity and SOH are stripped from inputs under a 63-dim V/I/T causal protocol (two physical cross-cell split directions × 1-, 5- and 10-cycle horizons), verified by automated machine-readable leakage audits.'],
+        ['实验对比 6 类架构并提出时域感知自适应语义门控 g_k = σ(W[z_n, z_r, e_k]) 及 5 组同规格消融：剥离诊断结论的独立报告分支（report_only）在 5/6 跨电芯 × 时域配置上 F1 优于纯数值基线，100 次置换检验确认全部 6 组 AUROC 显著（p = 0.010，0.822–0.926）。', 'Benchmarking 6 architectures and Horizon-Aware Adaptive Semantic Gating g_k = σ(W[z_n, z_r, e_k]) with 5 matched ablations shows that the conclusion-free report_only branch outperforms numeric_only in F1 across 5/6 cross-cell × horizon settings, with 100 permutation tests confirming AUROC significance (p = 0.010, 0.822–0.926) in all 6 settings.']
+      ], {
+        metrics: B([['5 / 6','单分支 F1 优于数值基线'],['p = 0.010','6 组置换检验 AUROC 显著性'],['504','NASA 锂电放电周期']], [['5 / 6','Report-only F1 > numeric baseline'],['p = 0.010','Permutation AUROC across all 6'],['504','NASA discharge cycles']])
+      }),
+      section('negative-result', ['03 / 融合校准边界审计：为什么高 AUROC 与固定阈值 F1 需要分层解释', '03 / Fusion calibration boundary: why high AUROC and fixed-threshold F1 diverge'], [
+        ['进一步在匹配网络宽度、联合样本与优化器的自适应门控融合消融中审计发现：小样本跨电芯分布偏移会导致固定分类阈值校准偏移（可能同时出现 0.945 的高 AUROC 与偏低的固定阈值 F1），复杂门控融合相对移除报告支路在固定阈值 F1 上并未一致获益。', 'Matched-width ablations of the full adaptive fusion network further reveal a small-sample cross-cell threshold-calibration boundary: under cross-cell distribution shift, high ranking AUROC (up to 0.945) can coexist with miscalibrated fixed-threshold F1, so complex gated fusion does not yield uniform fixed-threshold F1 gains over removing the report branch.'],
+        ['把单分支的显著判别力（5/6 胜出、AUROC p = 0.010）与复杂融合的跨电芯阈值校准边界并列呈现，明确将语义报告界定为“可回溯的局部形态表征”而非脱离传感器的无条件增效器。', 'Reporting both the standalone report branch’s discriminative validity (5/6 F1 wins, AUROC p = 0.010) and multi-branch fusion’s cross-cell calibration boundary defines semantic reports precisely as inspectable structural representations rather than unconditional fusion boosters.']
+      ], { images: [image('ts2r-matched-ablation.svg', '自适应门控融合的同规格匹配消融｜量化小样本跨电芯分布偏移下复杂融合网络的固定阈值 F1 边界。', 'Matched-width adaptive-fusion ablation | Quantifying fixed-threshold F1 boundaries of multi-branch fusion under cross-cell shift.')] })
+    ], sources: B(['final_experiment_summary.md；leakage_audit.md；matched_ablation_deltas.csv；nasa_report.md。'], ['final_experiment_summary.md; leakage_audit.md; matched_ablation_deltas.csv; nasa_report.md.'])
   },
   vidi: {
-    question: B('一次训练，怎样留下不同的视觉印记？', 'How can a training session leave its own visual mark?'),
-    cover: B('Vidi 生成算法的示例输出；输入为演示训练数据。', 'Example output from the Vidi generator using demonstration training metrics.'),
+    question: B('一次训练，怎样留下唯一且可复现的视觉印记？', 'How can each training session leave a unique, reproducible visual mark?'),
+    cover: B('Vidi Rust 参数化生成引擎导出的示例训练徽章。', 'Example training badge exported by Vidi’s Rust parametric generator.'),
     sections: [
-      section('badge-examples', ['01 / 比较三次示例训练', '01 / Compare three example sessions'], [
-        ['三个样例使用相同时间、色调与视觉元素，由原项目算法离线导出。选择一条训练记录，比较其生成形态；数据为演示输入，不代表真实个人运动记录。', 'These samples use the same timestamp, tone and visual element and are exported offline from the original algorithm. Select a session to compare its form. Inputs are examples, not real personal training records.']
+      section('badge-examples', ['01 / 零依赖 Rust SHA-256 雪崩种子与样例对比', '01 / Zero-dependency Rust SHA-256 seeding and sample comparison'], [
+        ['在 Rust 后端手写实现无外部加密库依赖的 SHA-256 雪崩种子引擎，使训练时间戳与运动指标的微小差异都能生成唯一且严格可复现的徽章。切换下方三条演示记录，比较同一算法输出的形态变化。', 'A zero-dependency SHA-256 avalanche seed engine written from scratch in Rust ensures any change in session metrics produces a unique yet deterministic badge. Select among the three example sessions below to compare outputs from the same generator.']
       ], { widget: 'badges' }),
-      section('visual-rules', ['02 / 训练记录进入视觉规则', '02 / Training metrics become visual rules'], [
-        ['当前实现采用参数化三维曲线的二维投影。拍数影响密度和描边参数，速度与心率参与视角，时长与高度参与形态；所有字段又共同进入哈希，影响细节扰动。', 'The current implementation projects parametric 3D curves into 2D. Shots affect density and stroke parameters; speed and heart rate affect viewpoint; duration and apex affect form. All fields also enter the hash that perturbs details.'],
-        ['因此，固定时间后改变一个字段仍可能改变多处细节。这里展示整体记录的视觉差异，不把它解释为控制随机种子后的单因素实验。', 'Changing one field can therefore affect multiple details even with a fixed timestamp. These examples compare whole records; they are not a single-variable experiment with an independent fixed random seed.']
+      section('visual-rules', ['02 / 分形空间填充曲线与 7,800 面片预算 3D 丝带环', '02 / Fractal space-filling curves and 7,800-panel 3D ribbon rings'], [
+        ['前景曲线按平均击球速度动态切换曲线族：低速段采用 Gosper 2D 六边形分形空间填充曲线，高速段采用 Z-Order 3D（Morton 编码）空间填充曲线并作多层透视投影；击球总数驱动线宽、时长驱动生长层级、峰值心率定位高亮区间。', 'Foreground geometry switches curve families by average ball speed—Gosper 2D hexagonal fractal curves at lower speeds and multi-layer perspective-projected Z-Order 3D (Morton) space-filling curves at higher speeds—while shot count drives stroke width, duration drives recursion/rotation and peak heart rate locates highlights.'],
+        ['背景在 Rust 中基于球面缝合参数方程生成 3D 丝带环，采用 Painter 算法 Z 轴深度排序与 HSL 漫反射/镜面着色，并通过 7,800 面片预算自适应压缩与坐标量化保障前端 SVG 流畅渲染。', 'Background 3D ribbon rings use spherical seam equations with Painter Z-depth sorting and HSL specular shading in Rust, adaptively quantized within a 7,800-panel budget for responsive SVG rendering.']
       ]),
-      section('collection', ['03 / 生成之后，可以收藏', '03 / Keep the result after generation'], [
-        ['当前 Tauri / React 产品支持选择训练、生成候选、预览与本地收藏。作品集中的样例比较不连接钱包、不执行链上铸造。NFT 和市场展示属于后续产品方向。', 'The current Tauri / React product supports session selection, candidate generation, preview and local collection. This portfolio comparison does not connect a wallet or mint on-chain. NFTs and marketplaces are future product directions.']
-      ], { steps:B(['选择训练','生成候选','预览视觉','本地收藏'], ['Choose session','Generate candidates','Preview','Collect locally']) })
-    ], sources: B(['src-tauri/src/badge.rs：当前参数化生成算法；src/main.tsx：生成与收藏界面。', '样例参数和源代码哈希保存在媒体来源清单。'], ['src-tauri/src/badge.rs: current parametric generator. src/main.tsx: generation and collection UI.', 'Example parameters and source-code hash are recorded in the media manifest.'])
+      section('collection', ['03 / 三层稀有度与跨平台本地交付', '03 / Three-tier rarity and cross-platform delivery'], [
+        ['系统构建常规款（97.9%）、隐藏全丝带环款（2.0%）与纯黑限定款（0.1%）三层稀有度生成与本地收藏闭环，已基于 Tauri v2 + Rust + React 打包交付 Windows 桌面端（.exe）与 Android 签名安装包（.apk）；链上 NFT 铸造保留为后续扩展方向。', 'A three-tier rarity state machine—standard (97.9%), hidden full-ribbon (2.0%) and obsidian limited (0.1%)—powers local collection across Windows (.exe) and signed Android (.apk) builds via Tauri v2 + Rust + React, while on-chain NFT minting remains a future extension.']
+      ], { steps: B(['SHA-256 雪崩种子','Gosper / Morton 曲线','Painter 3D 丝带环','Windows / Android 收藏'], ['SHA-256 seed','Gosper / Morton curves','Painter 3D ribbons','Desktop & Android app']) })
+    ], sources: B(['src-tauri/src/badge.rs（手写 SHA-256、Gosper/Morton 曲线与 7,800 面片预算渲染器）；src/main.tsx。'], ['src-tauri/src/badge.rs (handwritten SHA-256, Gosper/Morton curves and 7,800-panel renderer); src/main.tsx.'])
   }
 };

@@ -1,8 +1,8 @@
 # Vidi — 来源说明 / Source notes
 
-整理 / Compiled: 2026-11-12
+整理 / Compiled: 2026-12-07
 
-使用当前参数化三维曲线算法。三组演示参数：分钟/拍数/速度kmh/高度m/心率bpm = 30/400/45/1.5/120；60/1200/65/1.8/155；90/1800/95/2.2/175。时间戳统一 1794441600000，classic/court。全部字段进入哈希，因此并非固定独立随机种子的单因素对照。当前为本地生成与收藏，NFT 为后续方向。 / Original parametric generator with example metrics, fixed timestamp and classic/court styling. The hash includes all fields. Offline sample comparison; no live generation or NFT minting on this site.
+Rust 后端零外部依赖实现 SHA-256 雪崩种子引擎，将训练时长、拍数、球速、弹跳高度与心率映射为 Gosper 2D 分形曲线 / Z-Order 3D（Morton）空间填充曲线前景与 Painter Z-深度排序 3D 丝带环背景（7,800 面片预算自适应压缩），构建 97.9% / 2.0% / 0.1% 三层稀有度本地收藏系统，已打包 Windows .exe 与 Android 签名 .apk。网页展示为同一算法离线导出的三组演示样例，不连接钱包或执行链上铸造。 / Zero-dependency Rust SHA-256 seed engine, Gosper 2D / Z-Order 3D space-filling curves, Painter Z-sorted 3D ribbon rings (7,800-panel budget) and 3-tier rarity across Windows and Android builds. Offline demo samples shown on web; no on-chain NFT minting.
 
 ## 本地依据 / Local source references
 

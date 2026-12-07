@@ -28,6 +28,19 @@
 - TS2R 2026.08–09：项目文件创建 / 修改时间。
 - 未达之书 2026.10–至今：项目文件时间与开发计划（中期 2027.01）。
 
+## 2026-12-07 简历同步更新
+- 确认并确保全站无「专业技能」与「学生工作」板块（清理 `css/style.css` 中残留 `.skills-*` 样式）；移除根目录 `self_intro.txt`。
+- 修复中英文简历页 PDF 下载链接，指向最新 `assets/resume/resume.pdf` 与 `assets/resume/resume_en.pdf`。
+- 同步教育背景（人工智能 – 视觉传达设计双学士，GPA 4.4/5.0，Rank 4，CET-4 648 / CET-6 584，9 门核心课）、研究兴趣（可信机器学习、多模态可控生成、人机交互与信息可视化、实时图形与 3D 交互）与 3 项学术成果（ProgUDA、It Takes Two、Embodied Metaphor）。
+- 按最新简历与源码核验汇总更新全部项目信息、长案例、流程图与证据说明：
+  - **ShieldRL**：无概率最大不动点求解器、三处 −∞ 前置安全掩码、保真度阶梯审计（0.43% / 0.79% 误报安全率 100% 集中于障碍边界）及 4 类环境 89 项性质测试定量结果。
+  - **UNDELIVERED**：同步 Interactive Editorial V2.0 原型截图，补充原生 WebGL2 三维水墨与动态河面破墨倒影引擎（`UND3`）、证据 ID 白名单 LLM 异步接力护栏及 2×2（26 项指标）效应量统计管线。
+  - **AD-TabFusion**：统一受试者级时间隔离口径（1,215 / 260 / 262 人，893 对转移记录），更新 `ad-timeline.svg`，补齐 ROC-AUC 0.958、等渗校准（ECE 0.047→0.039）、冻结阈值 τ = 0.7431（81.1% 覆盖率下 Macro F1 0.926）及 CUDA XGBoost / PyTorch FT-Transformer 扩展。
+  - **TS2R**：分层呈现去诊断单分支在 5/6 跨电芯配置优于数值基线（100 次置换检验 AUROC *p* = 0.010）与自适应门控融合的小样本跨电芯阈值校准边界。
+  - **DeedScape**：补齐 533 份 MAT 无损溯源、`InstancedMesh` + 自定义 GLSL 单 Draw Call 重构（桌面 18 Draw Calls/帧、移动端休眠 0 绘制）、首屏入口压至 3.8%、Okabe–Ito 调色板与 66 项自动检查。
+  - **Aftermath**：全站统一修正为 Unity **3D 场景**动作解谜科普游戏、**主开发者**，补齐 4 个核心关卡、多开关反重力/非线性磁力场/质量天平/量子幽灵 FSM、防重多节点存档、3D-to-2D 边缘引导器（z < 0 镜像修正）与 3D 噪声流光 Shader。
+  - **Academic Dandelion & Vidi**：保留于首页「工程与可视化」与项目列表，同步 3,545 学者 `igraph` 虚拟边布局与 Rust 零依赖 SHA-256 + Gosper/Morton 分形空间曲线细节。
+
 ## 维护
 - 修改简历或首屏后，重新导出 `assets/resume/*.pdf` 与 `assets/og/*.png`（本地 Edge 无头模式）。
 - 页脚「最后更新」在 `js/components/site-header.js` 的 `LAST_UPDATED`。

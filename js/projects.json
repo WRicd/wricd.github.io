@@ -1,32 +1,36 @@
 [
   {
     "name": "AD-TabFusion",
-    "category": "机器学习 · 验证设计",
-    "short_desc": "预测纵向临床数据中的未来认知状态：按受试者隔离做时间划分，模型、校准器与阈值只在验证集上选择，最后一次性评估锁定测试集。",
-    "full_desc": "研究纵向临床表格中的未来认知状态预测。先按受试者建立时间划分，再仅用验证集选择模型、校准器与置信度阈值，最后评估锁定测试集。",
-    "role": "时间验证 · 泄漏审计 · 结果呈现",
-    "results": "锁定时间测试 Macro F1 0.881（232 位受试者、893 对记录）；验证集冻结阈值下保留 81% 记录，Macro F1 0.926。",
+    "category": "可信机器学习 · 纵向进展预测框架",
+    "short_desc": "面向 TADPOLE/ADNI 纵向数据实施受试者级时间隔离（训练 1,215 / 验证 260 / 锁定测试 262 人），锁定测试 Macro F1 0.881、ROC-AUC 0.958；选择性拒识（81.1% 覆盖率）下 Macro F1 升至 0.926。",
+    "full_desc": "联合基线诊断状态与 6–60 个月连续预测跨度构建转移感知进展预测框架；模型、等渗回归校准器与拒识阈值（τ = 0.7431）全部在验证集冻结，一次性评估锁定测试集，并扩展 CUDA XGBoost、PyTorch MLP/FT-Transformer 与只读审计看板。",
+    "role": "独立研发 · 防泄漏时间切分 · 转移感知建模 · 概率校准与选择性拒识",
+    "results": "锁定测试 Macro F1 0.881、ROC-AUC OvR 0.958（验证消融 +0.175 F1）；24 / 36 月 MCI 转化 ROC-AUC 0.797 / 0.804；等渗校准 ECE 0.047→0.039，81.1% 覆盖率下 Macro F1 0.926。",
     "cta": "查看验证结果",
     "id": "ad-tabfusion",
     "en": {
       "name": "AD-TabFusion",
-      "category": "Machine learning · Evaluation design",
-      "short_desc": "Forecasting future cognitive state from longitudinal clinical tables: subject-isolated temporal splits, with model, calibrator and thresholds chosen on validation data before a single locked test.",
-      "full_desc": "Forecasting future cognitive state from longitudinal clinical tables. Subjects are split by time; model, calibrator and confidence thresholds are selected on validation data before locked testing.",
-      "role": "Temporal validation · Leakage audit · Results communication",
-      "results": "Locked temporal test Macro F1 0.881 (232 subjects, 893 record pairs); at the validation-frozen threshold, 81% coverage with Macro F1 0.926.",
+      "category": "Trustworthy ML · Longitudinal progression framework",
+      "short_desc": "Subject-isolated temporal splitting on TADPOLE/ADNI (Train 1,215 / Val 260 / Locked Test 262): locked-test Macro F1 0.881 and ROC-AUC 0.958, rising to Macro F1 0.926 at 81.1% coverage via validation-frozen selective abstention.",
+      "full_desc": "Jointly models baseline diagnosis and 6–60 month forecast horizons; model selection, isotonic calibrator and abstention threshold (τ = 0.7431) are frozen on validation data before a single locked test, extended with CUDA XGBoost, PyTorch MLP/FT-Transformer and a read-only audit dashboard.",
+      "role": "Independent Project · Temporal split · Transition modeling · Calibration & selective abstention",
+      "results": "Locked-test Macro F1 0.881, ROC-AUC OvR 0.958 (+0.175 F1 validation ablation gain); 24/36-month MCI conversion ROC-AUC 0.797 / 0.804; isotonic ECE 0.047→0.039; Macro F1 0.926 at 81.1% coverage.",
       "cta": "Explore the evaluation",
       "tags": [
-        "Machine Learning",
+        "Trustworthy ML",
         "Temporal Validation",
-        "Uncertainty"
+        "Calibration",
+        "PyTorch",
+        "XGBoost"
       ]
     },
     "img": "assets/images/cases/ad-timeline.svg",
     "tags": [
-      "Machine Learning",
+      "Trustworthy ML",
       "Temporal Validation",
-      "Uncertainty"
+      "Calibration",
+      "PyTorch",
+      "XGBoost"
     ],
     "detail": true,
     "page": "projects/template.html?id=ad-tabfusion",
@@ -45,34 +49,36 @@
   },
   {
     "name": "ShieldRL",
-    "category": "强化学习 · 安全动作过滤",
-    "short_desc": "先看一个动作如何被拦下，再检查学习式监督器会在哪里失误。",
-    "full_desc": "以精确盾牌为参照，比较规则、前瞻与神经监督器。研究从完全可观测网格延伸到部分可观测环境，并测量把危险动作误判为安全的代价。",
-    "role": "环境与监督器实现 · 复现实验 · 保真度审计",
-    "results": "实现规则、前瞻与神经监督器，在网格、水箱与简化驾驶环境中以精确盾牌为参照对比，并测量“危险动作被判为安全”的比例。",
+    "category": "安全强化学习 · 形式化盾牌合成与审计",
+    "short_desc": "统一完全可观测博弈与 POMDP 信念支持图为无概率最大不动点求解器；以精确盾牌为真值开展保真度阶梯审计，并在 4 类环境通过 89 项性质测试。",
+    "full_desc": "纯 Python/NumPy 实现秒级确定性盾牌合成与闭包断言，在候选动作集、Logit/Q 值 arg max 与 ε-探索三处前置注入安全掩码（禁动置 −∞）并实现双更新信用分配；系统量化神经监督器相对精确盾牌的误报安全率及其空间聚集规律。",
+    "role": "独立研发 · 最大不动点求解器 · 前置安全掩码 · 保真度阶梯审计",
+    "results": "神经监督器在 9×9 / 15×9 网格误报安全率仅 0.43% / 0.79% 且 100% 集中于障碍边界；水箱违规率 79.7%–92.1%→0.0%，驾驶碰撞率 81.1%→3.1%，POMDP（8 种子×500 幕）常开屏蔽 0 碰撞。",
     "cta": "查看安全动作演示",
     "id": "shield-rl",
     "en": {
       "name": "ShieldRL",
-      "category": "Reinforcement learning · Action shielding",
-      "short_desc": "Watch an action being filtered, then inspect where a learned supervisor can fail.",
-      "full_desc": "Exact shields provide a reference for rule-based, lookahead and neural supervisors. Work spans fully and partially observable environments and audits false-safe decisions.",
-      "role": "Environment and supervisor implementation · Reproduction · Fidelity auditing",
-      "results": "Implemented rule-based, lookahead and neural supervisors; compared them against an exact shield in grid, water-tank and simplified driving environments, measuring false-safe decisions.",
+      "category": "Safe RL · Formal shield synthesis & fidelity auditing",
+      "short_desc": "Unifies fully observable safety games and POMDP belief-support synthesis into a probability-free greatest fixed-point solver, auditing learned monitors against exact shields across 4 environments and 89 property tests.",
+      "full_desc": "Seconds-level pure Python/NumPy shield synthesis with closure assertions, proactive −∞ safety masks across candidate sets, logit/Q-value arg max and ε-exploration with dual-update credit assignment, plus exhaustive static and on-policy fidelity audits.",
+      "role": "Independent Project · Greatest fixed-point solver · Proactive masking · Fidelity auditing",
+      "results": "Neural false-safe rates of 0.43% / 0.79% in 9×9 / 15×9 grids (100% concentrated at obstacle boundaries); water-tank violations cut from 79.7%–92.1% to 0.0%, driving collisions from 81.1% to 3.1%, and 0 collisions in POMDP (8 seeds × 500 episodes).",
       "cta": "Explore action filtering",
       "tags": [
         "Safe RL",
-        "Shielding",
+        "Formal Synthesis",
+        "POMDP",
         "PyTorch",
-        "Python"
+        "NumPy"
       ]
     },
     "img": "assets/images/cases/shield-grid.svg",
     "tags": [
       "Safe RL",
-      "Shielding",
+      "Formal Synthesis",
+      "POMDP",
       "PyTorch",
-      "Python"
+      "NumPy"
     ],
     "detail": true,
     "page": "projects/template.html?id=shield-rl",
@@ -85,34 +91,36 @@
   },
   {
     "name": "TS2R",
-    "category": "研究案例 · 从信号到报告",
-    "short_desc": "把一段电池信号写成报告，让每句话都能回到测量区间。",
-    "full_desc": "将电压、温度与分窗统计转成可检查的语义描述，再检验报告表征能否辅助跨电池未来风险预测。可读性与预测增益分别评估。",
-    "role": "信号与报告映射 · 跨电池评估 · 泄漏审计",
-    "results": "报告中的每句话都能回到测量区间；在三块电池的跨电池评估中，把可读性与预测增益分开检验。",
+    "category": "时序可解释性 · 语义报告与跨电芯审计",
+    "short_desc": "将 NASA 锂电多通道老化时序（504 周期）转为逐句可回溯的双语语义报告；去诊断报告分支在 5/6 跨电芯配置上 F1 优于纯数值基线（置换检验 AUROC p = 0.010）。",
+    "full_desc": "设计 50 点滑窗时序形态映射并在预测输入中剥离诊断结论；构建 63 维跨电芯因果协议与机读泄漏审计，对比 6 类融合架构并提出时域感知自适应语义门控与 5 组同规格消融，客观量化小样本跨电芯偏移下的融合阈值校准边界。",
+    "role": "独立研发 · 分窗语义映射 · 时域自适应门控 · 泄漏与显著性审计",
+    "results": "去诊断报告分支在 5/6 跨电芯×时域配置上 F1 优于纯数值基线，100 次置换检验全部 6 组 AUROC p = 0.010（0.822–0.926）；分层量化跨电芯融合的阈值校准边界。",
     "cta": "查看一份生成报告",
     "id": "ts2r",
     "en": {
       "name": "TS2R",
-      "category": "Research · From signals to reports",
-      "short_desc": "Turn a battery trace into a report whose sentences lead back to measured intervals.",
-      "full_desc": "Window statistics become inspectable descriptions of voltage and temperature. Cross-battery experiments then ask whether those representations help future-risk prediction. Readability and predictive gains are evaluated separately.",
-      "role": "Signal-to-report mapping · Cross-battery evaluation · Leakage auditing",
-      "results": "Every report sentence links back to a measured interval; cross-battery evaluation on three cells tests readability and predictive gain separately.",
+      "category": "Time-Series Interpretability · Traceable reporting & cross-cell auditing",
+      "short_desc": "Translates NASA multi-channel battery aging telemetry (504 cycles) into sentence-traceable bilingual reports; the conclusion-free report branch beats numeric baselines in F1 across 5/6 cross-cell settings (permutation AUROC p = 0.010).",
+      "full_desc": "50-point sliding-window morphology mapper with diagnostic conclusions stripped from predictive inputs; 63-dim cross-cell causal protocol with automated leakage auditing, benchmarking 6 fusion architectures and Horizon-Aware Adaptive Semantic Gating across 5 matched ablations.",
+      "role": "Independent Project · Sliding-window mapping · Adaptive semantic gating · Leakage & significance auditing",
+      "results": "Conclusion-free report branch outperforms numeric baselines in F1 across 5/6 cross-cell × horizon settings; 100 permutation tests confirm AUROC significance (p = 0.010, 0.822–0.926) across all 6 settings, with cross-cell calibration boundaries quantified.",
       "cta": "Inspect a generated report",
       "tags": [
         "Time Series",
-        "Semantic Reports",
+        "Traceable Reports",
+        "Adaptive Gating",
         "PyTorch",
-        "Evaluation"
+        "Statistical Audit"
       ]
     },
     "img": "assets/images/cases/ts2r-signal.png",
     "tags": [
       "Time Series",
-      "Semantic Reports",
+      "Traceable Reports",
+      "Adaptive Gating",
       "PyTorch",
-      "Evaluation"
+      "Statistical Audit"
     ],
     "detail": true,
     "page": "projects/template.html?id=ts2r",
@@ -125,34 +133,34 @@
   },
   {
     "name": "未达之书",
-    "category": "毕业设计 · 双人调查游戏原型",
-    "short_desc": "一封来自未来的异常来信，邀请两位角色沿苏州河核对一座城市的记录。",
-    "full_desc": "从现场照片到调查动作，从独立判断到共同修订。作品把苏州河实地观察、虚构档案和双角色核对组织成一条可回看的调查链。",
-    "role": "交互叙事 · 证据材料组织 · 原型系统",
-    "results": "从开场到四个结局的完整调查流程可游玩；已接入 25 张实拍照片任务、双角色非对称动作与 HCI 实验日志导出。",
+    "category": "毕业设计 · 虚实证据核验与非对称协作系统",
+    "short_desc": "以“2026 苏州河实景踏勘核验 2046 数字档案”构建双角色非对称协作与四结局闭环，内置零依赖原生 WebGL2 三维建筑水墨引擎、LLM 证据白名单护栏与 2×2 受控实验套件。",
+    "full_desc": "整合 25 张 SHA-256 校验实景任务与不可变快照无损反事实分支树；零第三方依赖编写原生 WebGL2 三维建筑水墨消隐与动态河面实时破墨倒影引擎（自研 UND3 二进制格式）；开发严格受证据 ID 白名单约束的开源 LLM 异步接力适配器与采集 4 大族 26 项指标的 2×2 实验统计管线。",
+    "role": "独立开发 · 双角色协作状态机 · 原生 WebGL2 水墨引擎 · LLM 护栏与 2×2 HCI 实验套件",
+    "results": "四结局闭环、原生 WebGL2 水墨引擎（UND3）、LLM 防幻觉异步接力与 26 项指标 Python 效应量统计管线（Cohen’s d、r_rb）全部通过自动化检查。",
     "cta": "试读一封来信",
     "id": "undelivered",
     "en": {
       "name": "UNDELIVERED",
-      "category": "Graduation project · Two-player investigation game prototype",
-      "short_desc": "An anomalous letter from the future sends two roles along Suzhou Creek to question the city’s records.",
-      "full_desc": "From a field photograph to an investigative action, from separate readings to a revised claim. Real observations, fictional archives and two-role verification form a traceable investigation.",
-      "role": "Narrative interaction · Evidence design · Prototyping",
-      "results": "A complete investigation from opening to four endings is playable, with 25 field-photo tasks, asymmetric two-role actions and exportable HCI session logs.",
+      "category": "Graduation Thesis · Cross-reality evidence verification & collaboration system",
+      "short_desc": "A dual-role collaboration system verifying a 2046 digital archive via 2026 Suzhou Creek field observations across 4 endings, with a zero-dependency native WebGL2 3D ink-wash engine, evidence-whitelisted LLM relay and 2×2 HCI study suite.",
+      "full_desc": "Combines 25 SHA-256-verified field tasks with an immutable snapshot branch tree for lossless counterfactual replay, a zero-dependency native WebGL2 3D architectural ink-wash and planar river-reflection engine (custom UND3 binary format), an evidence-ID-whitelisted LLM async relay adapter and a 26-metric 2×2 controlled-study telemetry pipeline.",
+      "role": "Independent Dev. · Dual-role state machine · Native WebGL2 ink engine · LLM guardrails & 2×2 HCI suite",
+      "results": "Four-ending loop, native WebGL2 ink engine (UND3), hallucination-guarded LLM relay and 26-metric Python effect-size pipeline (Cohen’s d, r_rb) all pass automated verification.",
       "cta": "Read a letter",
       "tags": [
-        "Game Design",
-        "Interactive Narrative",
-        "HCI",
-        "Prototype"
+        "HCI / CSCW",
+        "WebGL2",
+        "LLM Guardrails",
+        "Interactive Narrative"
       ]
     },
     "img": "assets/images/cases/undelivered-river.jpg",
     "tags": [
-      "Game Design",
-      "Interactive Narrative",
-      "HCI",
-      "Prototype"
+      "HCI / CSCW",
+      "WebGL2",
+      "LLM Guardrails",
+      "Interactive Narrative"
     ],
     "detail": true,
     "page": "projects/template.html?id=undelivered",
@@ -173,23 +181,23 @@
   {
     "id": "unity-game",
     "name": "残响 Aftermath",
-    "category": "游戏 · Unity 2.5D 动作解谜",
-    "short_desc": "以引力异常为主题的 2.5D 横版动作解谜科普游戏。",
-    "full_desc": "一款以引力异常与天文学为背景的横版 2.5D 动作解谜游戏。以“数据碎片收集”为核心任务，实现引力波动与物理碰撞等异常机制，把物理科普放进解谜体验；并设计了剧情事件系统与量子幽灵避障等关卡。",
-    "role": "合作开发：核心玩法逻辑、剧情事件系统、量子幽灵解谜关卡与物理交互。",
-    "results": "完成可完整体验的剧情流程，把引力异常机制与解谜逻辑结合进关卡。",
+    "category": "游戏 · 引力天文主题 3D 场景动作解谜",
+    "short_desc": "基于 Unity 3D 场景构建的引力天文主题动作解谜科普游戏，融合反重力翻转、非线性磁力场、质量天平传导与“量子幽灵”状态机。",
+    "full_desc": "基于 Unity 在 3D 场景下完成 4 个核心关卡搭建与物理耦合机关开发（引用计数多开关反重力场与 Quaternion.Slerp 平滑翻转、非线性磁力场、simulatedMass 天平传导、防抖压板与垂直轨道平台），参与开发“量子幽灵”追踪与吸收解谜状态机；独立实现防重多节点持久化存档系统（GameManager）与含相机背面 z < 0 投影镜像修正的 3D-to-2D 屏幕边缘方向引导器，协同集成 ScriptableObject 多媒体科普图鉴与自定义 3D 噪声流光着色器。",
+    "role": "主开发者 · 4 个 3D 核心关卡与物理耦合机关 · 空间引导与持久化存档架构",
+    "results": "完成 4 个 3D 核心关卡完整可游玩流程、多机关物理耦合系统、防重多节点存档、3D-to-2D 屏幕边缘方向引导器与多媒体科普图鉴。",
     "en": {
       "name": "Aftermath",
-      "category": "Game · Unity 2.5D action-puzzle",
-      "short_desc": "2.5D side-scrolling action-puzzle game themed around gravitational anomalies, blending physics play with science communication.",
-      "role": "Co-developer: core gameplay logic, quest event system, quantum-ghost puzzle levels and physics interaction.",
-      "full_desc": "A 2.5D side-scrolling action-puzzle game set against gravitational anomalies and astronomy. A data-fragment collection quest drives anomaly mechanics such as gravitational fluctuation and physical collision, bringing physics science communication into the puzzles, with a quest event system and levels such as quantum-ghost avoidance.",
-      "results": "A fully playable story campaign that builds gravitational-anomaly mechanics into the puzzle logic.",
+      "category": "Game · Gravitational-astronomy 3D-scene action-puzzle",
+      "short_desc": "A Unity 3D-scene action-puzzle serious game themed around gravitational astronomy, coupling anti-gravity inversion, nonlinear magnetic fields, simulated-mass balance levers and a “Quantum Phantom” FSM.",
+      "role": "Lead Developer · 4 core 3D levels & coupled physics mechanics · Spatial wayfinding & save architecture",
+      "full_desc": "Built 4 core levels and coupled physics mechanisms in Unity 3D scenes—reference-counted multi-switch anti-gravity zones with Quaternion.Slerp gravity inversion, nonlinear magnetic pull/push fields, simulatedMass balance levers, debounced pressure plates and vertical orbital platforms—and co-developed a “Quantum Phantom” pursuit-and-absorption puzzle FSM. Independently built a deduplicated multi-node save manager (GameManager) and 3D-to-2D screen-edge wayfinding guide (with behind-camera z < 0 mirror correction), co-integrating a ScriptableObject multimedia astronomy wiki and custom 3D noise energy shader.",
+      "results": "Delivered 4 core 3D levels, coupled physics puzzle mechanisms, deduplicated multi-node save system, 3D-to-2D edge wayfinding guide and multimedia astronomy archive.",
       "tags": [
-        "Unity",
+        "Unity 3D",
         "C#",
-        "Physics Engine",
-        "2.5D",
+        "Physics Mechanics",
+        "HLSL Shader",
         "Level Design"
       ],
       "cta": "Watch trailer & details",
@@ -200,10 +208,10 @@
     "video": "assets/videos/aftermath-720p.mp4",
     "page": "projects/template.html?id=unity-game",
     "tags": [
-      "Unity",
+      "Unity 3D",
       "C#",
-      "物理引擎",
-      "2.5D",
+      "物理耦合机关",
+      "HLSL Shader",
       "关卡设计"
     ],
     "repo": "",
@@ -218,69 +226,71 @@
         "src": "assets/images/project-media/aftermath-anomaly.webp",
         "width": 1280,
         "height": 730,
-        "caption": "坍塌空间中的引力异常区域与角色光点探索。",
+        "caption": "3D 坍塌空间中的引用计数反重力场、非线性磁力场与角色探索。",
         "en": {
-          "caption": "Exploring gravitational-anomaly zones amid fractured architecture."
+          "caption": "Reference-counted anti-gravity and nonlinear magnetic-field zones in a 3D ruined space."
         }
       },
       {
         "src": "assets/images/project-media/aftermath-ghost.webp",
         "width": 1280,
         "height": 730,
-        "caption": "剧情关卡：受引力异常影响化为“量子幽灵”的科研人员与场景叙事。",
+        "caption": "剧情关卡：受引力异常影响化为“量子幽灵”的科研人员与内生叙事档案。",
         "en": {
-          "caption": "Story level: researchers turned into “quantum ghosts” by gravitational anomalies."
+          "caption": "Story level: researchers turned into “Quantum Phantoms” alongside diegetic research archives."
         }
       },
       {
         "src": "assets/images/project-media/aftermath-absorb.webp",
         "width": 1280,
         "height": 730,
-        "caption": "解谜机制：利用引力异常场吸收量子幽灵、推进机关路径。",
+        "caption": "解谜状态机：引导量子幽灵进入引力异常能量块以消解障碍、推进机关。",
         "en": {
-          "caption": "Puzzle mechanic: using gravitational-anomaly fields to absorb quantum ghosts and clear the path."
+          "caption": "Puzzle FSM: guiding Quantum Phantoms into anomaly energy blocks to clear the path."
         }
       },
       {
         "src": "assets/images/project-media/aftermath-level.webp",
         "width": 1280,
         "height": 730,
-        "caption": "横版室内关卡：聚光照明引导下的平台跳跃与物理触发机关。",
+        "caption": "3D 室内核心关卡：聚光引导、防抖压板与物理触发机关。",
         "en": {
-          "caption": "Side-scrolling interior level: spotlight-guided platforming and physics triggers."
+          "caption": "3D interior level: spotlight guidance, debounced pressure plates and coupled physics triggers."
         }
       }
     ]
   },
   {
     "name": "DeedScape",
-    "category": "数据叙事 · 可阅读的梦境档案",
-    "short_desc": "先读一段序章，再进入由 464 份源报告构成的梦境星系。",
-    "full_desc": "星系提供空间，报告承载阅读。六章滚动序章、完整正文、明确的关联路径与清晨尾声，共同组织一段从进入到离开的体验。",
-    "role": "阅读体验设计 · Three.js 空间 · 数据溯源",
-    "results": "464 份源报告；405 条唯一元数据推断匹配、39 条歧义与 20 条未匹配均保留说明。",
+    "category": "数据叙事 · 睡眠梦境脑电档案与 WebGL 系统",
+    "short_desc": "构建 464 份梦境报告与 533 份 MAT 脑电文件的无损溯源管线，以 InstancedMesh + 自定义 GLSL 重构三维星系（桌面稳定 18 Draw Calls/帧，首屏脚本压至初版内存的 3.8%）。",
+    "full_desc": "六章滚动序章、三维梦境星系、完整报告阅读器与清晨尾声共同构成可阅读的梦境档案。透明呈现 405 条唯一推断匹配、39 条歧义与 20 条未匹配边界；采用 InstancedMesh、自定义 GLSL 着色器与单一 LineSegments 重构渲染管线（移动端全屏阅读自动休眠 0 绘制），设计无框架首屏渐进按需加载方案并集成 Okabe–Ito 色弱安全调色板。",
+    "role": "独立开发 · 无损数据溯源 · 单 Draw Call 实例化重构 · 渐进按需加载架构",
+    "results": "464 份报告 × 533 份 MAT 无损溯源；桌面稳定每帧 18 次绘制调用、移动端休眠 0 绘制；首屏脚本降至初版内存的 3.8%，通过 66 项自动化检查。",
     "cta": "阅读设计案例",
     "id": "deed-visualization",
     "en": {
       "name": "DeedScape",
-      "category": "Data narrative · A readable dream archive",
-      "short_desc": "Read a prologue, then enter a galaxy composed of 464 source reports.",
-      "full_desc": "Space invites exploration; reports sustain reading. A six-chapter prologue, full report texts, explicit reading relationships and a dawn epilogue shape the experience.",
-      "role": "Reading experience · Three.js space · Data provenance",
-      "results": "464 source reports; 405 inferred unique EEG matches, 39 ambiguous and 20 unmatched records retain their evidence boundaries.",
+      "category": "Data Narrative · Sleep-dream EEG archive & WebGL visualization",
+      "short_desc": "Lossless provenance across 464 dream reports and 533 raw MAT EEG files, with an InstancedMesh + custom GLSL 3D galaxy running at 18 draw calls/frame on desktop and an initial script footprint cut to 3.8%.",
+      "full_desc": "A six-chapter scrolling prologue, 3D dream galaxy, full-text reader and dawn epilogue form a readable archive. Transparently surfaces 405 unique inferred matches, 39 ambiguous candidates and 20 unmatched boundaries; refactors rendering via InstancedMesh, custom GLSL shaders and a single LineSegments (0-draw sleep during mobile reading), with framework-free progressive loading and an Okabe–Ito colorblind-safe palette.",
+      "role": "Independent Developer · Lossless provenance · Instanced WebGL refactoring · Progressive loading",
+      "results": "464 reports × 533 MAT files traced losslessly; 18 draw calls/frame on desktop with 0-draw mobile sleep; initial entry cut to 3.8% of initial memory, passing 66 automated checks.",
       "cta": "Read the design case",
       "tags": [
         "Three.js",
-        "WebGL",
-        "Data Narrative"
+        "WebGL / GLSL",
+        "Data Narrative",
+        "Performance"
       ],
       "demo_label": "Enter the dream archive"
     },
     "img": "assets/images/project-media/deedscape-top-view.jpg",
     "tags": [
       "Three.js",
-      "WebGL",
-      "Data Narrative"
+      "WebGL / GLSL",
+      "Data Narrative",
+      "Performance"
     ],
     "detail": true,
     "page": "projects/template.html?id=deed-visualization",
@@ -299,24 +309,25 @@
   {
     "name": "Academic Dandelion",
     "category": "工程案例 · 学术关系图谱",
-    "short_desc": "从搜索一位学者开始，沿合作关系进入具体成果。",
-    "full_desc": "同济版与港科大版共同呈现学术网络检索与三维可视化的工程实践。搜索、网络筛选与成果详情围绕同一次浏览任务协同。",
-    "role": "合作开发；同济版的图谱交互、数据处理与 API 工作",
-    "results": "负责同济版的图谱交互、数据处理与 API；实现学者检索、网络筛选与成果详情联动。",
+    "short_desc": "整合 3,545 位学者与五类异构学术成果的三维关系图谱平台，从搜索一位学者出发沿合作拓扑下钻具体成果。",
+    "full_desc": "同济版与港科大版共同呈现高校学术网络检索与三维可视化工程实践。同济版基于 igraph 虚拟边预引导与 10,000 轮 graphopt 力导向布局构建学者合作网络，结合三维“蒲公英”球冠极角映射呈现个人历年成果，并接入 MySQL、Redis 缓存与 Elasticsearch 多索引同步检索。",
+    "role": "合作开发 · 同济版图谱交互、igraph 布局管线、数据处理与 Flask / ES / Redis API",
+    "results": "覆盖 3,545 位学者与论文、专著、专利、奖项、项目五类成果，打通 MySQL → Elasticsearch/Redis → Flask → React/Three.js 全栈检索与三维图谱联动。",
     "cta": "查看检索流程",
     "id": "academic-dandelion",
     "en": {
       "name": "Academic Dandelion",
       "category": "Engineering · Scholarly networks",
-      "short_desc": "Start with one scholar, follow a collaboration and open the research behind it.",
-      "full_desc": "The Tongji and HKUST versions form one engineering case about search and 3D scholarly networks. Filtering, graph navigation and publication details support one browsing task.",
-      "role": "Collaborative development; graph interaction, data processing and APIs in the Tongji version",
-      "results": "Built graph interaction, data processing and APIs for the Tongji version: scholar search, network filtering and linked publication details.",
+      "short_desc": "3D scholarly graph platform spanning 3,545 scholars and five publication types—search a scholar, follow collaborations and drill into outputs.",
+      "full_desc": "The Tongji and HKUST versions form an engineering case on scholarly search and 3D network visualization. The Tongji platform builds collaboration graphs via igraph virtual-edge guidance and 10,000-iteration graphopt layout, maps longitudinal outputs onto 3D spherical dandelion crowns, and integrates MySQL, Redis caching and Elasticsearch multi-index search.",
+      "role": "Co-Developer · Tongji graph interaction, igraph layout pipeline, data processing and Flask / ES / Redis APIs",
+      "results": "Covers 3,545 scholars across papers, books, patents, awards and projects, connecting MySQL → Elasticsearch/Redis → Flask → React/Three.js.",
       "cta": "Explore the search flow",
       "tags": [
         "React",
         "Three.js",
         "Flask",
+        "Elasticsearch",
         "MySQL"
       ]
     },
@@ -325,6 +336,7 @@
       "React",
       "Three.js",
       "Flask",
+      "Elasticsearch",
       "MySQL"
     ],
     "detail": true,
@@ -339,33 +351,35 @@
   {
     "name": "Vidi",
     "category": "产品案例 · 训练数据与生成艺术",
-    "short_desc": "让每次网球训练留下不同的视觉印记，并成为可以收藏的徽章。",
-    "full_desc": "训练时长、拍数、球速与心率进入确定性的视觉生成规则。当前产品实现本地生成和收藏；这里展示同一算法导出的示例训练记录。",
-    "role": "数据视觉映射 · 参数化生成 · 本地收藏体验",
-    "results": "合作开发的 Tauri / Rust 本地应用，已实现徽章生成与本地收藏。",
+    "short_desc": "在 Rust 端零依赖实现 SHA-256 雪崩种子与分形/3D 空间曲线投影，让每次网球训练生成唯一且可复现的跨平台收藏徽章。",
+    "full_desc": "将训练时长、击球拍数、平均球速、弹跳高度与峰值心率确定性映射为参数化视觉规则：前景按球速自适应切换 Gosper 2D 分形曲线与 Z-Order 3D（Morton）空间填充曲线，背景生成 Painter 深度排序的 3D 丝带环并执行 7,800 面片预算量化。",
+    "role": "合作开发 · 参数化 3D/分形生成算法（Rust） · 数据视觉映射 · 跨端收藏体验",
+    "results": "实现常规（97.9%）、隐藏丝带环（2.0%）与纯黑限定（0.1%）三层稀有度本地生成与收藏，基于 Tauri + Rust + React 交付 Windows 桌面端与 Android 签名 APK。",
     "cta": "比较示例徽章",
     "id": "vidi",
     "en": {
       "name": "Vidi",
       "category": "Product · Training data and generative art",
-      "short_desc": "Give each tennis session a distinct visual mark, then keep it as a collectible badge.",
-      "full_desc": "Duration, shots, speed and heart rate feed deterministic visual rules. The local product supports generation and collection; this case compares outputs from the same algorithm with example records.",
-      "role": "Data-to-visual mapping · Parametric generation · Local collection",
-      "results": "A collaboratively built local Tauri / Rust app with badge generation and local collection.",
+      "short_desc": "Zero-dependency Rust SHA-256 avalanche seeding with fractal and 3D space-filling curve projection turns each tennis session into a deterministic, collectible badge.",
+      "full_desc": "Deterministically maps duration, shot count, ball speed, bounce height and peak heart rate to parametric geometry: foregrounds switch between Gosper 2D fractal curves and Z-Order 3D (Morton) space-filling curves by ball speed, over Painter Z-sorted 3D ribbon rings quantized to a 7,800-panel budget.",
+      "role": "Co-Developer · Parametric 3D/fractal Rust generator · Data-to-visual mapping · Cross-platform collection",
+      "results": "Three-tier rarity system (97.9% / 2.0% / 0.1%) with local generation and collection, delivered on Windows (.exe) and signed Android (.apk) via Tauri + Rust + React.",
       "cta": "Compare example badges",
       "tags": [
-        "Generative Art",
-        "React",
+        "Rust",
         "Tauri",
-        "Rust"
+        "React",
+        "TypeScript",
+        "Generative Art"
       ]
     },
     "img": "assets/images/cases/vidi-02-card.webp",
     "tags": [
-      "Generative Art",
-      "React",
+      "Rust",
       "Tauri",
-      "Rust"
+      "React",
+      "TypeScript",
+      "Generative Art"
     ],
     "detail": true,
     "page": "projects/template.html?id=vidi",

@@ -1,8 +1,8 @@
 # 未达之书 / UNDELIVERED — 来源说明 / Source notes
 
-整理 / Compiled: 2026-11-30
+整理 / Compiled: 2026-12-07
 
-版本标记 0.21（2026-11-20）；已完成 0.18 实景空间谜题转正与虚实证据链合流、0.19 节点局部后果预览／双角色非对称动作／前任档案接力、0.20 HCI 实验会话与结构化日志导出、0.21 样式精修与批量统计脚本。25 张运行展示图源于实拍；展示照片不等于玩家到场。档案正文为虚构，演练、实验日志与正式玩家记录分开保存。 / Version 0.21 (2026-11-20): spatial puzzles and field-photo evidence chain integrated (0.18), local consequence preview / asymmetric role actions / archive relay (0.19), HCI controlled-study session and structured JSON/CSV telemetry export (0.20), responsive polish and batch statistics script (0.21). Field photography, fictional archives, training and study logs remain distinct.
+以“2026 苏州河八桥六段实景踏勘核验 2046 数字档案”设计双角色非对称协作状态机与四结局闭环（25 张 SHA-256 校验实景任务）及不可变快照无损反事实分支树；零第三方依赖编写原生 WebGL2 三维建筑水墨消隐与动态河面实时破墨倒影引擎（自研 UND3 二进制格式）；开发带严格证据 ID 白名单护栏的开源 LLM 异步接力适配器；内建匿名 2×2 受控实验遥测（4 大族 26 项定量行为指标）与零依赖 Python 效应量统计管线（Cohen's d、r_rb），通过 214 组自动化检查。展示照片不冒充玩家到场记录，虚构档案、演练与实验日志严格隔离。 / Dual-role asymmetric verification across 4 endings (25 SHA-256 field tasks) with an immutable snapshot branch tree, zero-dependency native WebGL2 3D architectural ink-wash and planar river-reflection engine (UND3 binary format), evidence-ID-whitelisted LLM async relay adapter, and 26-metric 2×2 HCI telemetry + Python effect-size pipeline (Cohen's d, r_rb).
 
 ## 本地依据 / Local source references
 

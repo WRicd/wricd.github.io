@@ -67,8 +67,8 @@
   },
   {
     "file": "undelivered-showcase.webp",
-    "source": "Undelivered/output/prototype-preview/m5-desktop-showcase.png",
-    "sha256": "751415830ae6a992d7e9f1221e936dcf9cf03e91faf04edf0e2ca2ff123f9392"
+    "source": "Undelivered/output/prototype-preview/v2-desktop-showcase.png",
+    "sha256": "93a15cdef0f47ff0505d40fa6feffaeb7b90b6efb49287f73b6892c0ad2ea677"
   },
   {
     "file": "undelivered-p01-desktop.webp",
@@ -77,13 +77,13 @@
   },
   {
     "file": "undelivered-river-atlas.webp",
-    "source": "Undelivered/output/prototype-preview/m2-mobile-river-atlas.png",
-    "sha256": "b50ffc2726d510430ad0427cc0db91659e7ff15db91d157512c60b1eaa567bbf"
+    "source": "Undelivered/output/prototype-preview/v2-mobile-river-atlas.png",
+    "sha256": "9f0303e97e88df04eeeb551708a3cd5785f63cfb004b3dc9814a02a9d1c6895a"
   },
   {
     "file": "undelivered-evidence-desk.webp",
-    "source": "Undelivered/output/prototype-preview/m45-mobile-evidence-desk.png",
-    "sha256": "35c098e3c4cfa6239cefda26033d38a8723ebf778ef421b5012925eff3c9c5cd"
+    "source": "Undelivered/output/prototype-preview/v2-mobile-evidence-desk.png",
+    "sha256": "38b7d28e53259f6d766740246187ae4645fdc916cfdf08b69f1f0e0dcdd65615"
   },
   {
     "file": "undelivered-telemetry.webp",
@@ -92,7 +92,12 @@
   },
   {
     "file": "undelivered-ending-seal.webp",
-    "source": "Undelivered/output/prototype-preview/m5-mobile-ending-seal.png",
-    "sha256": "c927d0acdc85fdb1cc866226044fd4aebc53554999301c4684710346756f18d8"
+    "source": "Undelivered/output/prototype-preview/v2-mobile-ending-seal.png",
+    "sha256": "42f849d698aec566e76de6fbcb0c6f04dcca458874632ad23a0fedb3dbe78ce2"
+  },
+  {
+    "file": "undelivered-async-relay.webp",
+    "source": "Undelivered/output/prototype-preview/v2-mobile-async-relay.png",
+    "sha256": "e4fd30c2246e342f5bf94f732598755e81726664fdc59204f2bb530c7c7fc35c"
   }
 ]
