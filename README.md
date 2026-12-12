@@ -119,6 +119,6 @@ node scripts/generate-sitemap.mjs
 需要重新导出时，在相邻目录准备原项目仓库，再运行 `python scripts/prepare-case-media.py`。
 脚本需要 Python、Node.js、Rust 及 `wasm32-wasip1` target；Vidi 使用原 Rust 生成器导出 SVG，页面切换的是三组预生成样例。
 
-TS2R 审计对照图由 `python scripts/prepare-ts2r-figure.py` 单独生成，需要 Matplotlib；输入为相邻 TS2R 仓库的当前审计 CSV，输出 SVG 图表。
+TS2R 审计对照图由 `python scripts/prepare-ts2r-figure.py` 单独生成，需要 Matplotlib；脚本读取相邻目录 `TS2R/results` 或 `Archive/TS2R/results` 中的同一轮审计 CSV，核对分组、样本数与随机种子，分别生成单独训练和匹配消融两张 SVG 图。
 
 简历 PDF（ssets/resume/）与分享图（ssets/og/）由本地 Edge 无头模式生成；修改简历或首屏后需重新导出。

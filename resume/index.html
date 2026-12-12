@@ -145,12 +145,12 @@
             <span>TS2R：电池时序可追溯语义报告生成与跨电芯风险预测审计</span>
             <span class="date">独立研发</span>
           </h3>
-          <p class="subtitle">Python / PyTorch / scikit-learn / SciPy · 因果预测协议与统计检验</p>
+          <p class="subtitle">Python / PyTorch / scikit-learn / SciPy · 跨电芯验证与匹配消融</p>
           <p>
             <strong>可回溯语义映射与因果门控融合：</strong>设计 50 点滑窗时序形态映射将 NASA 锂电多通道老化数据（504 周期）转为可回溯双语报告并剥离诊断结论；构建 63 维跨电芯因果协议与机读泄漏审计，对比 6 类融合架构并提出时域感知自适应语义门控（<em>g<sub>k</sub></em> = <em>σ</em>(<em>W</em>[<em>z<sub>n</sub></em>, <em>z<sub>r</sub></em>, <em>e<sub>k</sub></em>])）及 5 组同规格消融。
           </p>
           <p>
-            <strong>统计显著性与融合边界审计：</strong>实证去诊断报告分支在 <strong>5/6</strong> 跨电芯 × 时域配置上 F1 优于纯数值基线，100 次置换检验全部 6 组 AUROC 显著性 <strong><em>p</em> = 0.010（0.822–0.926）</strong>，并结合首报与分层审计客观量化小样本跨电芯偏移下的融合阈值校准边界。
+            <strong>跨电芯验证与匹配消融：</strong>在三块电池上比较两个训练与测试划分、三个预测时域。仅用报告时，<strong>5/6</strong> 组 F1 高于纯数值基线。与移除报告分支的同规格模型相比，加入报告后 <strong>0/6</strong> 组 F1 提高。使用单一随机种子，未做显著性检验。
           </p>
           <a class="button ghost compact" href="../projects/template.html?id=ts2r">查看项目详情</a>
         </div>

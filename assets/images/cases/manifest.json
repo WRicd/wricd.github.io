@@ -51,7 +51,7 @@
   },
   {
     "file": "ts2r-signal.png",
-    "source": "TS2R/results/figures/b0005_voltage_temperature.png",
+    "source": "Archive/TS2R/results/figures/b0005_voltage_temperature.png",
     "sha256": "3cd7be5a32a1bdcc6b3697286523f0f7c786d05e841ed1567a22b43fde0ca244"
   },
   {
@@ -102,16 +102,6 @@
     "method": "Direct anonymized topology render of 3,310 connected nodes and 12,073 collaboration edges from Tongji igraph layout."
   },
   {
-    "file": "ts2r-architecture.webp",
-    "source": "Archive/TS2R/docs/figures/fig3_representation_comparison.png",
-    "sha256": "032695c2505d92c5e9d24cb465478ea82c3f09608c931d8528f21ba60c18c578"
-  },
-  {
-    "file": "ts2r-permutation.webp",
-    "source": "Archive/TS2R/docs/figures/fig8_permutation_test.png",
-    "sha256": "971d9dda8257a739698b6c0257a4a7599b5c5c1f705d2806ad76fb88f2c84227"
-  },
-  {
     "file": "shield-driving-crashes.webp",
     "source": "Archive/ShieldRL/safe_rl_driving_simplified/results/driving_crashes.png",
     "sha256": "e1d84d676b0ab77df21fd20ba061a09bb89ec63f758710cf50547d6bb8a37285"
@@ -121,5 +111,17 @@
     "source": "Vidi/src-tauri/src/badge.rs",
     "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
     "method": "16:10 comparison triptych composed from vidi-01.svg, vidi-02.svg and vidi-03.svg exported by the original Rust generator."
+  },
+  {
+    "file": "ts2r-standalone.svg",
+    "source": "Archive/TS2R/results/adaptive_results.csv",
+    "sha256": "f4184e153dbb5825af2623ef3d7282cc908f4d43658d0854a229681d3c18463d",
+    "method": "scripts/prepare-ts2r-figure.py"
+  },
+  {
+    "file": "ts2r-matched-ablation.svg",
+    "source": "Archive/TS2R/results/validation/matched_ablation_deltas.csv",
+    "sha256": "c57c6c601d0f0301a956a72a99d98ba2ccf0b21863a5b8a38b9ff45e07f0a037",
+    "method": "scripts/prepare-ts2r-figure.py"
   }
 ]

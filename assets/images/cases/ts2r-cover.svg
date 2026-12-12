@@ -1,36 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
 <title id="title">TS2R traceable temporal semantic reporting and cross-cell battery risk auditing</title>
-<desc id="desc">50-point sliding-window mapping on NASA B0005 cycle 168 links each report sentence back to measured voltage and temperature intervals. Conclusion-free report branch beats numeric baselines in 5/6 cross-cell settings with 100-permutation AUROC p = 0.010.</desc>
+<desc id="desc">50-point sliding-window mapping on NASA B0005 cycle 168 links each report sentence back to measured voltage and temperature intervals. Report-only F1 beat numeric-only F1 in 5 of 6 settings. Adding reports to the matched fusion model improved F1 in 0 of 6. Three cells, one seed, no significance test.</desc>
 <rect width="1200" height="750" fill="#f0eee8"/>
 <g font-family="Arial,sans-serif" fill="#18252c">
   <text x="70" y="88" font-size="22" letter-spacing="3">TS2R / TRACEABLE TEMPORAL SEMANTIC REPORTING</text>
   <text x="70" y="168" font-size="52">Every sentence links back to a window.</text>
-  <text x="70" y="216" font-size="22" fill="#465862">50-point sliding-window morphology · Diagnosis-free 63-dim cross-cell causal protocol</text>
+  <text x="70" y="216" font-size="22" fill="#465862">50 samples per window · NASA B0005 · Discharge cycle 168</text>
 </g>
 <rect x="70" y="256" width="620" height="310" fill="#faf9f5" stroke="#b6bec2" stroke-width="1.5"/>
-<rect x="448" y="257" width="166" height="308" fill="#617682" fill-opacity="0.16"/>
-<path d="M448 257V565 M614 257V565" stroke="#263c49" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="569" y="257" width="96" height="308" fill="#617682" fill-opacity="0.16"/>
+<path d="M569 257V565 M665 257V565" stroke="#263c49" stroke-width="2" stroke-dasharray="6 5"/>
 <path d="M95 452 H665" stroke="#b6bec2" stroke-width="1.2" stroke-dasharray="4 4"/>
 <path d="M95 292 C145 314, 240 332, 360 350 C455 365, 535 392, 575 492 C586 440, 618 418, 665 408" fill="none" stroke="#263c49" stroke-width="4"/>
 <path d="M95 528 C200 518, 330 492, 448 452 C495 432, 545 404, 575 388 C605 415, 635 455, 665 486" fill="none" stroke="#8a4b38" stroke-width="3.5"/>
 <g font-family="Arial,sans-serif" fill="#18252c">
-  <text x="92" y="284" font-size="16" fill="#465862">NASA B0005 · Cycle 168 · Voltage (V) &amp; Temp (°C)</text>
-  <text x="458" y="284" font-size="15" fill="#263c49">Window [2108.5s – 2576.8s]</text>
-  <text x="458" y="306" font-size="15" fill="#8a4b38">Peak 41.05 °C ≥ 40.0 °C rule</text>
+  <text x="92" y="284" font-size="16" fill="#465862">Voltage and temperature · Schematic</text>
+  <text x="355" y="284" font-size="15" fill="#263c49">2,345.9 – 2,820.4 s</text>
+  <text x="355" y="306" font-size="15" fill="#8a4b38">Peak 41.05 °C ≥ 40.0 °C</text>
   <text x="92" y="550" font-size="15" fill="#465862">0 s</text>
-  <text x="615" y="550" font-size="15" fill="#465862">2,820 s</text>
-  <text x="730" y="294" font-size="20" letter-spacing="1.5" fill="#465862">TRACEABLE STATEMENT</text>
-  <text x="730" y="336" font-size="24">“Thermal excursion in [2109s, 2577s];</text>
-  <text x="730" y="370" font-size="24">peak 41.05 °C with rapid V drop.”</text>
-  <text x="730" y="408" font-size="18" fill="#465862">Diagnosis summary stripped before risk modeling</text>
+  <text x="590" y="550" font-size="15" fill="#465862">2,820 s</text>
+  <text x="730" y="294" font-size="20" letter-spacing="1.5" fill="#465862">WINDOW  /  SAMPLES 250–299</text>
+  <text x="730" y="336" font-size="24">Peak temperature reached 41.05 °C,</text>
+  <text x="730" y="370" font-size="24">above the 40 °C reporting threshold.</text>
+  <text x="730" y="408" font-size="18" fill="#465862">Diagnosis excluded from prediction inputs.</text>
   <path d="M730 434H1130" stroke="#b6bec2"/>
-  <text x="730" y="504" font-size="54">5 / 6</text>
-  <text x="875" y="484" font-size="20">CROSS-CELL F1 WINS</text>
-  <text x="875" y="512" font-size="18" fill="#465862">Report-only vs. numeric baseline</text>
-  <text x="730" y="562" font-size="25">p = 0.010</text>
-  <text x="875" y="562" font-size="19" fill="#465862">AUROC · 100 permutations (all 6)</text>
+  <text x="730" y="493" font-size="44">5 / 6</text>
+  <text x="850" y="471" font-size="19">Higher F1 with reports alone</text>
+  <text x="850" y="495" font-size="17" fill="#465862">Compared with numeric inputs alone</text>
+  <text x="730" y="562" font-size="44">0 / 6</text>
+  <text x="850" y="540" font-size="19">Higher F1 after adding reports</text>
+  <text x="850" y="564" font-size="17" fill="#465862">Matched fusion ablation</text>
   <path d="M70 606H1130" stroke="#a3adb2"/>
-  <text x="70" y="654" font-size="24">3 cells · 504 cycles · 6 fusion architectures · Horizon-Aware Adaptive Semantic Gating</text>
-  <text x="70" y="700" font-size="18" fill="#465862">Automated leakage audit · Separates report readability, single-branch utility &amp; cross-cell fusion calibration</text>
+  <text x="70" y="654" font-size="24">3 cells · 504 discharge cycles · 2 train/test splits · 1, 5 and 10 cycles ahead</text>
+  <text x="70" y="700" font-size="18" fill="#465862">One fixed seed · Overlapping forecast windows · No significance test</text>
 </g>
 </svg>

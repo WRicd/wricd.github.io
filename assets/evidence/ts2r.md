@@ -1,8 +1,20 @@
 # TS2R — 来源说明 / Source notes
 
-整理 / Compiled: 2026-12-07
+整理 / Compiled 2026-12-12
 
-50 点滑窗形态映射将 NASA 锂电多通道老化数据（B0005/B0006/B0007，504 放电周期）转为可回溯双语报告，预测输入剥离诊断结论、容量与 SOH（63 维跨电芯因果协议 + 机读泄漏审计）。对比 6 类融合架构与时域感知自适应语义门控 g_k = σ(W[z_n, z_r, e_k]) 及 5 组同规格消融：去诊断单分支（report_only）在 5/6 跨电芯×时域配置上 F1 优于纯数值基线，100 次置换检验全部 6 组 AUROC 显著（p = 0.010，0.822–0.926）；匹配消融同时量化了小样本跨电芯分布偏移下复杂融合网络的固定阈值校准边界。 / 50-point sliding-window mapper on 504 NASA battery cycles with diagnostic conclusions stripped from 63-dim cross-cell causal inputs. Across 6 architectures and Horizon-Aware Adaptive Semantic Gating, conclusion-free report_only beats numeric_only in F1 on 5/6 settings (100-permutation AUROC p = 0.010, 0.822–0.926 across all 6), while matched ablations quantify cross-cell fixed-threshold calibration boundaries for multi-branch fusion.
+三块 NASA 电池（B0005、B0006、B0007）共 504 个放电周期。用前两块训练、第三块测试，再对调。每个方向预测未来 1、5、10 个周期内的风险。预测输入剔除诊断结论、容量和 SOH。
+
+- 单独训练。仅用报告的模型在 5/6 组配置中 F1 高于纯数值模型。报告中包含局部统计量和时间位置，不能把差异单独归因于语言表达。
+- 匹配消融。完整自适应门控模型与移除报告分支版本相比，0/6 组 F1 提高，六组均下降 2.37 至 13.50 个百分点。
+
+本次只使用一个随机种子（20260811）。周期相关，预测区间重叠，未做显著性检验。历史置换实验属于另一套评估方案，见审计报告第 11 节，未纳入以上结果。
+
+The 504 discharge cycles come from NASA cells B0005, B0006 and B0007. The first split trains on the first two cells and tests on the third. The reverse split swaps these groups. Forecasts cover the next 1, 5 or 10 cycles. Inputs exclude diagnoses, capacity and state of health.
+
+- Separately trained models. Report-only F1 exceeded numeric-only F1 in 5/6 settings. Reports include window statistics and timing, so this comparison does not isolate the effect of language.
+- Matched ablation. Adding the report branch improved F1 in 0/6 settings. F1 fell by 2.37 to 13.50 percentage points across the six comparisons.
+
+One seed (20260811), correlated cycles and overlapping forecast windows limit interpretation. No significance test was performed. Section 11 of the audit excludes historical permutation experiments conducted under a different protocol.
 
 ## 本地依据 / Local source references
 
@@ -12,5 +24,7 @@
   SHA-256: `2cdb2b6812dbb5ec43f07e0df4f82b15433a0e5288d353461162acbfd667e054`
 - `TS2R/results/validation/matched_ablation_deltas.csv`
   SHA-256: `c57c6c601d0f0301a956a72a99d98ba2ccf0b21863a5b8a38b9ff45e07f0a037`
+- `TS2R/results/adaptive_results.csv`
+  SHA-256: `f4184e153dbb5825af2623ef3d7282cc908f4d43658d0854a229681d3c18463d`
 - `TS2R/results/adaptive_ablation.csv`
   SHA-256: `de3b341a4910a7154185c413fc7af3774956a28d18d1ffef44f24c83b0d23eec`

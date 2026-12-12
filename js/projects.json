@@ -92,26 +92,26 @@
   {
     "name": "TS2R",
     "category": "时序可解释性 · 语义报告与跨电芯审计",
-    "short_desc": "将 NASA 锂电多通道老化时序（504 周期）转为逐句可回溯的双语语义报告；去诊断报告分支在 5/6 跨电芯配置上 F1 优于纯数值基线（置换检验 AUROC p = 0.010）。",
-    "full_desc": "设计 50 点滑窗时序形态映射并在预测输入中剥离诊断结论；构建 63 维跨电芯因果协议与机读泄漏审计，对比 6 类融合架构并提出时域感知自适应语义门控与 5 组同规格消融，客观量化小样本跨电芯偏移下的融合阈值校准边界。",
-    "role": "独立研发 · 分窗语义映射 · 时域自适应门控 · 泄漏与显著性审计",
-    "results": "去诊断报告分支在 5/6 跨电芯×时域配置上 F1 优于纯数值基线，100 次置换检验全部 6 组 AUROC p = 0.010（0.822–0.926）；分层量化跨电芯融合的阈值校准边界。",
+    "short_desc": "把 504 个放电周期的电池信号写成双语报告。点选一句话，查看对应的电压、温度和触发规则。",
+    "full_desc": "将三块 NASA 电池的遥测数据按 50 个采样点分窗。预测时去除诊断结论、容量与 SOH，在两个跨电芯划分、三个预测时域下，分别比较单独使用报告和在融合模型中加入报告的效果。",
+    "role": "独立研发 · 信号分窗与报告生成 · 自适应门控 · 泄漏检查与匹配消融",
+    "results": "单独使用报告时，6 组配置中有 5 组 F1 高于纯数值基线。与移除报告的同规格模型相比，加入报告后 6 组 F1 均下降。仅用三块电池和一个随机种子，未做显著性检验。",
     "cta": "查看一份生成报告",
     "id": "ts2r",
     "en": {
       "name": "TS2R",
       "category": "Time-Series Interpretability · Traceable reporting & cross-cell auditing",
-      "short_desc": "Translates NASA multi-channel battery aging telemetry (504 cycles) into sentence-traceable bilingual reports; the conclusion-free report branch beats numeric baselines in F1 across 5/6 cross-cell settings (permutation AUROC p = 0.010).",
-      "full_desc": "50-point sliding-window morphology mapper with diagnostic conclusions stripped from predictive inputs; 63-dim cross-cell causal protocol with automated leakage auditing, benchmarking 6 fusion architectures and Horizon-Aware Adaptive Semantic Gating across 5 matched ablations.",
-      "role": "Independent Project · Sliding-window mapping · Adaptive semantic gating · Leakage & significance auditing",
-      "results": "Conclusion-free report branch outperforms numeric baselines in F1 across 5/6 cross-cell × horizon settings; 100 permutation tests confirm AUROC significance (p = 0.010, 0.822–0.926) across all 6 settings, with cross-cell calibration boundaries quantified.",
+      "short_desc": "Bilingual reports trace 504 battery discharge cycles back to the signals. Select a sentence to inspect the voltage, temperature and rule behind it.",
+      "full_desc": "I summarized telemetry from three NASA cells in 50-sample windows. After excluding diagnoses, capacity and state of health from prediction inputs, I compared reports alone and as part of a fusion model across two cell splits and three forecast horizons.",
+      "role": "Independent project · Signal windows and reporting · Adaptive gating · Leakage checks and matched ablations",
+      "results": "Report-only F1 exceeded numeric-only F1 in 5/6 settings. Adding reports to the matched fusion model lowered F1 in all six. This evaluation used three cells and one seed, with no significance test.",
       "cta": "Inspect a generated report",
       "tags": [
         "Time Series",
         "Traceable Reports",
         "Adaptive Gating",
         "PyTorch",
-        "Statistical Audit"
+        "Matched Ablation"
       ]
     },
     "img": "assets/images/cases/ts2r-cover.svg",
@@ -120,7 +120,7 @@
       "Traceable Reports",
       "Adaptive Gating",
       "PyTorch",
-      "Statistical Audit"
+      "Matched Ablation"
     ],
     "detail": true,
     "page": "projects/template.html?id=ts2r",
