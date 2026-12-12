@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, readdir, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { caseStudies } from '../js/case-studies.js';
@@ -36,6 +36,24 @@ for (const project of projects) {
 inspect(projects); inspect(caseStudies);
 ['01','02','03'].forEach(n => links.add(`assets/images/cases/vidi-${n}.svg`));
 await Promise.all([...links].map(path => access(resolve(root, path))));
+// Exporters share this manifest with separately rendered covers and screenshots.
+const caseDir = resolve(root, 'assets/images/cases');
+const manifest = JSON.parse(await readFile(resolve(caseDir, 'manifest.json'), 'utf8'));
+const recorded = new Set();
+for (const entry of manifest) {
+  assert.match(entry.sha256, /^[a-f0-9]{64}$/, `Invalid source digest for ${entry.file}`);
+  assert.ok(entry.source, `Missing source for ${entry.file}`);
+  for (const file of entry.file.split(', ')) {
+    assert.ok(!recorded.has(file), `Duplicate media record for ${file}`);
+    recorded.add(file);
+    await access(resolve(caseDir, file));
+  }
+}
+for (const file of await readdir(caseDir)) {
+  if (/\.(jpg|png|webp)$|^(vidi-\d+|ts2r-standalone|ts2r-matched-ablation)\.svg$/.test(file)) {
+    assert.ok(recorded.has(file), `Missing media provenance for ${file}`);
+  }
+}
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
 assert.ok(!/tea-candy-app|med-mlp|slot-02|slot-04/.test(sitemap), 'Retired IDs must not be indexed');
 for (const p of projects.filter(p => p.detail !== false)) assert.ok(sitemap.includes(`id=${p.id}`), `Unindexed project ${p.id}`);

@@ -5,6 +5,7 @@ edge-*.png
 assets/videos/Aftermath.mp4
 
 # Dependencies and logs
+__pycache__/
 node_modules/
 npm-debug.log*
 yarn-debug.log*

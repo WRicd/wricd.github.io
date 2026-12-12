@@ -1,12 +1,12 @@
 [
   {
     "file": "undelivered-river.jpg",
-    "source": "Undelivered/prototype/assets/field/postal-clock.jpg",
+    "source": "Undelivered/prototype/assets/field/p01-01a-clock-1103.jpg",
     "sha256": "cb2ad55883831cea1b6461e6302122a175cab3373703508b9eb400c7698950d7"
   },
   {
     "file": "undelivered-clearance.jpg",
-    "source": "Undelivered/prototype/assets/field/clearance.jpg",
+    "source": "Undelivered/prototype/assets/field/r02-xizang-clearance.jpg",
     "sha256": "43dfbbf1e6770339adc5440d87564978f04c3c517a60e02a16015d1aec0dac1d"
   },
   {
@@ -31,22 +31,22 @@
   },
   {
     "file": "ad-ablation.png",
-    "source": "AD-TabFusion/outputs/phase_d/figures/transition_ablation.png",
+    "source": "Archive/AD-TabFusion/outputs/phase_d/figures/transition_ablation.png",
     "sha256": "80aff8c077bcdb4306259eb2ba6efb29725f5ae994d6836b9de61217a61793b0"
   },
   {
     "file": "ad-coverage.png",
-    "source": "AD-TabFusion/outputs/phase_d/figures/risk_coverage_curve.png",
+    "source": "Archive/AD-TabFusion/outputs/phase_d/figures/risk_coverage_curve.png",
     "sha256": "23502ce1b72faf0aee5bc8f83e74c89269d83ba16206fc77c3e304307ab3e865"
   },
   {
     "file": "ad-horizons.png",
-    "source": "AD-TabFusion/outputs/phase_d/figures/mci_risk_by_horizon.png",
+    "source": "Archive/AD-TabFusion/outputs/phase_d/figures/mci_risk_by_horizon.png",
     "sha256": "7f2c9a091f2e53cd31dc481da5ab3b7689449f5ce6583d2df5a1331c5ba28e1a"
   },
   {
     "file": "shield-fidelity.png",
-    "source": "ShieldRL/analysis/r1_fidelity_scatter.png",
+    "source": "Archive/ShieldRL/analysis/r1_fidelity_scatter.png",
     "sha256": "98ceaf2326f0c0a3772b610822710a91c0865bd40c9dd29b24aa982d09a5caa2"
   },
   {
@@ -56,9 +56,9 @@
   },
   {
     "file": "vidi-01.svg, vidi-02.svg, vidi-03.svg",
-    "source": "Vidi/src-tauri/src/badge.rs",
+    "source": "Archive/Vidi/src-tauri/src/badge.rs",
     "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
-    "method": "Original Rust generator; serde annotations omitted for standalone compilation. SVG fit and polygons follow BadgeMark. Fixed timestamp 1794441600000; classic/court. Synthetic example metrics, not personal training records."
+    "method": "Standard parametric3d badges exported with generate_badge. Fixed timestamp 1794441600000, classic/court. Three synthetic sessions, rendered as SVG using the BadgeMark projection."
   },
   {
     "file": "undelivered-showcase.webp",
@@ -99,7 +99,7 @@
     "file": "dandelion-cover.webp",
     "source": "Dandelion/backend/static/network_workunit.json",
     "sha256": "1542be4e504b0bdb25c3d41ca11194c807d2dc97ce4bcfd9cb85223acfedbe37",
-    "method": "Direct anonymized topology render of 3,310 connected nodes and 12,073 collaboration edges from Tongji igraph layout."
+    "method": "Offline rendering of the Tongji igraph snapshot with names omitted. The source has 3,310 nodes (2,615 linked, 695 isolated) and 12,073 undirected collaboration edges."
   },
   {
     "file": "shield-driving-crashes.webp",
@@ -108,7 +108,7 @@
   },
   {
     "file": "vidi-cover.webp",
-    "source": "Vidi/src-tauri/src/badge.rs",
+    "source": "Archive/Vidi/src-tauri/src/badge.rs",
     "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
     "method": "16:10 comparison triptych composed from vidi-01.svg, vidi-02.svg and vidi-03.svg exported by the original Rust generator."
   },

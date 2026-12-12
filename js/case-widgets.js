@@ -103,6 +103,7 @@ export function renderWidget(type, en) {
     const figure = node('figure', '', 'badge-figure');
     const img = node('img');
     const caption = node('figcaption');
+    caption.setAttribute('aria-live', 'polite');
     figure.append(img, caption);
     const controls = node('div', '', 'badge-options');
     const records = [[30,400,45,1.5,120],[60,1200,65,1.8,155],[90,1800,95,2.2,175]];
@@ -112,8 +113,11 @@ export function renderWidget(type, en) {
       b.addEventListener('click', () => {
         buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === b)));
         img.src = toRootPath(`assets/images/cases/vidi-0${i+1}.svg`);
-        img.alt = en ? `Generated badge for example session ${i+1}` : `第 ${i+1} 组示例训练生成的徽章`;
-        caption.textContent = en ? `${minutes} min · ${shots} shots · ${speed} km/h · Apex ${apex} m · Peak HR ${hr} bpm` : `${minutes} 分钟 · ${shots} 拍 · ${speed} km/h · 平均高度 ${apex} m · 最高心率 ${hr} bpm`;
+        const rings = shots > 1200 ? 2 : 1;
+        img.alt = en ? `Standard badge for session ${i+1} with ${rings} orbital ring${rings === 1 ? '' : 's'}` : `第 ${i+1} 组训练的标准款徽章，轨道环 ${rings} 条`;
+        caption.textContent = en
+          ? `${minutes} min · ${shots} shots · Avg. speed ${speed} km/h · Avg. apex ${apex} m · Peak HR ${hr} bpm · Orbital rings ${rings}`
+          : `${minutes} 分钟 · ${shots} 拍 · 平均球速 ${speed} km/h · 平均轨迹顶点高度 ${apex} m · 峰值心率 ${hr} bpm · 轨道环 ${rings} 条`;
       });
       controls.appendChild(b);
       return b;

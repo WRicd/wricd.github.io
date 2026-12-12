@@ -1,18 +1,14 @@
-"""Import selected portfolio media from sibling checkouts; retain source hashes."""
+"""Refresh the original case images and three offline Vidi examples."""
 from pathlib import Path
-import hashlib
-import json
 import shutil
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
-WORKSPACE = ROOT.parent
-OUT = ROOT / 'assets/images/cases'
-OUT.mkdir(parents=True, exist_ok=True)
+from case_media import OUT, ROOT, project_files, source_record, update_manifest
+
 SOURCES = {
-    'undelivered-river.jpg': 'Undelivered/prototype/assets/field/postal-clock.jpg',
-    'undelivered-clearance.jpg': 'Undelivered/prototype/assets/field/clearance.jpg',
+    'undelivered-river.jpg': 'Undelivered/prototype/assets/field/p01-01a-clock-1103.jpg',
+    'undelivered-clearance.jpg': 'Undelivered/prototype/assets/field/r02-xizang-clearance.jpg',
     'undelivered-history.png': 'Undelivered/output/prototype-preview/causal-history.png',
     'deedscape-prelude.png': 'DeedScape/docs/previews/continuous-narrative-desktop.png',
     'deedscape-reader.png': 'DeedScape/docs/previews/soft-light-reader-desktop.png',
@@ -23,15 +19,18 @@ SOURCES = {
     'shield-fidelity.png': 'ShieldRL/analysis/r1_fidelity_scatter.png',
     'ts2r-signal.png': 'TS2R/results/figures/b0005_voltage_temperature.png',
 }
-manifest = []
+groups = {}
 for name, relative in SOURCES.items():
-    source = WORKSPACE / relative
-    shutil.copyfile(source, OUT / name)
-    manifest.append({'file': name, 'source': relative, 'sha256': hashlib.sha256(source.read_bytes()).hexdigest()})
+    project, path = relative.split('/', 1)
+    groups.setdefault(project, {})[name] = path
+images = {}
+for project, paths in groups.items():
+    images.update(zip(paths, project_files(project, *paths.values()), strict=True))
+manifest = [source_record(name, source) for name, source in images.items()]
 
 # Export the actual Rust generator without installing or launching the desktop app.
 # Only serde serialization annotations are removed; algorithm code is unchanged.
-source = WORKSPACE / 'Vidi/src-tauri/src/badge.rs'
+source, = project_files('Vidi', 'src-tauri/src/badge.rs')
 rust = source.read_text(encoding='utf-8').replace('use serde::Serialize;', '')
 rust = rust.replace('Debug, Serialize, Clone', 'Debug, Clone').replace('#[serde(rename_all = "camelCase")]','')
 wrapper = r'''
@@ -43,13 +42,8 @@ fn main() {
         ("vidi-03.svg", 90.0, 1800, 95.0, 2.2, 175.0)
     ] {
         let badge = generate_badge(1794441600000, minutes, shots, speed, apex, hr, "classic", "court");
-        let points: Vec<[f64;2]> = badge.ring_panels.iter().flat_map(|p| p.points).collect();
-        let minx = points.iter().map(|p|p[0]).fold(f64::INFINITY,f64::min);
-        let maxx = points.iter().map(|p|p[0]).fold(f64::NEG_INFINITY,f64::max);
-        let miny = points.iter().map(|p|p[1]).fold(f64::INFINITY,f64::min);
-        let maxy = points.iter().map(|p|p[1]).fold(f64::NEG_INFINITY,f64::max);
-        let (cx,cy) = ((minx+maxx)/2.0,(miny+maxy)/2.0);
-        let maxr = points.iter().map(|p|((p[0]-cx).powi(2)+(p[1]-cy).powi(2)).sqrt()).fold(0.001,f64::max);
+        assert_eq!(badge.curve_type, "parametric3d");
+        assert!(!badge.ring_panels.is_empty());
         // Parametric badges use the identity frame in the original BadgeMark.
         let (cx, cy, scale) = (0.5, 0.5, 1.0);
         let mut svg = String::from(r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Vidi badge generated from example training metrics</title><defs><clipPath id="clip"><circle cx="100" cy="100" r="94"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="#fff"/><g clip-path="url(#clip)">"##);
@@ -69,7 +63,16 @@ with tempfile.TemporaryDirectory(prefix='.portfolio-vidi-', dir=ROOT) as temp:
     code.write_text(rust + wrapper, encoding='utf-8')
     subprocess.run(['rustc', '--target', 'wasm32-wasip1', '--edition=2021', '-Awarnings', str(code), '-o', str(binary)], check=True)
     runner = "const fs=require('node:fs');const {WASI}=require('node:wasi');const wasi=new WASI({version:'preview1',args:['export','/out'],preopens:{'/out':process.argv[2]}});WebAssembly.instantiate(fs.readFileSync(process.argv[1]),{wasi_snapshot_preview1:wasi.wasiImport}).then(({instance})=>wasi.start(instance));"
-    subprocess.run(['node', '--no-warnings', '-e', runner, str(binary), str(OUT)], check=True)
-manifest.append({'file': 'vidi-01.svg, vidi-02.svg, vidi-03.svg', 'source': 'Vidi/src-tauri/src/badge.rs', 'sha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'method': 'Original Rust generator; serde annotations omitted for standalone compilation. SVG fit and polygons follow BadgeMark. Fixed timestamp 1794441600000; classic/court. Synthetic example metrics, not personal training records.'})
-(OUT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n',encoding='utf-8')
+    subprocess.run(['node', '--no-warnings', '-e', runner, str(binary), temp], check=True)
+    badges = [f'vidi-{i:02}.svg' for i in range(1, 4)]
+    manifest.append(source_record(', '.join(badges), source,
+        'Standard parametric3d badges exported with generate_badge. Fixed timestamp 1794441600000, '
+        'classic/court. Three synthetic sessions, rendered as SVG using the BadgeMark projection.'))
+    # Only touch the published images after the original generator has succeeded.
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, path in images.items():
+        shutil.copyfile(path, OUT / name)
+    for name in badges:
+        shutil.copyfile(Path(temp) / name, OUT / name)
+    update_manifest(manifest)
 print(f'Imported {len(SOURCES)} images and exported 3 real Vidi algorithm samples.')

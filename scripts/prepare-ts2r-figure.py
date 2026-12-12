@@ -1,22 +1,20 @@
 """Render both TS2R comparisons from one audit, without training models."""
 import csv
-from pathlib import Path
+from case_media import OUT, project_files, source_record, update_manifest
 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT.parent / 'TS2R/results'
-if not SOURCE.is_dir():
-    SOURCE = ROOT.parent / 'Archive/TS2R/results'
-OUT = ROOT / 'assets/images/cases'
-with (SOURCE / 'validation/matched_ablation_deltas.csv').open(encoding='utf-8-sig') as f:
+deltas, ablation, results = project_files(
+    'TS2R', 'results/validation/matched_ablation_deltas.csv',
+    'results/adaptive_ablation.csv', 'results/adaptive_results.csv')
+with deltas.open(encoding='utf-8-sig') as f:
     rows = list(csv.DictReader(f))
-with (SOURCE / 'adaptive_ablation.csv').open(encoding='utf-8-sig') as f:
+with ablation.open(encoding='utf-8-sig') as f:
     ablations = list(csv.DictReader(f))
-with (SOURCE / 'adaptive_results.csv').open(encoding='utf-8-sig') as f:
+with results.open(encoding='utf-8-sig') as f:
     baselines = list(csv.DictReader(f))
 
 splits = ['B0005_B0006_to_B0007', 'B0007_to_B0005_B0006']
@@ -100,3 +98,8 @@ for filename, title, scores, labels, legend, difference, training in [
     output.write_text('\n'.join(line.rstrip() for line in svg.splitlines()) + '\n', encoding='utf-8')
     plt.close(fig)
     print(f'{filename}: higher F1 in {sum(b > a for a, b, _ in scores.values())}/6 settings')
+
+update_manifest([
+    source_record('ts2r-standalone.svg', results, 'scripts/prepare-ts2r-figure.py'),
+    source_record('ts2r-matched-ablation.svg', deltas, 'scripts/prepare-ts2r-figure.py'),
+])

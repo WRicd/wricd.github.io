@@ -99,20 +99,21 @@ export const caseStudies = {
     ], sources: B(['Phase D 冻结报告、temporal_validation / uncertainty CSV 与双语只读审计看板；CUDA XGBoost / PyTorch FT-Transformer 扩展层。', '切分定义：src/phase_d/temporal_split.py。'], ['Phase D frozen report, temporal_validation / uncertainty CSVs, read-only audit dashboard and CUDA XGBoost / PyTorch FT-Transformer extensions.', 'Split definition: src/phase_d/temporal_split.py.'])
   },
   'academic-dandelion': {
-    question: B('从一位学者，走进 3,545 位学者的合作网络。', 'From one scholar into a collaboration network of 3,545.'),
-    cover: B('基于同济版 network_workunit.json 真实 igraph 布局坐标离线渲染的匿名合作网络拓扑（3,310 个连通节点、12,073 条合作边；界面运行截图待补充）。', 'Anonymized collaboration topology rendered directly from Tongji’s network_workunit.json igraph coordinates (3,310 connected nodes, 12,073 edges; live UI screenshot to be added).'),
+    question: B('从一位学者出发，怎样追踪合作关系与研究成果？', 'How can you trace a scholar’s collaborations and research outputs?'),
+    cover: B('封面取自同济版图谱快照，按 igraph 布局坐标离线绘制，隐去学者姓名。快照含 3,310 个节点与 12,073 条合作边。', 'The cover is an offline rendering of the Tongji network snapshot using its igraph coordinates, with names omitted. The snapshot contains 3,310 nodes and 12,073 collaboration edges.'),
     sections: [
       section('search-flow', ['01 / 围绕单一浏览任务串联 5 类异构学术成果', '01 / One browsing flow across five scholarly output types'], [
-        ['同济版整合 3,545 位学者档案及论文、专著、专利、奖项、项目五类异构学术成果。访客从全文或拼音搜索一位学者开始，按院系、年份或成果量筛选合作拓扑，再下钻查看具体成果详情。', 'The Tongji platform integrates 3,545 scholar profiles across papers, books, patents, awards and projects. Visitors search by name or pinyin, filter collaborations by faculty, year or output volume, and drill into individual records.']
+        ['同济版收录 3,545 份学者档案及论文、专著、专利、奖项、项目五类异构学术成果。访客从全文或拼音搜索一位学者开始，按院系、年份或成果量筛选合作拓扑，再下钻查看具体成果详情。', 'The Tongji platform integrates 3,545 scholar profiles across papers, books, patents, awards and projects. Visitors search by name or pinyin, filter collaborations by faculty, year or output volume, and drill into individual records.']
       ], { steps: B(['全文 / 拼音检索','院系与年份筛选','聚焦合作网络','下钻五类成果'], ['Full-text / pinyin search','Faculty & year filters','Focus network','Inspect 5 output types']) }),
       section('pipeline', ['02 / 虚拟边预引导力导向布局与“蒲公英”球冠几何映射', '02 / Virtual-edge graphopt layout and 3D dandelion crown mapping'], [
         ['针对低度数节点（Degree < 5）在力导向图中易离散漂移的问题，后端基于 igraph 先按同学科/院系注入零权虚拟边引导聚拢，完成 10,000 轮 graphopt 迭代收敛后再剔除虚拟边，兼顾学科聚类可读性与真实合作拓扑。', 'To keep low-degree scholars (degree < 5) from drifting to the periphery, the igraph pipeline injects zero-weight intra-faculty virtual edges before running 10,000 graphopt iterations, then strips virtual edges after convergence to preserve true collaboration topology.'],
         ['微观层面将每位学者的历年成果数量与年份分布映射为三维球面极角坐标（蒲公英冠层），并通过 MySQL → Elasticsearch 六索引同步 + Redis 热数据缓存 → Flask API → React / Three.js 联动响应。', 'At the individual level, longitudinal outputs map onto 3D spherical polar coordinates (dandelion crowns), served through MySQL → six-index Elasticsearch sync + Redis hot caching → Flask APIs → React / Three.js.']
       ], { steps: B(['虚拟边预引导 igraph','三维球冠坐标映射','ES + Redis + Flask','React / Three.js 漫游'], ['Virtual-edge igraph','3D spherical crown','ES + Redis + Flask','React / Three.js view']) }),
       section('versions', ['03 / 两个院校版本与展示范围说明', '03 / Two campus versions and scope notes'], [
-        ['同济版（iDVxLab 合作开发）采用“蒲公英田”三维隐喻；港科大版包含教授检索、论文与专利管理及多维统计视图，两者分别维护院校数据范围。上方封面直接由同济版 igraph 静态拓扑数据匿名绘制，待后续替换为前端实机运行截图。', 'Developed collaboratively at Tongji iDVxLab, the Tongji version uses the 3D Dandelion Field metaphor while the HKUST version maintains its own institutional scope and statistical views. The cover above is plotted directly from anonymized Tongji igraph coordinates and will be paired with live UI screenshots.']
+        ['我参与了同济 iDVxLab 版本的图谱布局、数据处理、接口与交互开发。同济版的 3,545 份档案来自学者名录。封面使用另一份图谱快照，其中 2,615 个节点有合作边，695 个是孤立节点。', 'I worked on graph layout, data processing, APIs and interactions with the Tongji iDVxLab team. The 3,545 profiles come from the scholar catalog. In the separate snapshot used for the cover, 2,615 nodes have at least one collaboration link and 695 are isolated.'],
+        ['港科大版提供教授检索、论文与专利管理及多维统计视图，独立维护本校数据。这里的档案数和图谱统计均只涉及同济版。', 'The HKUST version provides faculty search, paper and patent management, and statistical views over its own records. All counts shown here refer to Tongji.']
       ])
-    ], sources: B(['同济版：network_new.py、backend/routes/tools.py、ES_import.py、frontend/my-app/src/nw_3d.js；港科大版：README 与 api_routes.py。'], ['Tongji: network_new.py, backend/routes/tools.py, ES_import.py, frontend/my-app/src/nw_3d.js. HKUST: README and api_routes.py.'])
+    ], sources: B(['同济版名录与图谱快照来自 all_teachers.json 和 network_workunit.json。布局和交互见 network_workunit.py、network_new.py 与 nw_3d.js。港科大版见 README 与 api_routes.py。'], ['Tongji catalog and snapshot from all_teachers.json and network_workunit.json. Layout and interaction in network_workunit.py, network_new.py and nw_3d.js. HKUST scope from the README and api_routes.py.'])
   },
   'shield-rl': {
     question: B('策略想向右走，形式化盾牌与学习式监督器分别会做什么？', 'The policy wants to move right. What do formal shields and learned monitors do?'),
@@ -157,19 +158,19 @@ export const caseStudies = {
     ], sources: B(['nasa_report.md、final_experiment_summary.md、adaptive_results.csv、adaptive_ablation.csv 和 matched_ablation_deltas.csv。'], ['nasa_report.md, final_experiment_summary.md, adaptive_results.csv, adaptive_ablation.csv and matched_ablation_deltas.csv.'])
   },
   vidi: {
-    question: B('一次训练，怎样留下唯一且可复现的视觉印记？', 'How can each training session leave a unique, reproducible visual mark?'),
-    cover: B('Vidi Rust 参数化生成引擎导出的示例训练徽章。', 'Example training badge exported by Vidi’s Rust parametric generator.'),
+    question: B('一场网球训练，怎样变成一枚可以收藏的徽章？', 'How does a tennis session become a collectible badge?'),
+    cover: B('三条示例训练记录，三枚标准款徽章。图案由 Vidi 的 Rust 生成器离线导出。', 'Three sample sessions, each shown as a standard badge exported from Vidi’s Rust generator.'),
     sections: [
-      section('badge-examples', ['01 / 零依赖 Rust SHA-256 雪崩种子与样例对比', '01 / Zero-dependency Rust SHA-256 seeding and sample comparison'], [
-        ['在 Rust 后端手写实现无外部加密库依赖的 SHA-256 雪崩种子引擎，使训练时间戳与运动指标的微小差异都能生成唯一且严格可复现的徽章。切换下方三条演示记录，比较同一算法输出的形态变化。', 'A zero-dependency SHA-256 avalanche seed engine written from scratch in Rust ensures any change in session metrics produces a unique yet deterministic badge. Select among the three example sessions below to compare outputs from the same generator.']
+      section('badge-examples', ['01 / 比较三次训练', '01 / Compare three sessions'], [
+        ['切换下方记录，观察徽章的丝带、视角和环绕球面的轨道。三次训练使用相同的时间戳、色调和装饰，多项运动指标一起变化。网页展示已生成的标准款样例。', 'Switch sessions to compare the ribbons, viewing angle and orbital rings. The examples share a timestamp, palette and decoration. Several training metrics change together. Each preview is a pre-generated standard badge.']
       ], { widget: 'badges' }),
-      section('visual-rules', ['02 / 分形空间填充曲线与 7,800 面片预算 3D 丝带环', '02 / Fractal space-filling curves and 7,800-panel 3D ribbon rings'], [
-        ['前景曲线按平均击球速度动态切换曲线族：低速段采用 Gosper 2D 六边形分形空间填充曲线，高速段采用 Z-Order 3D（Morton 编码）空间填充曲线并作多层透视投影；击球总数驱动线宽、时长驱动生长层级、峰值心率定位高亮区间。', 'Foreground geometry switches curve families by average ball speed—Gosper 2D hexagonal fractal curves at lower speeds and multi-layer perspective-projected Z-Order 3D (Morton) space-filling curves at higher speeds—while shot count drives stroke width, duration drives recursion/rotation and peak heart rate locates highlights.'],
-        ['背景在 Rust 中基于球面缝合参数方程生成 3D 丝带环，采用 Painter 算法 Z 轴深度排序与 HSL 漫反射/镜面着色，并通过 7,800 面片预算自适应压缩与坐标量化保障前端 SVG 流畅渲染。', 'Background 3D ribbon rings use spherical seam equations with Painter Z-depth sorting and HSL specular shading in Rust, adaptively quantized within a 7,800-panel budget for responsive SVG rendering.']
+      section('visual-rules', ['02 / 拍数怎样影响图案？', '02 / What does shot count change?'], [
+        ['比较第 2 枚和第 3 枚徽章。1,200 拍时，生成器绘制一条环绕球面的轨道。超过 1,200 拍时，它会补上第二条轨道。拍数还参与决定丝带条数，时长影响主丝带宽度，球的平均轨迹顶点高度影响 S 形曲线的起伏。平均球速和峰值心率分别参与计算水平和俯仰视角。', 'Compare the orbital rings in examples 2 and 3. At 1,200 shots there is one ring. Above 1,200 there are two. Shot count also affects the number of ribbons, duration affects the width of the main strands and average apex height affects their bends. Average speed and peak heart rate influence camera yaw and pitch.'],
+        ['Rust 生成器用 SHA-256 把时间戳、五项训练指标和视觉选项转换成种子，让相同输入重现相同图案。它在球面上构建多层 S 形丝带，透视投影后将面片从远到近排列，再以 7,800 个面片为目标预算进行压缩，交给前端绘制 SVG。', 'The Rust generator uses SHA-256 to derive a repeatable seed from the timestamp, five training metrics and visual settings. It builds layers of S-shaped ribbons on a sphere, projects them into perspective, sorts panels back to front and compresses the geometry with a target budget of 7,800 panels for SVG rendering.']
       ]),
-      section('collection', ['03 / 三层稀有度与跨平台本地交付', '03 / Three-tier rarity and cross-platform delivery'], [
-        ['系统构建常规款（97.9%）、隐藏全丝带环款（2.0%）与纯黑限定款（0.1%）三层稀有度生成与本地收藏闭环，已基于 Tauri v2 + Rust + React 打包交付 Windows 桌面端（.exe）与 Android 签名安装包（.apk）；链上 NFT 铸造保留为后续扩展方向。', 'A three-tier rarity state machine—standard (97.9%), hidden full-ribbon (2.0%) and obsidian limited (0.1%)—powers local collection across Windows (.exe) and signed Android (.apk) builds via Tauri v2 + Rust + React, while on-chain NFT minting remains a future extension.']
-      ], { steps: B(['SHA-256 雪崩种子','Gosper / Morton 曲线','Painter 3D 丝带环','Windows / Android 收藏'], ['SHA-256 seed','Gosper / Morton curves','Painter 3D ribbons','Desktop & Android app']) })
-    ], sources: B(['src-tauri/src/badge.rs（手写 SHA-256、Gosper/Morton 曲线与 7,800 面片预算渲染器）；src/main.tsx。'], ['src-tauri/src/badge.rs (handwritten SHA-256, Gosper/Morton curves and 7,800-panel renderer); src/main.tsx.'])
+      section('collection', ['03 / 从三款候选中选一枚收藏', '03 / Pick one of three designs to keep'], [
+        ['在 Windows 和 Android 应用中，提交一条训练记录会同时生成标准、炫彩和黑曜三款。用户可以预览三款，选一枚保存在本机，之后在收藏页按款式筛选。', 'In the Windows and Android apps, each session produces standard, iridescent and obsidian options together. Players can preview all three, save one on their device and filter the collection by style.']
+      ], { steps: B(['记录训练','生成三维丝带','预览三款','选择并收藏'], ['Record session','Build 3D ribbons','Preview three styles','Save one locally']) })
+    ], sources: B(['badge.rs 中的 generate_parametric_3d_badge 负责几何生成。main.tsx 中的 handleSubmit、BadgeMark 和 handleSaveSelected 负责预览、绘制和收藏。'], ['Geometry comes from generate_parametric_3d_badge in badge.rs. Preview, rendering and collection use handleSubmit, BadgeMark and handleSaveSelected in main.tsx.'])
   }
 };

@@ -115,10 +115,10 @@ node scripts/generate-sitemap.mjs
 
 ## 案例素材
 
-运行站点不需要其他项目仓库。已选素材与三个 Vidi 算法样例直接随站点保存。
-需要重新导出时，在相邻目录准备原项目仓库，再运行 `python scripts/prepare-case-media.py`。
-脚本需要 Python、Node.js、Rust 及 `wasm32-wasip1` target；Vidi 使用原 Rust 生成器导出 SVG，页面切换的是三组预生成样例。
+运行站点只需仓库内的静态文件。重新导出素材时，脚本先检查同级项目目录，再检查同级的 `Archive/<项目名>`。同一项目在一次导出中使用同一个包含所需文件的目录。若两处都缺文件，脚本会列出缺失路径。
 
-TS2R 审计对照图由 `python scripts/prepare-ts2r-figure.py` 单独生成，需要 Matplotlib；脚本读取相邻目录 `TS2R/results` 或 `Archive/TS2R/results` 中的同一轮审计 CSV，核对分组、样本数与随机种子，分别生成单独训练和匹配消融两张 SVG 图。
+- `python scripts/prepare-case-media.py` 复制 11 张原始图，并调用 Vidi 的 Rust 生成器导出 3 枚标准款 SVG 徽章。需要 Python 3.10+、Node.js、Rust 和 `wasm32-wasip1` 目标。网页切换的是三条示例记录。
+- `python scripts/prepare-ts2r-figure.py` 需要 Matplotlib。脚本核对同一轮审计 CSV 的分组、样本数和随机种子，生成单独训练和匹配消融两张图。
+- 两条命令各自更新 `assets/images/cases/manifest.json` 中对应的来源路径和 SHA-256，保留其他条目。另行制作的 WebP 封面和截图随仓库保存。Dandelion 原始名录和图谱留在本地，网站仅展示匿名渲染图与统计数字。
 
-简历 PDF（ssets/resume/）与分享图（ssets/og/）由本地 Edge 无头模式生成；修改简历或首屏后需重新导出。
+网页简历与下载版 PDF（`assets/resume/`）分别维护，更新时需核对中英文内容。分享图位于 `assets/og/`。
