@@ -2,7 +2,7 @@
 
 **Direction:** Direction A (`Lab Monograph` — Academic Research Monograph & Systems Portfolio)
 **Primary Language:** English (`/`), with 1:1 Chinese counterpart (`/zh/`)
-**Theme Mode:** Follows visitor OS `prefers-color-scheme` by default, with persistent manual Light / Dark toggle (`localStorage.theme`)
+**Theme Mode:** Follows visitor OS `prefers-color-scheme` by default, with persistent manual `Light` / `Dark` (`亮色` / `暗色`) toggle (`localStorage.theme`)
 
 ## 1. Design Intent & Audience
 
@@ -14,17 +14,17 @@ Visual references: academic research lab homepages (Stanford NLP / MIT CSAIL mon
 
 ## 2. Color Tokens (Single Accent)
 
-| Token | Light (`Mineral Paper`) | Dark (`Evening Reading Slate`) | Role |
+| Token | Light (`E-Ink Natural Paper`) | Dark (`Evening Reading Slate`) | Role |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#fcfdff` | `#121417` | Primary document ground |
-| `--surface` | `#f3f5f9` | `#191d22` | Subtle inset surface for controls, code blocks, and figure frames |
-| `--figure-mat` | `#f7f8fb` | `#f2f0ea` | Neutral paper mat keeping transparent/light-ground empirical plots legible in both themes |
-| `--ink` | `#141820` | `#e8e6e1` | Primary reading ink (WCAG AAA contrast) |
-| `--muted` | `#4b5565` | `#9ca3af` | Secondary metadata, limitations, captions (WCAG AA ≥ 6.3:1) |
-| `--rule` | `#dce2ec` | `#2a3038` | 1px section and entry hairline dividers |
-| `--rule-strong` | `#141820` | `#cbd5e1` | Primary masthead rule |
+| `--bg` | `#f4f5f0` | `#121417` | Low-glare primary document ground (cuts peak blue luminance for sustained reading) |
+| `--surface` | `#eaede5` | `#191d22` | Subtle inset surface for controls, code blocks, and figure frames |
+| `--figure-mat` | `#fbfcf9` | `#f2f0ea` | Neutral paper mat keeping transparent/light-ground empirical plots legible in both themes |
+| `--ink` | `#181c20` | `#e8e6e1` | Primary reading ink (WCAG AAA contrast, 15.1:1 in Light) |
+| `--muted` | `#4b545e` | `#9ca3af` | Secondary metadata, limitations, captions (WCAG AA ≥ 6.4:1) |
+| `--rule` | `#d4d9cf` | `#2a3038` | 1px section and entry hairline dividers |
+| `--rule-strong` | `#181c20` | `#cbd5e1` | Primary masthead rule |
 | `--accent` | `#1e40af` | `#7aa2f7` | Sole chromatic accent: interactive links, active focus, and metric callouts |
-| `--accent-soft` | `#e6ecf8` | `#1d283a` | Quantitative highlight chip background |
+| `--accent-soft` | `#dfe6f5` | `#1d283a` | Quantitative highlight chip background |
 
 ## 3. Typography (Self-Hosted WOFF2, Zero External CDN)
 

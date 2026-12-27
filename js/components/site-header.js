@@ -69,12 +69,11 @@ class SiteHeader extends HTMLElement {
     const themeBtn = this.querySelector('#theme-toggle');
     const syncThemeButton = () => {
       const active = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      const hasOverride = localStorage.getItem('theme') === 'dark' || localStorage.getItem('theme') === 'light';
       if (isZh) {
-        themeBtn.textContent = active === 'dark' ? (hasOverride ? '暗色' : '自动·暗') : (hasOverride ? '亮色' : '自动·亮');
+        themeBtn.textContent = active === 'dark' ? '暗色' : '亮色';
         themeBtn.setAttribute('aria-label', '切换亮色与暗色主题');
       } else {
-        themeBtn.textContent = active === 'dark' ? (hasOverride ? 'Dark' : 'Auto: Dark') : (hasOverride ? 'Light' : 'Auto: Light');
+        themeBtn.textContent = active === 'dark' ? 'Dark' : 'Light';
         themeBtn.setAttribute('aria-label', 'Toggle light and dark theme');
       }
     };
