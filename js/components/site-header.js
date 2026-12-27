@@ -38,7 +38,7 @@ class SiteHeader extends HTMLElement {
 
     const langHref = this.getLangSwitchHref(isZh);
     const langLabel = isZh ? 'EN' : '中文';
-    const brandName = isZh ? '王彦宸 · Yanchen Wang' : 'Yanchen Wang';
+    const brandName = isZh ? '王彦宸' : 'Yanchen Wang';
 
     applyTheme(resolveTheme());
 
@@ -140,7 +140,7 @@ class SiteFooter extends HTMLElement {
     const isZh = isZhPath();
     this.innerHTML = `
       <footer class="site-footer">
-        <span>© 2026 ${isZh ? '王彦宸 Yanchen Wang' : 'Yanchen Wang'}</span>
+        <span>© 2026 ${isZh ? '王彦宸' : 'Yanchen Wang'}</span>
         <div class="footer-links">
           <a href="mailto:2351908@tongji.edu.cn">2351908@tongji.edu.cn</a>
           <a href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">github.com/WRicd</a>

@@ -276,7 +276,8 @@ export function renderProjectDetail(project) {
 
   const copy = t();
   const data = localize(project);
-  document.title = `${data.name} | Yanchen Wang`;
+  const ownerName = isZhPage() ? '王彦宸' : 'Yanchen Wang';
+  document.title = `${data.title_short || data.name} | ${ownerName}`;
   updateProjectMetadata(project, data);
 
   document.getElementById('proj-title').textContent = data.name;
@@ -412,7 +413,7 @@ export function renderProjectUnavailable(reason = 'notFound') {
   const copy = t();
   const title = reason === 'loadError' ? copy.loadError : copy.notFound;
   const desc = reason === 'loadError' ? copy.loadErrorDesc : copy.notFoundDesc;
-  document.title = `${title} | Yanchen Wang`;
+  document.title = `${title} | ${isZhPage() ? '王彦宸' : 'Yanchen Wang'}`;
   setMeta('description', desc);
   setMeta('robots', 'noindex, follow');
   document.head.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach((link) => link.remove());
