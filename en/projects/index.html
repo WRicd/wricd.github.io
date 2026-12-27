@@ -2,43 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projects by Richard Wang — deep learning, safe RL, data visualization, and game development.">
-  <title>Projects | Richard Wang</title>
-  <link rel="canonical" href="https://wricd.github.io/en/projects/">
-  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/">
-  <link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/">
-  <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
-  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../css/style.css">
-  <link rel="stylesheet" href="../../css/cases.css">
+  <meta name="robots" content="noindex">
+  <title>Redirecting... | Yanchen Wang</title>
+  <link rel="canonical" href="https://wricd.github.io/projects/">
+  <meta http-equiv="refresh" content="0; url=../../projects/">
+  <script>location.replace('../../projects/' + location.search + location.hash);</script>
 </head>
-<body class="sub-page">
-  <site-header inline></site-header>
-
-  <main class="page-wrap">
-    <section class="page-heading">
-      <p class="eyebrow">Projects</p>
-      <h1>Project Constellation</h1>
-      <p>Explore work in game development, data visualization, and machine learning, including each project's background, my role, and results.</p>
-    </section>
-
-    <section id="project-list" class="project-list project-grid" aria-label="Project list"></section>
-  </main>
-  <site-footer></site-footer>
-
-  <script type="module" src="../../js/components/site-header.js"></script>
-  <script type="module">
-    import { getProjects } from '../../js/core/dataService.js';
-    import { renderProjectList } from '../../js/core/ui.js';
-
-    getProjects()
-      .then(renderProjectList)
-      .catch((error) => {
-        console.error(error);
-        document.getElementById('project-list').innerHTML = '<p class="empty-state">Project data is temporarily unavailable.</p>';
-      });
-  </script>
+<body>
+  <p><a href="../../projects/">Continue to projects</a></p>
 </body>
 </html>

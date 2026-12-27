@@ -1,18 +1,22 @@
 # 未达之书 / UNDELIVERED — 来源说明 / Source notes
 
-整理 / Compiled: 2026-12-07
+整理 / Compiled 2026-12-27
 
-以“2026 苏州河八桥六段实景踏勘核验 2046 数字档案”设计双角色非对称协作状态机与四结局闭环（25 张 SHA-256 校验实景任务）及不可变快照无损反事实分支树；零第三方依赖编写原生 WebGL2 三维建筑水墨消隐与动态河面实时破墨倒影引擎（自研 UND3 二进制格式）；开发带严格证据 ID 白名单护栏的开源 LLM 异步接力适配器；内建匿名 2×2 受控实验遥测（4 大族 26 项定量行为指标）与零依赖 Python 效应量统计管线（Cohen's d、r_rb），通过 214 组自动化检查。展示照片不冒充玩家到场记录，虚构档案、演练与实验日志严格隔离。 / Dual-role asymmetric verification across 4 endings (25 SHA-256 field tasks) with an immutable snapshot branch tree, zero-dependency native WebGL2 3D architectural ink-wash and planar river-reflection engine (UND3 binary format), evidence-ID-whitelisted LLM async relay adapter, and 26-metric 2×2 HCI telemetry + Python effect-size pipeline (Cohen's d, r_rb).
+面向上海苏州河建筑遗产的虚实协作档案核验与交互叙事系统：玩家结合实地线索与纸质路书，通过折页对位、时序调度与单笔路径绘制等交互机制核查城市数字档案的遗漏；支持基于只读快照回溯分支并生成“团队公共决议 + 个人独立信件”双层结局，同时限制大模型辅助记录仅可引用玩家已获取的证据条目。底层零外部依赖实现原生 WebGL2 纸墨三维渲染管线与二进制 GLB 解析器（承载沿河 8 座桥、4,580 栋建筑、4 座独立地标模型的同视角实拍至三维过渡及无硬件加速环境下的软件绘制回退，配 65 张实地影像与 11 张对照加工图版），通过 58 项 `node --test` 端到端与不变量自动化测试。
+
+A physical-digital archive verification and asymmetric co-op system for Suzhou Creek architectural heritage: players pair on-site clues with printed roadbooks across folding-alignment, timeline-scheduling, and single-stroke route mechanisms, fork read-only snapshots into a two-layer team-consensus and personal-letter finale, and restrict LLM-assisted notes strictly to collected evidence. Built with a zero-dependency native WebGL2 paper-ink renderer and binary GLB parser (8 bridges, 4,580 buildings, 4 landmarks with same-viewpoint photo-to-3D transitions and software-rendered fallback, plus 65 field photos and 11 controlled comparison plates), passing 58 automated `node --test` cases.
 
 ## 本地依据 / Local source references
 
+- `Undelivered/DESIGN.md`
+  SHA-256: `5acf3d33f11c10723e2384659d2249df4a19498f0989d02d4d6f6c6a0e82426b`
 - `Undelivered/docs/开发计划.md`
-  SHA-256: `d289f84aa93965905dfcf8cd84e5904652e1f9ebcd0435606bc8e06e150d1536`
-- `Undelivered/docs/HCI受控实验主试手册.md`
-  SHA-256: `6c991ee023e7de2d31952ebd7d17723de987c38f539c3a7da0bc2186daec745d`
-- `Undelivered/prototype/atlas/river-content.mjs`
-  SHA-256: `7cf1afe7b77275f7390312b127f5a99a73436bfb79ee08f90269bc2443a47a01`
-- `Undelivered/prototype/atlas/investigation-content.mjs`
-  SHA-256: `68567af44450534f1205b8b8dda589859c5d55c3591b75dc1e49eb8d2846a3ab`
-
-本页为作品集材料说明，不发布原始参与者数据。 / Portfolio source notes; no raw participant-level data is included.
+  SHA-256: `b2696121fffa4ad6b7cdb9849c94c316edcbf574165dd735214fe8ebf0ad50f7`
+- `Undelivered/prototype/package.json`
+  SHA-256: `bccc998fc615fd2b703d8e1ac7c83b0663e16d2376fec91a367578f37a757a4c`
+- `Undelivered/prototype/atlas/corridor-stage.mjs`
+  SHA-256: `2e3f1217472197aaa037f50992ffce169fb51afa89c098d5d91b97c40bb4554a`
+- `Undelivered/prototype/atlas/llm-relay-adapter.mjs`
+  SHA-256: `781140995cee286f6595dc839b68954881d360b79f59e7e89d279eb35d2428b8`
+- `Undelivered/prototype/atlas/history.mjs`
+  SHA-256: `0b4e1786af92a0969d523f46d86dc3ed48cbe63804c9fea5c79ac740896e40c8`

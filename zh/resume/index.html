@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简历 | 王彦宸 Yanchen Wang</title>
+  <meta name="description" content="王彦宸（Yanchen Wang）的个人简历：同济大学人工智能与视觉传达设计双学士学位（2027 届，GPA 4.4/5.0，前 20%）。">
+  <link rel="canonical" href="https://wricd.github.io/zh/resume/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/resume/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/resume/">
+  <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/resume/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="简历 | 王彦宸 Yanchen Wang">
+  <meta property="og:description" content="同济大学人工智能与视觉传达设计双学位（GPA 4.4/5.0，前 20%）。多模态与自我改进智能体 · 科学智能（AI4Science） · 人机交互。">
+  <meta property="og:url" content="https://wricd.github.io/zh/resume/">
+  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <site-header></site-header>
+
+  <main class="page-container">
+    <section class="subpage-header">
+      <h1>王彦宸<span class="name-secondary">Yanchen Wang</span></h1>
+      <p>人工智能 – 视觉传达设计 双学士学位 · 同济大学 · 2027 届</p>
+      <p><strong>研究兴趣：</strong>多模态与自我改进智能体 · 科学智能（AI4Science） · 人机交互</p>
+      <div class="subpage-actions">
+        <a href="../../assets/resume/resume.pdf" download="王彦宸-简历.pdf">下载 PDF 简历（公开脱敏版）</a>
+        <a href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">github.com/WRicd</a>
+        <a href="mailto:2351908@tongji.edu.cn">2351908@tongji.edu.cn</a>
+      </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section class="mono-band" aria-labelledby="cv-edu">
+      <div class="band-rail">
+        <h2 id="cv-edu">教育背景</h2>
+      </div>
+      <div class="cv-list">
+        <div class="cv-item">
+          <div class="cv-item-head">
+            <h3>同济大学</h3>
+            <span class="cv-date">2023.09 – 2027.06</span>
+          </div>
+          <p class="cv-sub">人工智能 – 视觉传达设计（双学士学位） · 中国，上海</p>
+          <p><strong>GPA：</strong><span class="mono">4.4 / 5.0（前 20%）</span> &nbsp;|&nbsp; <strong>英语：</strong><span class="mono">CET-4 648 / CET-6 584</span></p>
+          <p><strong>主修课程：</strong>深度学习、机器学习、最优化原理与方法、人工智能基础、图像处理与机器视觉、信号与系统、大数据与数据工程、信息可视化、数字游戏设计与开发。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 学术论文（仅列题目） -->
+    <section class="mono-band" aria-labelledby="cv-papers">
+      <div class="band-rail">
+        <h2 id="cv-papers">学术论文</h2>
+      </div>
+      <div>
+        <ol class="paper-list">
+          <li>ProgUDA: Semantic-Consistent Unsupervised Domain Adaptation with Prognosis Adaptation Loss for Prognosis Prediction</li>
+          <li>It Takes Two: Synergistic Persuasion for Title-Conditioned Thumbnail Generation</li>
+          <li>Embodied Metaphor and Spatial Poetics in Serious Games: A Practice-Based Study on Reconstructing Science Communication Narratives</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 科研与项目经历 -->
+    <section class="mono-band" aria-labelledby="cv-projects">
+      <div class="band-rail">
+        <h2 id="cv-projects">科研与项目</h2>
+      </div>
+      <div class="cv-list">
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>ShieldRL：安全强化学习形式化盾牌合成与保真度审计平台</h3>
+            <span class="cv-date">独立研发 · <a href="../projects/template.html?id=shield-rl">[技术报告]</a></span>
+          </div>
+          <p class="cv-sub">Python / NumPy / PyTorch · 形式化安全博弈 · POMDP 信念支持合成 · 保真度审计</p>
+          <p><strong>形式化盾牌合成与前置屏蔽：</strong>将完全可观测安全博弈与 POMDP 信念支持图合成统一归约为无概率纯函数式最大不动点求解器（纯 Python/NumPy 秒级求解与闭包断言）；在候选空间、Logit/Q 值 argmax 与 ε-探索三处前置注入 −∞ 安全掩码并实现双更新信用分配。</p>
+          <p><strong>保真度阶梯审计与跨环境复现：</strong>以精确盾牌为真值开展穷举与在策略审计，发现学习式监督器在 9×9 / 15×9 网格中误报安全率仅 <strong>0.43% / 0.79%</strong> 且 <strong>100%</strong> 集中于障碍边界；在 4 类环境通过 <strong>89 项</strong>性质测试，将水箱违规率由 79.7%–92.1% 降至 <strong>0.0%</strong>、驾驶碰撞率由 81.1% 降至 <strong>3.1%</strong>、POMDP 8 种子 × 500 幕常开屏蔽实现 <strong>0 碰撞</strong>。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>AD-TabFusion：阿尔茨海默病纵向多模态进展预测与可信度验证框架</h3>
+            <span class="cv-date">独立研发 · <a href="../projects/template.html?id=ad-tabfusion">[技术报告]</a></span>
+          </div>
+          <p class="cv-sub">Python / scikit-learn / CUDA XGBoost / PyTorch (MLP &amp; FT-Transformer)</p>
+          <p><strong>防泄漏时间切分与转移感知建模：</strong>面向 TADPOLE/ADNI 纵向数据实施受试者级时间隔离（训练 1,215 / 验证 260 / 锁定测试 262 人），联合基线诊断与 6–60 月预测跨度，锁定测试集达 <strong>Macro F1 0.881、ROC-AUC OvR 0.958</strong>（同验证集消融 <strong>+0.175 F1</strong>），24 / 36 月 MCI 转化预测 ROC-AUC 达 <strong>0.797 / 0.804</strong>。</p>
+          <p><strong>概率校准与选择性拒识：</strong>应用等渗回归将 Log Loss 由 0.373 降至 <strong>0.352</strong>、ECE 由 0.047 降至 <strong>0.039</strong>；基于验证集冻结阈值（τ = 0.7431）实施选择性拒识，在 <strong>81.1%</strong> 覆盖率下将 <strong>Macro F1 提升至 0.926</strong>。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>TS2R：电池时序可追溯语义报告生成与跨电芯风险预测审计</h3>
+            <span class="cv-date">独立研发 · <a href="../projects/template.html?id=ts2r">[技术报告]</a></span>
+          </div>
+          <p class="cv-sub">Python / PyTorch / scikit-learn / SciPy · 跨电芯验证与匹配消融</p>
+          <p><strong>可回溯语义映射与因果门控融合：</strong>设计 50 点滑窗时序形态映射将 NASA 锂电多通道老化数据（504 周期）转为可回溯双语报告并剥离诊断结论、容量与 SOH；构建 63 维跨电芯因果协议与机读泄漏审计及时域感知自适应语义门控。</p>
+          <p><strong>跨电芯验证与匹配消融：</strong>在三块电池上比较两种跨电芯划分与三个预测时域（1、5、10 周期）。仅用报告时，<strong>5/6</strong> 组 F1 高于纯数值基线；与移除报告分支的同规格模型相比，加入报告后 <strong>0/6</strong> 组 F1 提高（下降 2.37–13.50 个百分点；单一随机种子，未做显著性检验）。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>UNDELIVERED（未达之书）：虚实协作档案核验与原生 WebGL2 交互叙事系统</h3>
+            <span class="cv-date">毕业设计 · 独立开发 · <a href="../projects/template.html?id=undelivered">[技术报告]</a></span>
+          </div>
+          <p class="cv-sub">ES Modules / 原生 WebGL2 / 二进制 GLB 解析 / 已获证据约束护栏</p>
+          <p><strong>虚实协作核验与只读快照双层结局：</strong>结合苏州河实地线索与纸质路书设计折页对位、时序调度与单笔路径绘制机制以核查城市数字档案遗漏；基于只读快照回溯分叉并生成“团队公共决议 + 个人独立信件”双层结局，同时限制大模型辅助记录仅可引用已获取的证据以防编造线索。</p>
+          <p><strong>零依赖原生 WebGL2 管线与自动化验证：</strong>零外部依赖编写原生 <strong>WebGL2</strong> 纸墨三维渲染管线与二进制 GLB 解析器，实现 <strong>8 座桥、4,580 栋建筑与 4 座地标</strong>由实地影像向同视角三维模型的平滑过渡（含无硬件加速环境下的软件绘制回退及 65 张实景与 11 张对照加工图版），通过 <strong>58 项</strong>端到端与不变量自动化测试。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>DeedScape：DEED 睡眠梦境脑电档案数据叙事与 WebGL 可视化系统</h3>
+            <span class="cv-date">独立开发 · <a href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">[在线演示]</a> · <a href="../projects/template.html?id=deed-visualization">[技术报告]</a></span>
+          </div>
+          <p class="cv-sub">Three.js / WebGL / GLSL Shader / ES Modules / Python 数据溯源</p>
+          <p><strong>无损数据溯源与单 Draw Call 实例化重构：</strong>构建 464 份梦境报告与 533 份 MAT 脑电文件的无损溯源管线，透明呈现 <strong>405 条</strong>唯一匹配、<strong>39 条</strong>歧义与 <strong>20 条</strong>未匹配边界；采用 <code>InstancedMesh</code> + 自定义 GLSL 与单一 <code>LineSegments</code> 重构三维星系，桌面全场景稳定每帧 <strong>18 次</strong>绘制调用（移动端阅读态 0 绘制休眠），首屏入口脚本压至初版内存的 <strong>3.8%</strong>，通过 <strong>66 项</strong>自动化检查。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>Academic Dandelion 与 Vidi</h3>
+            <span class="cv-date">合作开发 · <a href="../projects/template.html?id=academic-dandelion">[Dandelion]</a> · <a href="../projects/template.html?id=vidi">[Vidi]</a></span>
+          </div>
+          <p class="cv-sub">Python (igraph / Flask) / Elasticsearch / React / Three.js &amp; Rust / Tauri v2</p>
+          <p><strong>Academic Dandelion：</strong>围绕同济版 <strong>3,545 份</strong>学者档案（快照含 <strong>3,310</strong> 节点与 <strong>12,073</strong> 条无向合作边）实现虚拟边引导 10,000 轮 <code>igraph</code> 力导向布局、三维球面极角“蒲公英冠层”映射及 Elasticsearch 六索引 + Redis + Flask 检索接口（已公网部署）。</p>
+          <p><strong>Vidi：</strong>在 Rust 端零外部依赖实现 SHA-256 固定种子编码与球面参数化三维丝带生成，完成 Painter 深度排序与 <strong>7,800 面片预算</strong>压缩量化（Tauri v2 Windows/Android 创新项目原型）。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>Aftermath（残响）：引力天文主题 3D 场景动作解谜科普游戏</h3>
+            <span class="cv-date">主开发者 · <a href="../projects/template.html?id=unity-game">[宣传片与报告]</a></span>
+          </div>
+          <p class="cv-sub">Unity 3D / C# / HLSL Shader · 物理耦合机关与空间引导系统</p>
+          <p>基于 Unity 3D 完成 <strong>4 个核心关卡</strong>及物理耦合机关开发（引用计数多开关反重力场与 <code>Quaternion.Slerp</code> 平滑翻转、非线性磁力场、<code>simulatedMass</code> 天平传导与量子幽灵状态机）；独立实现防重多节点持久化存档（<code>GameManager</code>）与含相机背面（<em>z</em> &lt; 0）镜像修正的 3D-to-2D 屏幕边缘方向引导器。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 实习经历（隐去公司名，保留技术描述） -->
+    <section class="mono-band" aria-labelledby="cv-intern">
+      <div class="band-rail">
+        <h2 id="cv-intern">实习经历</h2>
+        <p>公开页面已隐去企业名称。</p>
+      </div>
+      <div class="cv-list">
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>医疗康复系统与人机交互研发实习生</h3>
+            <span class="cv-date">2026.01 – 2026.02</span>
+          </div>
+          <p>参与步态训练、三维上肢及多关节康复训练与评估系统研发，负责上下位机数据交互软件与医疗端评估数据可视化平台开发。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>工业控制仿真与多源传感融合实习生</h3>
+            <span class="cv-date">2025.07 – 2025.08</span>
+          </div>
+          <p>参与工业控制系统的仿真建模、传感信号估计与多源信息融合，负责相关算法在硬件终端上的部署测试与性能验证。</p>
+        </article>
+
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>边缘端 AI+ECG 穿戴诊断验证实习生</h3>
+            <span class="cv-date">2025.01 – 2025.02</span>
+          </div>
+          <p>负责多导心电贴、多体征监测贴片及边缘端 AI+ECG 智能诊断芯片的系统级信号测试与算法指标验证。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+  <script type="module" src="../../js/components/site-header.js"></script>
+</body>
+</html>

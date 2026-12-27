@@ -14,12 +14,6 @@ export async function getProjects() {
   return projectsCache;
 }
 
-// Stars in the homepage galaxy: projects flagged `star` in projects.json.
-export async function getStarProjects() {
-  const projects = await getProjects();
-  return projects.filter((project) => project.star && !project.placeholder);
-}
-
 export async function getProjectById(id) {
   const projects = await getProjects();
   return projects.find((project) => project.id === id && !project.placeholder) || null;
@@ -29,18 +23,8 @@ export function toRootPath(path) {
   if (!path) return '';
   if (/^(?:https?:\/\/|\/)/i.test(path)) return path;
   const segments = window.location.pathname.replace(/\\/g, '/').split('/').filter(Boolean);
-  // A trailing file segment (index.html) doesn't add depth; directory URLs
-  // like /en/ keep every segment.
   const last = segments[segments.length - 1];
   const dirDepth = last && last.includes('.') ? segments.length - 1 : segments.length;
   const prefix = dirDepth > 0 ? '../'.repeat(dirDepth) : '';
   return `${prefix}${path}`;
-}
-
-if (typeof window !== 'undefined') {
-  window.dataService = {
-    getProjects,
-    getStarProjects,
-    getProjectById
-  };
 }

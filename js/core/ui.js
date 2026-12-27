@@ -1,78 +1,241 @@
 import { toRootPath } from './dataService.js';
 import { renderCaseStudy } from '../case-renderer.js';
 
-const isEnPage = () => window.location.pathname.replace(/\\/g, '/').includes('/en/');
+const isZhPage = () =>
+  document.documentElement.lang.toLowerCase().startsWith('zh') ||
+  window.location.pathname.replace(/\\/g, '/').includes('/zh/');
 
 const STRINGS = {
-  zh: {
-    viewDetail: '查看详情',
-    viewRepo: '查看仓库',
-    viewDemo: '在线演示',
-    viewSource: '查看来源',
-    galleryTitle: '实验图表',
-    viewImage: (caption) => `查看原图：${caption}`,
-    showcase: '展示条目',
-    vacantSlot: '待补充',
-    roleDefault: '项目设计与实现',
-    resultsDefault: '作品成果整理中',
-    repoPending: '源码链接待补充',
-    notFound: '项目不存在',
-    notFoundDesc: '该项目链接无效或项目已移除，请返回项目列表。',
-    loadError: '项目数据暂时无法加载',
-    loadErrorDesc: '请刷新页面重试，或返回项目列表。',
-    backToList: '返回项目列表',
-    videoAvailable: '演示视频可在上方播放。',
-    videoMissing: '该项目暂无视频素材。',
-    cover: (name) => `${name} 项目封面`,
-    thumb: (name) => `${name} 作品缩略图`,
-    groups: { research: '研究与算法', play: '游戏与交互叙事', build: '工程与可视化' }
-  },
   en: {
-    viewDetail: 'View Details',
-    viewRepo: 'View Repo',
-    viewDemo: 'Live Demo',
-    viewSource: 'View source',
-    galleryTitle: 'Experiment Figures',
-    viewImage: (caption) => `View full-size image: ${caption}`,
-    showcase: 'Showcase Item',
-    vacantSlot: 'To be added',
-    roleDefault: 'Design & implementation',
-    resultsDefault: 'Results coming soon',
-    repoPending: 'Source link coming soon',
-    notFound: 'Project not found',
-    notFoundDesc: 'This project link is invalid or the project has been removed. Please return to the project list.',
-    loadError: 'Project data is temporarily unavailable',
-    loadErrorDesc: 'Please reload to try again, or return to the project list.',
-    backToList: 'Back to All Projects',
-    videoAvailable: 'Play the demo video above.',
-    videoMissing: 'No demo video for this project yet.',
-    cover: (name) => `${name} project cover`,
-    thumb: (name) => `${name} thumbnail`,
-    groups: { research: 'Research & Algorithms', play: 'Games & Interactive Narrative', build: 'Engineering & Visualization' }
+    code: '[Code]',
+    report: '[Report]',
+    demo: '[Live Demo]',
+    trailerReport: '[Trailer & Report]',
+    problem: 'Problem:',
+    approach: 'Approach:',
+    results: 'Results:',
+    scaleResults: 'Scale & Results:',
+    limitation: 'Limitation:',
+    deployment: 'Scope & Deployment:',
+    stack: 'Stack:',
+    backToProjects: '← All Projects',
+    galleryTitle: 'Figures & Captures',
+    openFullImage: (name) => `Open full-resolution figure: ${name}`,
+    notFound: 'Project Not Found',
+    notFoundDesc: 'The requested project identifier is invalid or no longer exists.',
+    loadError: 'Unable to Load Project Data',
+    loadErrorDesc: 'Please reload the page or return to the project index.'
+  },
+  zh: {
+    code: '[代码]',
+    report: '[技术报告]',
+    demo: '[在线演示]',
+    trailerReport: '[宣传片与报告]',
+    problem: '问题：',
+    approach: '方法：',
+    results: '结果：',
+    scaleResults: '规模与结果：',
+    limitation: '局限：',
+    deployment: '分工与部署：',
+    stack: '技术栈：',
+    backToProjects: '← 返回全部项目',
+    galleryTitle: '图表与实机画面',
+    openFullImage: (name) => `查看原尺寸图片：${name}`,
+    notFound: '未找到对应项目',
+    notFoundDesc: '请求的项目标识无效或已移除，请返回项目列表。',
+    loadError: '项目数据暂时无法加载',
+    loadErrorDesc: '请刷新页面重试，或返回项目列表。'
   }
 };
 
-const t = () => (isEnPage() ? STRINGS.en : STRINGS.zh);
+const t = () => (isZhPage() ? STRINGS.zh : STRINGS.en);
 
-const updateRepoLink = (link, repo) => {
-  link.textContent = repo ? t().viewRepo : t().repoPending;
-  if (repo) {
-    link.href = repo;
-    link.removeAttribute('aria-disabled');
-    link.removeAttribute('tabindex');
+const localize = (project) => {
+  const zh = isZhPage();
+  const base = !zh && project.en ? { ...project, ...project.en } : { ...project };
+  if (zh && base.page && !base.page.startsWith('zh/')) {
+    base.page = `zh/${base.page}`;
+  }
+  return base;
+};
+
+// Escape regex metacharacters for explicit per-project result highlight tokens (max 2 per card).
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function appendTextWithHighlights(container, text = '', highlights = []) {
+  const valid = (highlights || []).filter(Boolean).slice(0, 2);
+  if (!valid.length || !text) {
+    container.appendChild(document.createTextNode(text));
+    return;
+  }
+  const pattern = new RegExp(`(${valid.map(escapeRegExp).join('|')})`, 'g');
+  const seen = new Set();
+  let lastIndex = 0;
+  for (const match of text.matchAll(pattern)) {
+    const token = match[0];
+    const idx = match.index ?? 0;
+    if (seen.has(token) || seen.size >= 2) continue;
+    seen.add(token);
+    if (idx > lastIndex) {
+      container.appendChild(document.createTextNode(text.slice(lastIndex, idx)));
+    }
+    const chip = document.createElement('span');
+    chip.className = 'metric-chip';
+    chip.textContent = token;
+    container.appendChild(chip);
+    lastIndex = idx + token.length;
+  }
+  if (lastIndex < text.length) {
+    container.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
+function buildLabeledParagraph(label, text, { highlightMetrics = false, muted = false } = {}) {
+  const p = document.createElement('p');
+  if (muted) p.className = 'note-limit';
+  const strong = document.createElement('span');
+  strong.className = 'note-label';
+  strong.textContent = label;
+  p.appendChild(strong);
+  if (highlightMetrics) {
+    appendTextWithMetrics(p, text);
   } else {
-    link.removeAttribute('href');
-    link.setAttribute('aria-disabled', 'true');
-    link.setAttribute('tabindex', '-1');
+    p.appendChild(document.createTextNode(text));
   }
-};
+  return p;
+}
 
-const updateDemoLink = (link, demo, label) => {
-  link.hidden = !demo;
-  link.textContent = label || t().viewDemo;
-  if (demo) link.href = toRootPath(demo);
-  else link.removeAttribute('href');
-};
+function buildActionLinks(data, copy, { isGame = false } = {}) {
+  const actions = document.createElement('div');
+  actions.className = 'entry-actions';
+
+  if (data.repo) {
+    const code = document.createElement('a');
+    code.href = data.repo;
+    code.target = '_blank';
+    code.rel = 'noopener noreferrer';
+    code.textContent = copy.code;
+    actions.appendChild(code);
+  }
+
+  if (data.demo) {
+    const demo = document.createElement('a');
+    demo.href = toRootPath(data.demo);
+    demo.target = '_blank';
+    demo.rel = 'noopener noreferrer';
+    demo.textContent = copy.demo;
+    actions.appendChild(demo);
+  }
+
+  if (data.detail !== false && data.page) {
+    const report = document.createElement('a');
+    report.href = toRootPath(data.page + (data.entry_hash ? `#${data.entry_hash}` : ''));
+    report.textContent = isGame ? copy.trailerReport : copy.report;
+    actions.appendChild(report);
+  }
+
+  return actions;
+}
+
+function buildEntryHeader(data, copy, headingTag = 'h3') {
+  const header = document.createElement('div');
+  header.className = 'entry-header';
+
+  const headingGroup = document.createElement('div');
+  headingGroup.className = 'entry-heading-group';
+
+  const title = document.createElement(headingTag);
+  const shortTitle = data.title_short || data.name;
+  if (data.detail !== false && data.page) {
+    const link = document.createElement('a');
+    link.className = 'entry-title-link';
+    link.href = toRootPath(data.page + (data.entry_hash ? `#${data.entry_hash}` : ''));
+    link.textContent = shortTitle;
+    title.appendChild(link);
+  } else {
+    title.textContent = shortTitle;
+  }
+  headingGroup.appendChild(title);
+
+  if (data.subtitle) {
+    const sub = document.createElement('p');
+    sub.className = 'entry-subtitle';
+    sub.textContent = data.subtitle;
+    headingGroup.appendChild(sub);
+  }
+
+  header.append(headingGroup, buildActionLinks(data, copy, { isGame: Boolean(data.video) }));
+  return header;
+}
+
+function createProjectEntry(project, headingTag = 'h3', tier = 'research') {
+  const copy = t();
+  const data = localize(project);
+  const article = document.createElement('article');
+  article.className = `${tier}-entry`;
+
+  const header = buildEntryHeader(data, copy, headingTag);
+
+  const figSrc = tier === 'research' ? (data.card_figure || data.img) : (data.card_figure || data.img);
+  const cols = document.createElement('div');
+  cols.className = figSrc ? `${tier}-columns` : `${tier}-columns no-figure`;
+
+  const body = document.createElement('div');
+  body.className = 'structured-notes';
+
+  const summaryText = data.card_summary || data.short_desc || '';
+  if (summaryText) {
+    const p = document.createElement('p');
+    p.className = 'entry-summary';
+    appendTextWithHighlights(p, summaryText, data.highlights || []);
+    body.appendChild(p);
+  }
+
+  if (data.tags?.length) {
+    const stack = document.createElement('div');
+    stack.className = 'stack-meta';
+    stack.textContent = data.tags.join(' · ');
+    body.appendChild(stack);
+  }
+  cols.appendChild(body);
+
+  if (figSrc) {
+    const figure = document.createElement('figure');
+    figure.className = tier === 'research' ? 'entry-figure' : 'entry-figure is-cover';
+    const link = document.createElement('a');
+    link.href = toRootPath(data.page || figSrc);
+    link.setAttribute('aria-label', copy.openFullImage(data.name));
+    const img = document.createElement('img');
+    img.src = toRootPath(figSrc);
+    img.alt = data.card_caption || data.name;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    link.appendChild(img);
+    figure.appendChild(link);
+    if (tier === 'research' && data.card_caption) {
+      const cap = document.createElement('figcaption');
+      cap.textContent = data.card_caption;
+      figure.appendChild(cap);
+    }
+    cols.appendChild(figure);
+  }
+
+  article.append(header, cols);
+  return article;
+}
+
+export function renderGroupedProjects(projects = [], headingTag = 'h3') {
+  document.querySelectorAll('[data-group]').forEach((container) => {
+    container.replaceChildren();
+    const group = container.dataset.group;
+    projects
+      .filter((p) => p.group === group && !p.placeholder)
+      .forEach((project) => {
+        const tier = group === 'research' ? 'research' : group === 'interaction' ? 'interaction' : 'systems';
+        container.appendChild(createProjectEntry(project, headingTag, tier));
+      });
+  });
+}
 
 const setMeta = (name, content) => {
   let meta = document.head.querySelector(`meta[name="${name}"]`);
@@ -84,13 +247,18 @@ const setMeta = (name, content) => {
   meta.content = content;
 };
 
-const updateProjectMetadata = (project, data) => {
+function updateProjectMetadata(project, data) {
   setMeta('description', data.short_desc);
   document.head.querySelector('meta[name="robots"]')?.remove();
   document.head.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach((link) => link.remove());
-  const zhPage = project.page.replace(/^en\//, '');
-  const paths = [['canonical', '', data.page], ['alternate', 'zh-CN', zhPage],
-    ['alternate', 'en', `en/${zhPage}`], ['alternate', 'x-default', zhPage]];
+  const enPage = project.page.replace(/^zh\//, '');
+  const zhPage = `zh/${enPage}`;
+  const paths = [
+    ['canonical', '', isZhPage() ? zhPage : enPage],
+    ['alternate', 'en', enPage],
+    ['alternate', 'zh-CN', zhPage],
+    ['alternate', 'x-default', enPage]
+  ];
   paths.forEach(([rel, lang, path]) => {
     const link = document.createElement('link');
     link.rel = rel;
@@ -98,179 +266,6 @@ const updateProjectMetadata = (project, data) => {
     link.href = new URL(toRootPath(path), window.location.href).href;
     document.head.appendChild(link);
   });
-};
-
-// On /en/ pages, surface the project's English fields when available.
-// Detail links are also rerouted to the English template.
-const localize = (project) => {
-  if (!isEnPage() || !project.en) return project;
-  const merged = { ...project, ...project.en };
-  if (merged.page && !merged.page.startsWith('en/')) {
-    merged.page = `en/${merged.page}`;
-  }
-  return merged;
-};
-
-const createTagRow = (tags = []) => {
-  const row = document.createElement('div');
-  row.className = 'tag-row';
-  tags.forEach((item) => {
-    const tag = document.createElement('span');
-    tag.textContent = item;
-    row.appendChild(tag);
-  });
-  return row;
-};
-
-const createMediaCaption = (media) => {
-  const caption = document.createElement('figcaption');
-  caption.textContent = media.caption;
-  if (media.source) {
-    const source = document.createElement('a');
-    source.className = 'link-inline';
-    source.href = media.source;
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
-    source.textContent = t().viewSource;
-    caption.append(' ', source);
-  }
-  return caption;
-};
-
-const renderProjectGallery = (data) => {
-  const gallery = document.getElementById('project-gallery');
-  const grid = document.getElementById('gallery-grid');
-  const coverCaption = document.getElementById('cover-caption');
-  const media = (data.gallery || []).map(localize);
-  const cover = media.find((item) => item.src === data.img);
-  coverCaption.replaceChildren();
-  coverCaption.hidden = !cover;
-  if (cover) coverCaption.append(...createMediaCaption(cover).childNodes);
-  const rest = media.filter((item) => item.src !== data.img);
-  grid.replaceChildren();
-  gallery.hidden = rest.length === 0;
-  document.getElementById('gallery-title').textContent = data.gallery_title || t().galleryTitle;
-  document.getElementById('gallery-note').textContent = data.gallery_note || '';
-  rest.forEach((item) => {
-    const figure = document.createElement('figure');
-    const link = document.createElement('a');
-    link.href = toRootPath(item.src);
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', t().viewImage(item.caption));
-    const image = document.createElement('img');
-    image.src = toRootPath(item.src);
-    image.alt = item.alt || item.caption;
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    if (item.width && item.height) {
-      image.width = item.width;
-      image.height = item.height;
-    }
-    link.appendChild(image);
-    figure.append(link, createMediaCaption(item));
-    grid.appendChild(figure);
-  });
-};
-
-const createProjectCard = (project, headingTag = 'h3', { eager = false } = {}) => {
-  const copy = t();
-  const data = localize(project);
-  const card = document.createElement('article');
-  card.className = 'project-card featured-card';
-  if (data.lead) card.classList.add('lead-project');
-
-  if (data.placeholder) {
-    card.classList.add('project-slot');
-    const label = document.createElement('p');
-    label.textContent = copy.vacantSlot;
-    card.appendChild(label);
-    return card;
-  }
-
-  const image = document.createElement('img');
-  image.src = toRootPath(data.img);
-  image.alt = copy.cover(data.name);
-  // The first lead image is the homepage's largest above-the-fold candidate.
-  image.loading = eager ? 'eager' : 'lazy';
-  if (eager) image.fetchPriority = 'high';
-  image.decoding = 'async';
-  if (/\.svg$/i.test(data.img)) image.classList.add('is-diagram');
-  const media = document.createElement('div');
-  media.className = 'card-media';
-  media.appendChild(image);
-  if (data.secondary_img) {
-    const inset = document.createElement('img');
-    inset.className = 'card-inset';
-    inset.src = toRootPath(data.secondary_img);
-    inset.alt = isEnPage() ? 'UNDELIVERED prototype: two-role evidence review' : '未达之书原型：双角色证据核对';
-    inset.loading = 'lazy';
-    media.appendChild(inset);
-  }
-
-  const category = document.createElement('p');
-  category.className = 'eyebrow';
-  category.textContent = data.category;
-
-  const title = document.createElement(headingTag);
-  title.className = 'card-title';
-  title.textContent = data.name;
-
-  const desc = document.createElement('p');
-  desc.className = 'card-desc';
-  desc.textContent = data.short_desc;
-
-  const link = document.createElement('a');
-  link.className = 'button ghost compact card-link';
-  if (data.detail === false) {
-    link.href = data.repo || toRootPath('projects/index.html');
-    link.textContent = data.repo ? copy.viewRepo : copy.showcase;
-    if (data.repo) {
-      link.target = '_blank';
-      link.rel = 'noreferrer';
-    }
-  } else {
-    link.href = toRootPath(data.page + (data.entry_hash ? `#${data.entry_hash}` : ''));
-    link.textContent = data.cta || copy.viewDetail;
-  }
-
-  const body = document.createElement('div');
-  body.className = 'card-body';
-  body.append(category, title, desc, createTagRow(data.tags), link);
-  card.append(media, body);
-  if (data.demo) {
-    const demo = document.createElement('a');
-    demo.className = 'button ghost compact';
-    demo.target = '_blank';
-    demo.rel = 'noopener noreferrer';
-    updateDemoLink(demo, data.demo, data.demo_label);
-    body.appendChild(demo);
-  }
-  return card;
-};
-
-// Homepage: each <div data-group="..."> receives that group's projects in
-// projects.json order. Only the first lead card loads eagerly.
-export function renderHomeGroups(projects = []) {
-  let eagerUsed = false;
-  document.querySelectorAll('[data-group]').forEach((container) => {
-    container.replaceChildren();
-    projects
-      .filter((project) => project.group === container.dataset.group && !project.placeholder)
-      .forEach((project) => {
-        const eager = Boolean(project.lead) && !eagerUsed;
-        if (eager) eagerUsed = true;
-        container.appendChild(createProjectCard(project, 'h3', { eager }));
-      });
-  });
-}
-
-export function renderProjectList(projects) {
-  const list = document.getElementById('project-list');
-  if (!list) return;
-  list.innerHTML = '';
-  // List pages have only an h1 above the cards, so card titles are h2 there.
-  projects.forEach((project) => list.appendChild(createProjectCard(project, 'h2')));
 }
 
 export function renderProjectDetail(project) {
@@ -278,168 +273,159 @@ export function renderProjectDetail(project) {
     renderProjectUnavailable();
     return;
   }
+
   const copy = t();
   const data = localize(project);
-
-  const els = {
-    title: document.getElementById('proj-title'),
-    category: document.getElementById('proj-category'),
-    short: document.getElementById('proj-short'),
-    desc: document.getElementById('proj-desc'),
-    role: document.getElementById('proj-role'),
-    results: document.getElementById('proj-results'),
-    thumb: document.getElementById('proj-thumb'),
-    video: document.getElementById('proj-video'),
-    tags: document.getElementById('proj-tags'),
-    view: document.getElementById('btn-view'),
-    repo: document.getElementById('btn-repo'),
-    demo: document.getElementById('btn-demo'),
-    mediaNote: document.getElementById('media-note')
-  };
-
-  document.title = `${data.name} | Richard Wang`;
+  document.title = `${data.name} | Yanchen Wang`;
   updateProjectMetadata(project, data);
-  document.getElementById('project-detail').classList.remove('is-empty');
-  document.querySelectorAll('.detail-copy-meta, .detail-media, #proj-desc, #proj-tags, #btn-repo')
-    .forEach((el) => { el.hidden = false; });
-  els.title.textContent = data.name;
-  els.category.textContent = data.category;
-  els.short.textContent = data.short_desc;
-  els.desc.textContent = data.full_desc;
-  els.role.textContent = data.role || copy.roleDefault;
-  els.results.textContent = data.results || copy.resultsDefault;
-  els.thumb.src = toRootPath(data.img);
-  els.thumb.alt = copy.cover(data.name);
-  document.getElementById('proj-image-link').href = toRootPath(data.img);
-  document.getElementById('proj-image-link').setAttribute('aria-label', copy.viewImage(data.name));
-  renderProjectGallery(data);
-  els.view.href = 'index.html';
-  els.view.textContent = copy.backToList;
 
-  updateRepoLink(els.repo, data.repo);
-  updateDemoLink(els.demo, data.demo, data.demo_label);
-  els.repo.hidden = !data.repo;
-  renderCaseStudy(data.id);
+  document.getElementById('proj-title').textContent = data.name;
+  document.getElementById('proj-lead').textContent = data.short_desc;
 
-  els.tags.innerHTML = '';
-  data.tags.forEach((item) => {
-    const tag = document.createElement('span');
-    tag.textContent = item;
-    els.tags.appendChild(tag);
-  });
+  // Populate only existing verified links; omit unavailable entries outright.
+  const linksBar = document.getElementById('report-links');
+  linksBar.replaceChildren();
+  const back = document.createElement('a');
+  back.href = 'index.html';
+  back.textContent = copy.backToProjects;
+  linksBar.appendChild(back);
 
-  const coverFigure = document.querySelector('.detail-cover');
-  if (data.video) {
-    els.video.src = toRootPath(data.video);
-    els.video.poster = toRootPath(data.img);
-    els.video.hidden = false;
-    els.mediaNote.textContent = copy.videoAvailable;
-    if (coverFigure) coverFigure.hidden = !data.case_study;
-  } else {
-    els.video.hidden = true;
-    els.video.removeAttribute('src');
-    els.video.removeAttribute('poster');
-    els.mediaNote.textContent = copy.videoMissing;
-    if (coverFigure) coverFigure.hidden = false;
+  if (data.repo) {
+    const repoLink = document.createElement('a');
+    repoLink.href = data.repo;
+    repoLink.target = '_blank';
+    repoLink.rel = 'noopener noreferrer';
+    repoLink.textContent = copy.code;
+    linksBar.appendChild(repoLink);
   }
-  els.mediaNote.hidden = !data.video;
+  if (data.demo) {
+    const demoLink = document.createElement('a');
+    demoLink.href = toRootPath(data.demo);
+    demoLink.target = '_blank';
+    demoLink.rel = 'noopener noreferrer';
+    demoLink.textContent = copy.demo;
+    linksBar.appendChild(demoLink);
+  }
+
+  // Structured 4-part summary block
+  const summaryBox = document.getElementById('report-summary');
+  summaryBox.replaceChildren();
+  const rows = [
+    [copy.problem.replace(/[:：]$/, ''), data.problem, false],
+    [copy.approach.replace(/[:：]$/, ''), data.approach || data.full_desc, false],
+    [copy.results.replace(/[:：]$/, ''), data.results, true],
+    ...(data.deployment ? [[copy.deployment.replace(/[:：]$/, ''), data.deployment, false]] : []),
+    [copy.limitation.replace(/[:：]$/, ''), data.limitation, false],
+    [copy.stack.replace(/[:：]$/, ''), (data.tags || []).join(' · '), false]
+  ].filter(([, val]) => Boolean(val));
+
+  rows.forEach(([key, val, hl]) => {
+    const row = document.createElement('div');
+    row.className = 'summary-line';
+    const k = document.createElement('span');
+    k.className = 'summary-key';
+    k.textContent = key;
+    const v = document.createElement('span');
+    v.className = 'summary-val';
+    if (hl) appendTextWithHighlights(v, val, data.highlights || []);
+    else v.textContent = val;
+    row.append(k, v);
+    summaryBox.appendChild(row);
+  });
+  summaryBox.hidden = rows.length === 0;
+
+  // Media block (dynamically creates <img> / <video> so static HTML has zero empty src attributes)
+  const mediaBox = document.getElementById('detail-media');
+  mediaBox.replaceChildren();
+  mediaBox.hidden = false;
+
+  if (data.video) {
+    const video = document.createElement('video');
+    video.className = 'detail-video';
+    video.controls = true;
+    video.preload = 'metadata';
+    video.playsInline = true;
+    video.src = toRootPath(data.video);
+    if (data.img) video.poster = toRootPath(data.img);
+    mediaBox.appendChild(video);
+  } else if (data.img) {
+    const fig = document.createElement('figure');
+    fig.className = 'detail-cover';
+    const a = document.createElement('a');
+    a.href = toRootPath(data.img);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', copy.openFullImage(data.name));
+    const img = document.createElement('img');
+    img.className = 'detail-thumb';
+    img.src = toRootPath(data.img);
+    img.alt = data.name;
+    img.decoding = 'async';
+    a.appendChild(img);
+    const cap = document.createElement('figcaption');
+    cap.id = 'cover-caption';
+    cap.hidden = true;
+    fig.append(a, cap);
+    mediaBox.appendChild(fig);
+  } else {
+    mediaBox.hidden = true;
+  }
+
+  // Optional gallery (e.g. Aftermath stills)
+  const gallerySec = document.getElementById('project-gallery');
+  const galleryGrid = document.getElementById('gallery-grid');
+  galleryGrid.replaceChildren();
+  const galleryItems = (data.gallery || []).map((item) => (!isZhPage() && item.en ? { ...item, ...item.en } : item));
+  if (galleryItems.length > 0) {
+    gallerySec.hidden = false;
+    document.getElementById('gallery-title').textContent = data.gallery_title || copy.galleryTitle;
+    document.getElementById('gallery-note').textContent = data.gallery_note || '';
+    galleryItems.forEach((item) => {
+      const figure = document.createElement('figure');
+      const link = document.createElement('a');
+      link.href = toRootPath(item.src);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const img = document.createElement('img');
+      img.src = toRootPath(item.src);
+      img.alt = item.caption;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (item.width && item.height) {
+        img.width = item.width;
+        img.height = item.height;
+      }
+      const cap = document.createElement('figcaption');
+      cap.textContent = item.caption;
+      link.appendChild(img);
+      figure.append(link, cap);
+      galleryGrid.appendChild(figure);
+    });
+  } else {
+    gallerySec.hidden = true;
+  }
+
+  renderCaseStudy(data.id);
 }
 
 export function renderProjectUnavailable(reason = 'notFound') {
   const copy = t();
   const title = reason === 'loadError' ? copy.loadError : copy.notFound;
-  const description = reason === 'loadError' ? copy.loadErrorDesc : copy.notFoundDesc;
-  document.title = `${title} | Richard Wang`;
-  setMeta('description', description);
+  const desc = reason === 'loadError' ? copy.loadErrorDesc : copy.notFoundDesc;
+  document.title = `${title} | Yanchen Wang`;
+  setMeta('description', desc);
   setMeta('robots', 'noindex, follow');
   document.head.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach((link) => link.remove());
-  document.getElementById('project-detail').classList.add('is-empty');
   document.getElementById('proj-title').textContent = title;
-  document.getElementById('proj-short').textContent = description;
-  document.getElementById('proj-category').textContent = reason === 'loadError' ? 'Unavailable' : '404';
-  document.querySelectorAll('.detail-copy-meta, .detail-media, #project-gallery, #case-study, #proj-desc, #proj-tags, #btn-repo, #btn-demo')
-    .forEach((el) => { el.hidden = true; });
-}
-
-export function createHomeUi({ onCloseSidebar } = {}) {
-  const sidebar = document.getElementById('project-sidebar');
-  const hoverCard = document.getElementById('hover-card');
-  const closeButton = document.getElementById('sidebar-close');
-  const fields = {
-    category: document.getElementById('sidebar-category'),
-    title: document.getElementById('sidebar-title'),
-    thumb: document.getElementById('sidebar-thumb'),
-    desc: document.getElementById('sidebar-desc'),
-    tags: document.getElementById('sidebar-tags'),
-    role: document.getElementById('sidebar-role'),
-    status: document.getElementById('sidebar-status'),
-    view: document.getElementById('btn-view'),
-    repo: document.getElementById('btn-repo'),
-    demo: document.getElementById('btn-demo')
-  };
-
-  let lastFocus = null;
-
-  const hideSidebar = () => {
-    if (!sidebar?.classList.contains('visible')) return;
-    sidebar.classList.remove('visible');
-    sidebar.setAttribute('aria-hidden', 'true');
-    sidebar.setAttribute('inert', '');
-    lastFocus?.focus?.();
-    lastFocus = null;
-    onCloseSidebar?.();
-  };
-
-  const showSidebar = (project) => {
-    const copy = t();
-    const data = localize(project);
-    if (!sidebar) return;
-
-    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-    // Expose the region first: aria-live only announces mutations that happen
-    // while the region is un-hidden, so content is written on the next frame.
-    sidebar.classList.add('visible');
-    sidebar.setAttribute('aria-hidden', 'false');
-    sidebar.removeAttribute('inert');
-    closeButton?.focus();
-
-    requestAnimationFrame(() => {
-      fields.category.textContent = data.category;
-      fields.title.textContent = data.name;
-      fields.thumb.src = toRootPath(data.img);
-      fields.thumb.alt = copy.thumb(data.name);
-      fields.desc.textContent = data.short_desc;
-      fields.role.textContent = data.role || copy.roleDefault;
-      fields.status.textContent = copy.groups[data.group] || '';
-      fields.view.href = toRootPath(data.page || 'projects/index.html');
-
-      updateRepoLink(fields.repo, data.repo);
-      // An unfinished "source link coming soon" button reads as a gap; hide it.
-      fields.repo.hidden = !data.repo;
-      updateDemoLink(fields.demo, data.demo, data.demo_label);
-
-      fields.tags.innerHTML = '';
-      fields.tags.appendChild(createTagRow(data.tags));
-    });
-  };
-
-  const showTooltip = (project, event) => {
-    if (!hoverCard) return;
-    hoverCard.hidden = false;
-    hoverCard.textContent = localize(project).name;
-    hoverCard.style.left = `${event.clientX}px`;
-    hoverCard.style.top = `${event.clientY}px`;
-  };
-
-  const hideTooltip = () => {
-    if (hoverCard) hoverCard.hidden = true;
-  };
-
-  closeButton?.addEventListener('click', hideSidebar);
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') hideSidebar();
+  document.getElementById('proj-lead').textContent = desc;
+  const linksBar = document.getElementById('report-links');
+  linksBar.replaceChildren();
+  const back = document.createElement('a');
+  back.href = 'index.html';
+  back.textContent = copy.backToProjects;
+  linksBar.appendChild(back);
+  ['report-summary', 'detail-media', 'project-gallery', 'case-study'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
   });
-
-  return { showSidebar, hideSidebar, showTooltip, hideTooltip };
 }

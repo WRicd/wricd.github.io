@@ -4,6 +4,9 @@ edge-*.png
 # Uncompressed master video kept locally; web playback uses aftermath-720p.mp4
 assets/videos/Aftermath.mp4
 
+# Local LaTeX resume sources, build logs, and reference manuscripts (compiled PDFs live in assets/resume/)
+assets/resume/Resume/
+
 # Dependencies and logs
 __pycache__/
 node_modules/

@@ -1,44 +1,68 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Richard Wang 的项目列表。">
-  <title>项目 | Richard Wang</title>
+  <title>Projects | Yanchen Wang</title>
+  <meta name="description" content="Research, systems engineering, and 3D game projects by Yanchen Wang.">
   <link rel="canonical" href="https://wricd.github.io/projects/">
-  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/">
-  <link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/">
   <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/cases.css">
 </head>
-<body class="sub-page">
-  <site-header inline></site-header>
+<body>
+  <site-header></site-header>
 
-  <main class="page-wrap">
-    <section class="page-heading">
-      <p class="eyebrow">Projects</p>
-      <h1>项目星图</h1>
-      <p>探索游戏开发、数据可视化与机器学习作品，查看项目背景、我的职责和实际成果。</p>
+  <main class="page-container">
+    <section class="subpage-header">
+      <h1>Projects &amp; Technical Reports</h1>
+      <p>Organized across Research, Interaction, and Systems. Select any project to read its full technical report, experimental figures, interactive mechanism verification, and SHA-256 source provenance.</p>
+      <div class="subpage-actions">
+        <a href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">GitHub (@WRicd)</a>
+        <a href="../resume/index.html">Curriculum Vitae</a>
+      </div>
     </section>
 
-    <section id="project-list" class="project-list project-grid" aria-label="项目列表"></section>
+    <section class="mono-band" aria-labelledby="proj-research">
+      <div class="band-rail">
+        <h2 id="proj-research">Research</h2>
+        <p>Formal safety, temporal validation, and matched ablations.</p>
+      </div>
+      <div class="research-list" data-group="research"></div>
+    </section>
+
+    <section class="mono-band" aria-labelledby="proj-interaction">
+      <div class="band-rail">
+        <h2 id="proj-interaction">Interaction</h2>
+        <p>Human-AI evidence verification, spatial mechanics, and interactive 3D environments.</p>
+      </div>
+      <div class="interaction-list" data-group="interaction"></div>
+    </section>
+
+    <section class="mono-band" aria-labelledby="proj-systems">
+      <div class="band-rail">
+        <h2 id="proj-systems">Systems</h2>
+        <p>Data provenance pipelines, instanced WebGL rendering, and cross-platform Rust clients.</p>
+      </div>
+      <div class="systems-list" data-group="systems"></div>
+    </section>
   </main>
+
   <site-footer></site-footer>
 
   <script type="module" src="../js/components/site-header.js"></script>
-  <script type="module">
-    import { getProjects } from '../js/core/dataService.js';
-    import { renderProjectList } from '../js/core/ui.js';
-
-    getProjects()
-      .then(renderProjectList)
-      .catch((error) => {
-        console.error(error);
-        document.getElementById('project-list').innerHTML = '<p class="empty-state">项目数据暂时无法加载。</p>';
-      });
-  </script>
+  <script type="module" src="../js/main.js"></script>
 </body>
 </html>

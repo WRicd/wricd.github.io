@@ -1,166 +1,127 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>王彦宸 Richard Wang | 作品集</title>
-  <meta name="description" content="王彦宸 Richard Wang，同济大学人工智能 × 视觉传达设计双学位（2027 届，GPA 4.4/5.0，Rank 4）。可信机器学习、多模态可控生成、人机交互与信息可视化、实时图形与 3D 交互作品集。">
+  <title>Yanchen Wang | Research &amp; Systems Portfolio</title>
+  <meta name="description" content="Yanchen Wang — Artificial Intelligence &amp; Visual Communication Design dual bachelor's student at Tongji University (Class of 2027, GPA 4.4/5.0, Top 20%). Multimodal &amp; self-improving agents, AI for Science, and human-computer interaction.">
   <link rel="canonical" href="https://wricd.github.io/">
-  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/">
-  <link rel="alternate" hreflang="en" href="https://wricd.github.io/en/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/">
   <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#101010">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Richard Wang">
-  <meta property="og:title" content="王彦宸 Richard Wang | 作品集">
-  <meta property="og:description" content="让模型实验可以被阅读，也可以被检验。可信机器学习 · 多模态可控生成 · 人机交互与信息可视化 · 实时图形与 3D 交互。">
+  <meta property="og:site_name" content="Yanchen Wang">
+  <meta property="og:title" content="Yanchen Wang | Research &amp; Systems Portfolio">
+  <meta property="og:description" content="Multimodal &amp; self-improving agents, AI for Science, and human-computer interaction across verifiable data and interactive 3D environments.">
   <meta property="og:url" content="https://wricd.github.io/">
-  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover-en.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "王彦宸",
-    "alternateName": ["Richard Wang", "Yanchen Wang"],
+    "name": "Yanchen Wang",
+    "alternateName": ["王彦宸"],
     "url": "https://wricd.github.io/",
     "email": "mailto:2351908@tongji.edu.cn",
-    "image": "https://wricd.github.io/assets/icons/apple-touch-icon.png",
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "同济大学 Tongji University" },
-    "knowsAbout": ["Trustworthy Machine Learning", "Safe Reinforcement Learning", "Multimodal Generation", "Human-Computer Interaction", "Data Visualization", "Real-Time 3D Graphics"],
-    "sameAs": ["https://github.com/wricd"]
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tongji University" },
+    "knowsAbout": ["Multimodal & Self-Improving Agents", "AI for Science", "Human-Computer Interaction", "Interactive 3D Environments"],
+    "sameAs": ["https://github.com/WRicd"]
   }
   </script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/cases.css">
 </head>
-<body class="home-page">
-  <main id="home" class="star-shell">
-    <div id="starfield" class="starfield" aria-hidden="true"></div>
-    <site-header></site-header>
+<body>
+  <site-header></site-header>
 
-    <section class="hero-panel" aria-labelledby="hero-title">
-      <p class="eyebrow">Portfolio · 2027 届</p>
-      <h1 id="hero-title">王彦宸<span class="hero-name-alt">Richard Wang</span></h1>
-      <p class="hero-thesis">让模型实验可以被阅读，也可以被检验。</p>
-      <p class="hero-copy">
-        同济大学人工智能 × 视觉传达设计双学位（2027 届，GPA 4.4/5.0，Rank 4）。研究兴趣：可信机器学习 · 多模态可控生成 · 人机交互与信息可视化 · 实时图形与 3D 交互。
+  <main class="page-container">
+    <!-- Above-the-Fold Masthead (5-Second Scan) -->
+    <section class="masthead" aria-labelledby="masthead-name">
+      <div class="masthead-top">
+        <div class="masthead-identity">
+          <h1 id="masthead-name">Yanchen Wang<span class="name-secondary">王彦宸</span></h1>
+          <div class="masthead-edu">
+            <p class="masthead-edu-degree">Dual Bachelor's in <strong>Artificial Intelligence</strong> &amp; <strong>Visual Communication Design</strong> · Tongji University</p>
+            <p class="masthead-edu-meta">Expected Jun. 2027 · <span class="mono nowrap">GPA 4.4 / 5.0 (Top 20%)</span></p>
+          </div>
+        </div>
+        <ul class="quick-links" aria-label="Profile and contact links">
+          <li><a href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">GitHub (@WRicd)</a></li>
+          <li><a href="assets/resume/resume_en.pdf" download="Yanchen-Wang-CV.pdf">Download CV (PDF)</a></li>
+          <li><a href="mailto:2351908@tongji.edu.cn">2351908@tongji.edu.cn</a></li>
+        </ul>
+      </div>
+      <p class="masthead-focus">
+        Researching multimodal and self-improving agents, AI for Science, and human-computer interaction across verifiable data and interactive 3D environments.
       </p>
-      <div class="tag-row hero-tags" aria-label="技术栈">
-        <span>Python / PyTorch</span>
-        <span>WebGL2 / GLSL</span>
-        <span>Three.js</span>
-        <span>Unity 3D / C#</span>
-      </div>
-      <div class="hero-actions" aria-label="主页操作">
-        <a class="button primary" href="#research">查看作品</a>
-        <a class="button ghost" href="resume/index.html">简历</a>
-      </div>
-      <div id="star-links" class="star-links" aria-label="项目星快速预览" hidden></div>
     </section>
 
-    <section id="research" class="home-section featured-section" aria-labelledby="research-title">
-      <div class="section-heading">
-        <p class="eyebrow">Research &amp; Algorithms</p>
-        <h2 id="research-title">研究与算法</h2>
-        <p>从验证设计到安全约束：让模型结果经得起追问。</p>
+    <!-- Papers (Titles + 1-Sentence Summary) -->
+    <section id="papers" class="mono-band" aria-labelledby="papers-heading">
+      <div class="band-rail">
+        <h2 id="papers-heading">Papers</h2>
       </div>
-      <div class="project-list featured-list" data-group="research"></div>
-    </section>
-
-    <section id="play" class="home-section featured-section" aria-labelledby="play-title">
-      <div class="section-heading">
-        <p class="eyebrow">Games &amp; Interactive Narrative</p>
-        <h2 id="play-title">游戏与交互叙事</h2>
-        <p>让玩家参与调查、阅读与判断的体验设计。</p>
-      </div>
-      <div class="project-list featured-list" data-group="play"></div>
-    </section>
-
-    <section id="build" class="home-section featured-section" aria-labelledby="build-title">
-      <div class="section-heading">
-        <p class="eyebrow">Engineering &amp; Visualization</p>
-        <h2 id="build-title">工程与可视化</h2>
-        <p>把复杂数据做成可以浏览、可以收藏的界面。</p>
-      </div>
-      <div class="project-list featured-list" data-group="build"></div>
-    </section>
-
-    <section id="exploring" class="home-section exploring-section" aria-labelledby="exploring-title">
-      <div class="section-heading">
-        <p class="eyebrow">Next</p>
-        <h2 id="exploring-title">接下来想深入的方向</h2>
-        <p>三个方向，都从已有作品出发。</p>
-      </div>
-      <div class="explore-grid">
-        <article>
-          <span>01</span>
-          <h3>可信机器学习与形式化安全</h3>
-          <p>用 ShieldRL 检查学习式监督器的安全判断，用 AD-TabFusion 评估时间外推、概率校准与选择性拒识，用 TS2R 检验加入电池报告能否提高预测表现。</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>多模态可控生成与推理护栏</h3>
-          <p>围绕标题条件化协同说服生成与免训练分解式 VLM 关系验证、病理语义图跨域适应，以及受严格证据 ID 白名单约束的大模型交互护栏。</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>实时图形、3D 游戏与人机交互</h3>
-          <p>从原生 WebGL2 三维建筑水墨消隐（UND3）与单 Draw Call 实例化星系渲染（DeedScape），到 Unity 3D 物理耦合解谜与具身科普叙事（Aftermath）。</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="home-section contact-section" aria-labelledby="contact-title">
       <div>
-        <p class="eyebrow">Resume &amp; Contact</p>
-        <h2 id="contact-title">简历与联系方式</h2>
-        <p>2027 年 6 月毕业，欢迎交流博士项目，以及算法、游戏相关岗位。</p>
-      </div>
-      <div class="contact-actions">
-        <a class="button primary" href="resume/index.html">查看简历</a>
-        <a class="button ghost" href="https://github.com/wricd" target="_blank" rel="noopener noreferrer">GitHub @wricd</a>
-        <a class="contact-note" href="mailto:2351908@tongji.edu.cn">Email: 2351908@tongji.edu.cn</a>
+        <ol class="paper-list">
+          <li>
+            <span class="paper-title">ProgUDA: Semantic-Consistent Unsupervised Domain Adaptation with Prognosis Adaptation Loss for Prognosis Prediction</span>
+            <p class="paper-summary">Dual-branch Graph Transformer–GCN with asymmetric target-to-source cross-attention and prototype-guided Prognosis Adaptation Loss (PAL), preserving survival risk ordering across 16 cross-center and cross-cancer TCGA WSI tasks (cross-center C-index 0.6968–0.7173).</p>
+          </li>
+          <li>
+            <span class="paper-title">It Takes Two: Synergistic Persuasion for Title-Conditioned Thumbnail Generation</span>
+            <p class="paper-summary">Formalizes Title-Conditioned Thumbnail Generation across a 4-family, 7-strategy persuasion taxonomy (1,104 pairs) and introduces a training-free diagnose-and-repair loop driven by a decomposed VLM Relation Verifier, raising strategy realization V<sub>s</sub> by +0.182 to 0.657.</p>
+          </li>
+          <li>
+            <span class="paper-title">Embodied Metaphor and Spatial Poetics in Serious Games: A Practice-Based Study on Reconstructing Science Communication Narratives</span>
+            <p class="paper-summary">Practice-based serious-game design study instantiating mechanics-as-metaphor and Bachelardian spatial poetics in Aftermath, translating gravitational-field relations into manipulable local mechanics, layered industrial ruins, and diegetic research archives.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <site-footer></site-footer>
-
-    <aside id="project-sidebar" class="project-sidebar" aria-live="polite" aria-hidden="true" aria-label="项目预览" inert>
-      <button id="sidebar-close" class="icon-button close-button" type="button" aria-label="关闭项目预览">×</button>
-      <img id="sidebar-thumb" class="sidebar-thumb" alt="">
-      <p id="sidebar-category" class="eyebrow">Project</p>
-      <h2 id="sidebar-title">选择一颗星</h2>
-      <p id="sidebar-desc">点击星群中的项目星点，在这里预览项目摘要。</p>
-      <div id="sidebar-tags" class="tag-row"></div>
-      <dl class="meta-list">
-        <div>
-          <dt>工作内容</dt>
-          <dd id="sidebar-role">项目实现与交互设计</dd>
-        </div>
-        <div>
-          <dt>方向</dt>
-          <dd id="sidebar-status"></dd>
-        </div>
-      </dl>
-      <div class="sidebar-actions">
-        <a id="btn-view" class="button primary full" href="projects/index.html">查看详情</a>
-        <a id="btn-demo" class="button primary full" target="_blank" rel="noopener noreferrer" hidden>在线演示</a>
-        <a id="btn-repo" class="button ghost full" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">源码链接待补充</a>
+    <!-- Tier 1: Research -->
+    <section id="research" class="mono-band" aria-labelledby="research-heading">
+      <div class="band-rail">
+        <h2 id="research-heading">Research</h2>
+        <p>Core problem, evaluation protocol, and primary outcome. Full methods and limitations appear in each report.</p>
       </div>
-    </aside>
+      <div class="research-list" data-group="research"></div>
+    </section>
 
-    <div id="hover-card" class="hover-card" hidden></div>
-    <button id="starfield-toggle" class="starfield-toggle" type="button" aria-pressed="false">暂停动画</button>
+    <!-- Tier 2: Interaction -->
+    <section id="interaction" class="mono-band" aria-labelledby="interaction-heading">
+      <div class="band-rail">
+        <h2 id="interaction-heading">Interaction</h2>
+        <p>Human-AI evidence verification, spatial mechanics, and interactive 3D environments.</p>
+      </div>
+      <div class="interaction-list" data-group="interaction"></div>
+    </section>
+
+    <!-- Tier 3: Systems -->
+    <section id="systems" class="mono-band" aria-labelledby="systems-heading">
+      <div class="band-rail">
+        <h2 id="systems-heading">Systems</h2>
+        <p>Data provenance pipelines, instanced WebGL rendering, and cross-platform Rust clients.</p>
+      </div>
+      <div class="systems-list" data-group="systems"></div>
+    </section>
   </main>
 
-  <script src="vendor/three.min.js"></script>
+  <site-footer></site-footer>
+
   <script type="module" src="js/components/site-header.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>

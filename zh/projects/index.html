@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目与技术报告 | 王彦宸 Yanchen Wang</title>
+  <meta name="description" content="王彦宸（Yanchen Wang）的研究、系统工程与 3D 游戏项目索引。">
+  <link rel="canonical" href="https://wricd.github.io/zh/projects/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/">
+  <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <site-header></site-header>
+
+  <main class="page-container">
+    <section class="subpage-header">
+      <h1>项目与技术报告</h1>
+      <p>按研究与算法、人机交互、系统工程三级分区组织。点击任一项目标题或技术报告链接可查阅完整实验方法、工程边界、交互机制图例与 SHA-256 本地来源说明。</p>
+      <div class="subpage-actions">
+        <a href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">GitHub (@WRicd)</a>
+        <a href="../resume/index.html">查看简历</a>
+      </div>
+    </section>
+
+    <section class="mono-band" aria-labelledby="proj-research">
+      <div class="band-rail">
+        <h2 id="proj-research">研究与算法</h2>
+        <p>形式化安全、纵向时间隔离与匹配消融。</p>
+      </div>
+      <div class="research-list" data-group="research"></div>
+    </section>
+
+    <section class="mono-band" aria-labelledby="proj-interaction">
+      <div class="band-rail">
+        <h2 id="proj-interaction">人机交互</h2>
+        <p>证据协作核验、空间交互机制与三维虚拟环境。</p>
+      </div>
+      <div class="interaction-list" data-group="interaction"></div>
+    </section>
+
+    <section class="mono-band" aria-labelledby="proj-systems">
+      <div class="band-rail">
+        <h2 id="proj-systems">系统工程</h2>
+        <p>数据溯源管线、实例化 WebGL 渲染与跨端 Rust 客户端。</p>
+      </div>
+      <div class="systems-list" data-group="systems"></div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <script type="module" src="../../js/components/site-header.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+</body>
+</html>

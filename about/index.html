@@ -1,71 +1,65 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>关于 | 王彦宸 Richard Wang</title>
-  <meta name="description" content="关于王彦宸 (Richard Wang)：同济大学人工智能 × 视觉传达设计双学位（2027 届，GPA 4.4/5.0，Rank 4）。可信机器学习、多模态可控生成、人机交互与信息可视化、实时图形与 3D 交互。">
+  <title>About | Yanchen Wang</title>
+  <meta name="description" content="Biography and research focus of Yanchen Wang — AI &amp; Visual Communication Design dual bachelor's student at Tongji University (Class of 2027, GPA 4.4/5.0, Top 20%).">
   <link rel="canonical" href="https://wricd.github.io/about/">
-  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/about/">
-  <link rel="alternate" hreflang="en" href="https://wricd.github.io/en/about/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/about/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/about/">
   <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/about/">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="关于 | 王彦宸 Richard Wang">
-  <meta property="og:description" content="人工智能 × 视觉传达设计双学位（Rank 4），2027 届。让模型实验可以被阅读，也可以被检验。">
+  <meta property="og:title" content="About | Yanchen Wang">
+  <meta property="og:description" content="Dual Bachelor's in AI &amp; Visual Communication Design at Tongji University (Class of 2027, GPA 4.4/5.0, Top 20%).">
   <meta property="og:url" content="https://wricd.github.io/about/">
-  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover.png">
+  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover-en.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="sub-page">
-  <site-header inline></site-header>
+<body>
+  <site-header></site-header>
 
-  <main class="page-wrap narrow">
-    <section class="page-heading">
-      <p class="eyebrow">About</p>
-      <h1>你好，我是王彦宸（Richard Wang）</h1>
-      <p>
-        同济大学人工智能 × 视觉传达设计双学士学位（2027 年 6 月毕业，GPA 4.4 / 5.0，Rank 4）。
-        设计训练让我在意信息如何被看见，工程与算法训练让我在意结论如何被检验——我的工作大多落在这两者的交界处。
-      </p>
-      <p>
-        <strong>可信机器学习与多模态科研：</strong>独立构建了安全强化学习形式化盾牌合成与保真度审计平台 <strong>ShieldRL</strong>（无概率最大不动点求解器与 89 项性质测试）、阿尔茨海默病纵向进展预测与概率校准框架 <strong>AD-TabFusion</strong>（锁定时间测试 Macro F1 0.881，选择性拒识 0.926 @ 81.1%），以及电池时序可回溯语义报告与跨电芯审计框架 <strong>TS2R</strong>（仅用报告时，5/6 组 F1 高于纯数值基线。融合模型加入报告后，0/6 组 F1 提高）；同时开展病理语义图跨域生存预测（<strong>ProgUDA</strong>）与分解式 VLM 可控视觉说服生成（<strong>It Takes Two</strong>）研究。
-      </p>
-      <p>
-        <strong>人机交互、实时图形与 3D 游戏：</strong>独立开发本科毕业设计《<strong>未达之书 / UNDELIVERED</strong>》（双角色虚实证据核验、零依赖原生 WebGL2 三维水墨引擎 <code>UND3</code>、LLM 证据白名单护栏与 2×2 HCI 实验套件）及睡眠梦境脑电档案系统 <strong>DeedScape</strong>（<a class="link-inline" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">wric.dpdns.org</a>，<code>InstancedMesh</code> + GLSL 每帧 18 Draw Calls、首屏体积压至 3.8%）；作为主开发者在 Unity 3D 场景下完成引力天文解谜科普游戏 <strong>Aftermath</strong> 的 4 个核心关卡、耦合物理机关与空间引导系统。
-      </p>
-      <p>
-        实习经历涵盖康道医疗（三维上肢与步态康复人机交互及评估可视化平台）、施耐德电气（工业控制系统仿真与多源传感信息融合）以及杭州质子科技（多导心电贴与边缘端 AI+ECG 诊断芯片信号测试与算法验证）。
-      </p>
-    </section>
-
-    <section class="content-band">
-      <h2>研究与探索方向</h2>
-      <div class="focus-grid">
-        <article>
-          <h3>可信机器学习与形式化安全</h3>
-          <p>形式化盾牌合成与学习式监督器保真度审计（ShieldRL）、纵向预测的概率校准与选择性拒识（AD-TabFusion）、电池信号报告的跨电芯验证（TS2R）。</p>
-        </article>
-        <article>
-          <h3>多模态可控生成与推理护栏</h3>
-          <p>分解式 VLM 关系验证与诊断-修复生成（It Takes Two）、基础模型跨域图适应（ProgUDA），以及受严格证据 ID 白名单约束的大模型交互护栏。</p>
-        </article>
-        <article>
-          <h3>实时图形、3D 游戏与人机交互</h3>
-          <p>原生 WebGL2 水墨渲染与实例化大规模数据空间（UNDELIVERED / DeedScape）、Unity 3D 耦合物理机制与具身隐喻科普叙事（Aftermath）。</p>
-        </article>
+  <main class="page-container">
+    <section class="subpage-header">
+      <h1>About</h1>
+      <p>Yanchen Wang · Dual Bachelor's in Artificial Intelligence &amp; Visual Communication Design at Tongji University (Expected June 2027 · <span class="mono nowrap">GPA 4.4 / 5.0, Top 20%</span>).</p>
+      <div class="subpage-actions">
+        <a href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">GitHub (@WRicd)</a>
+        <a href="../resume/index.html">View CV</a>
+        <a href="../assets/resume/resume_en.pdf" download="Yanchen-Wang-CV.pdf">Download CV (PDF)</a>
+        <a href="mailto:2351908@tongji.edu.cn">2351908@tongji.edu.cn</a>
       </div>
     </section>
 
-    <section class="content-band">
-      <h2>更多</h2>
-      <div class="detail-actions">
-        <a class="button primary" href="../resume/index.html">查看简历</a>
-        <a class="button ghost" href="../projects/index.html">浏览全部项目</a>
-        <a class="button ghost" href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">DeedScape 梦境档案 →</a>
-        <a class="button ghost" href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">GitHub @WRicd</a>
+    <section class="mono-band" aria-labelledby="bio-heading">
+      <div class="band-rail">
+        <h2 id="bio-heading">Background</h2>
+      </div>
+      <div class="prose-column">
+        <p>
+          I am an undergraduate student at Tongji University completing a dual degree in <strong>Artificial Intelligence</strong> and <strong>Visual Communication Design</strong> (graduating June 2027). Visual design trained me to structure complex evidence so humans can inspect it; machine learning and systems training taught me to test whether conclusions hold under distribution shift, temporal isolation, and matched ablations. My research interests focus on <strong>multimodal and self-improving agents</strong>, <strong>AI for Science</strong>, and <strong>human-computer interaction</strong>.
+        </p>
+        <p>
+          <strong>Trustworthy ML &amp; Multimodal Research:</strong> I built <a href="../projects/template.html?id=shield-rl">ShieldRL</a> (a probability-free greatest fixed-point shield solver auditing why neural safety monitors concentrate 100% of their 0.43% / 0.79% false-safe errors on obstacle boundaries across 89 property tests), <a href="../projects/template.html?id=ad-tabfusion">AD-TabFusion</a> (subject-isolated temporal progression forecasting reaching 0.881 locked-test Macro F1 and 0.926 at 81.1% selective coverage), and <a href="../projects/template.html?id=ts2r">TS2R</a> (traceable battery telemetry reporting contrasting 5/6 standalone F1 gains against 0/6 width-matched fusion gains), alongside research manuscripts on pathology graph domain adaptation (<em>ProgUDA</em>) and decomposed VLM visual persuasion (<em>It Takes Two</em>).
+        </p>
+        <p>
+          <strong>Interactive Systems &amp; Real-Time 3D Engineering:</strong> For my undergraduate thesis I built <a href="../projects/template.html?id=undelivered">UNDELIVERED</a> (pairing printed roadbooks and field clues across folding-alignment, timeline-scheduling, and single-stroke route puzzles, read-only snapshot branching into a team-and-personal two-layer finale, evidence-restricted LLM notes, and a zero-dependency native WebGL2 paper-ink renderer delivering same-viewpoint photo-to-3D transitions across 8 bridges, 4,580 buildings, and 4 landmarks across 58 automated tests), as well as <a href="../projects/template.html?id=deed-visualization">DeedScape</a> (<a href="https://wric.dpdns.org/" target="_blank" rel="noopener noreferrer">deployed online</a>, batching 464 dream reports into 18 draw calls/frame with a 3.8% progressive entry script). I also co-developed institutional graph search pipelines (<a href="../projects/template.html?id=academic-dandelion">Academic Dandelion</a>), a dependency-free Rust 3D software renderer (<a href="../projects/template.html?id=vidi">Vidi</a>), and 4 coupled-physics Unity 3D levels as Lead Developer on <a href="../projects/template.html?id=unity-game">Aftermath</a>.
+        </p>
+        <p>
+          <strong>Industry Engineering Internships:</strong> Across three R&amp;D internships in medical rehabilitation systems, industrial control simulation, and wearable edge-AI diagnostics, I worked on host-device communication software and clinical data visualization platforms, multi-source sensor fusion deployed to hardware terminals, and system-level signal/metric validation for multi-lead ECG patches and edge diagnostic chips.
+        </p>
       </div>
     </section>
   </main>

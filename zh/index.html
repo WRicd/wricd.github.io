@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王彦宸 Yanchen Wang | 研究与系统作品集</title>
+  <meta name="description" content="王彦宸（Yanchen Wang），同济大学人工智能与视觉传达设计双学士学位（2027 届，GPA 4.4/5.0，前 20%）。关注多模态与自我改进智能体、科学智能（AI4Science）与人机交互。">
+  <link rel="canonical" href="https://wricd.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://wricd.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://wricd.github.io/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="王彦宸 Yanchen Wang">
+  <meta property="og:title" content="王彦宸 Yanchen Wang | 研究与系统作品集">
+  <meta property="og:description" content="多模态与自我改进智能体、科学智能（AI4Science），以及面向可检验数据与三维交互环境的人机交互。">
+  <meta property="og:url" content="https://wricd.github.io/zh/">
+  <meta property="og:image" content="https://wricd.github.io/assets/og/og-cover.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "王彦宸",
+    "alternateName": ["Yanchen Wang"],
+    "url": "https://wricd.github.io/zh/",
+    "email": "mailto:2351908@tongji.edu.cn",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "同济大学 Tongji University" },
+    "knowsAbout": ["Multimodal & Self-Improving Agents", "AI for Science", "Human-Computer Interaction", "Interactive 3D Environments"],
+    "sameAs": ["https://github.com/WRicd"]
+  }
+  </script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <site-header></site-header>
+
+  <main class="page-container">
+    <!-- 首屏 5 秒核心信息 -->
+    <section class="masthead" aria-labelledby="masthead-name">
+      <div class="masthead-top">
+        <div class="masthead-identity">
+          <h1 id="masthead-name">王彦宸<span class="name-secondary">Yanchen Wang</span></h1>
+          <div class="masthead-edu">
+            <p class="masthead-edu-degree">同济大学 · <strong>人工智能</strong> 与 <strong>视觉传达设计</strong> 双学士学位</p>
+            <p class="masthead-edu-meta">预计 2027 年 6 月毕业 · <span class="mono nowrap">GPA 4.4 / 5.0（前 20%）</span></p>
+          </div>
+        </div>
+        <ul class="quick-links" aria-label="外部主页与联系方式">
+          <li><a href="https://github.com/WRicd" target="_blank" rel="noopener noreferrer">GitHub (@WRicd)</a></li>
+          <li><a href="../assets/resume/resume.pdf" download="王彦宸-简历.pdf">下载简历 PDF</a></li>
+          <li><a href="mailto:2351908@tongji.edu.cn">2351908@tongji.edu.cn</a></li>
+        </ul>
+      </div>
+      <p class="masthead-focus">
+        关注多模态与自我改进智能体、科学智能（AI4Science），以及面向可检验数据与三维交互环境的人机交互。
+      </p>
+    </section>
+
+    <!-- 学术论文（标题 + 一句话摘要） -->
+    <section id="papers" class="mono-band" aria-labelledby="papers-heading">
+      <div class="band-rail">
+        <h2 id="papers-heading">学术论文</h2>
+      </div>
+      <div>
+        <ol class="paper-list">
+          <li>
+            <span class="paper-title">ProgUDA: Semantic-Consistent Unsupervised Domain Adaptation with Prognosis Adaptation Loss for Prognosis Prediction</span>
+            <p class="paper-summary">提出融合中心性/空间编码与非对称交叉注意力的双分支 Graph Transformer–GCN 及预测适应损失（PAL），在 TCGA 四癌种 16 项跨中心与跨癌种病理迁移任务中保持生存风险排序一致性（跨中心 C-index 0.6968–0.7173）。</p>
+          </li>
+          <li>
+            <span class="paper-title">It Takes Two: Synergistic Persuasion for Title-Conditioned Thumbnail Generation</span>
+            <p class="paper-summary">建立 4 族 7 策略图文协同说服力分类体系与 1,104 对标注集，提出由分解式 VLM 关系验证器驱动的免训练“诊断—修复”生成框架，将策略实现分 V<sub>s</sub> 提升 +0.182 至 0.657（优于 Best-of-N、DiT-LoRA 与 GRPO-FM）。</p>
+          </li>
+          <li>
+            <span class="paper-title">Embodied Metaphor and Spatial Poetics in Serious Games: A Practice-Based Study on Reconstructing Science Communication Narratives</span>
+            <p class="paper-summary">以引力解谜原型 Aftermath 为实践研究载体，融合具身隐喻（力学即隐喻）与空间诗学三层废墟叙事，将抽象引力场关系转化为可操纵关卡机制与叙事内生科研档案。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 第一组：研究与算法 -->
+    <section id="research" class="mono-band" aria-labelledby="research-heading">
+      <div class="band-rail">
+        <h2 id="research-heading">研究与算法</h2>
+        <p>问题背景、评估协议与核心结果；方法细节与工程边界详见技术报告。</p>
+      </div>
+      <div class="research-list" data-group="research"></div>
+    </section>
+
+    <!-- 第二组：人机交互 -->
+    <section id="interaction" class="mono-band" aria-labelledby="interaction-heading">
+      <div class="band-rail">
+        <h2 id="interaction-heading">人机交互</h2>
+        <p>证据协作核验、空间交互机制与三维虚拟环境。</p>
+      </div>
+      <div class="interaction-list" data-group="interaction"></div>
+    </section>
+
+    <!-- 第三组：系统工程 -->
+    <section id="systems" class="mono-band" aria-labelledby="systems-heading">
+      <div class="band-rail">
+        <h2 id="systems-heading">系统工程</h2>
+        <p>数据溯源管线、实例化 WebGL 渲染与跨端 Rust 客户端。</p>
+      </div>
+      <div class="systems-list" data-group="systems"></div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+
+  <script type="module" src="../js/components/site-header.js"></script>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

@@ -3,146 +3,146 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://wricd.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/"/>
+    <loc>https://wricd.github.io/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/"/>
+    <loc>https://wricd.github.io/zh/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/"/>
   </url>
   <url>
     <loc>https://wricd.github.io/about/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/about/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/about/"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/about/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/about/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/about/"/>
+    <loc>https://wricd.github.io/zh/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/about/"/>
   </url>
   <url>
     <loc>https://wricd.github.io/resume/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/resume/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/resume/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/resume/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/resume/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/resume/"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/resume/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/resume/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/resume/"/>
+    <loc>https://wricd.github.io/zh/resume/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/resume/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/resume/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/resume/"/>
-  </url>
-  <url>
-    <loc>https://wricd.github.io/projects/template.html?id=ad-tabfusion</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=ad-tabfusion"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
-  </url>
-  <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=ad-tabfusion</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=ad-tabfusion"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/template.html?id=shield-rl</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=shield-rl"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=shield-rl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=shield-rl"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=shield-rl"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=shield-rl"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=shield-rl</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=shield-rl"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=shield-rl"/>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=shield-rl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=shield-rl"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=shield-rl"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=shield-rl"/>
+  </url>
+  <url>
+    <loc>https://wricd.github.io/projects/template.html?id=ad-tabfusion</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=ad-tabfusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
+  </url>
+  <url>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=ad-tabfusion</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=ad-tabfusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=ad-tabfusion"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/template.html?id=ts2r</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=ts2r"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=ts2r"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=ts2r"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=ts2r"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=ts2r"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=ts2r</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=ts2r"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=ts2r"/>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=ts2r</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=ts2r"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=ts2r"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=ts2r"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/template.html?id=undelivered</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=undelivered"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=undelivered"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=undelivered"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=undelivered"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=undelivered"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=undelivered</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=undelivered"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=undelivered"/>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=undelivered</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=undelivered"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=undelivered"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=undelivered"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/template.html?id=unity-game</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=unity-game"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=unity-game"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=unity-game"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=unity-game"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=unity-game"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=unity-game</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=unity-game"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=unity-game"/>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=unity-game</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=unity-game"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=unity-game"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=unity-game"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/template.html?id=deed-visualization</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=deed-visualization"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=deed-visualization"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=deed-visualization"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=deed-visualization"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=deed-visualization"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=deed-visualization</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=deed-visualization"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=deed-visualization"/>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=deed-visualization</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=deed-visualization"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=deed-visualization"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=deed-visualization"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/template.html?id=academic-dandelion</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=academic-dandelion"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=academic-dandelion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=academic-dandelion"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=academic-dandelion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=academic-dandelion"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=academic-dandelion</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=academic-dandelion"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=academic-dandelion"/>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=academic-dandelion</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=academic-dandelion"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=academic-dandelion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=academic-dandelion"/>
   </url>
   <url>
     <loc>https://wricd.github.io/projects/template.html?id=vidi</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=vidi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=vidi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=vidi"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=vidi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=vidi"/>
   </url>
   <url>
-    <loc>https://wricd.github.io/en/projects/template.html?id=vidi</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/projects/template.html?id=vidi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/en/projects/template.html?id=vidi"/>
+    <loc>https://wricd.github.io/zh/projects/template.html?id=vidi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wricd.github.io/projects/template.html?id=vidi"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wricd.github.io/zh/projects/template.html?id=vidi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wricd.github.io/projects/template.html?id=vidi"/>
   </url>
 </urlset>

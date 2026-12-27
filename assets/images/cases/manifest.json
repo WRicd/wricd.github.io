@@ -1,18 +1,48 @@
 [
   {
-    "file": "undelivered-river.jpg",
-    "source": "Undelivered/prototype/assets/field/p01-01a-clock-1103.jpg",
-    "sha256": "cb2ad55883831cea1b6461e6302122a175cab3373703508b9eb400c7698950d7"
+    "file": "undelivered-showcase.webp",
+    "source": "Undelivered/output/prototype-preview/v11-3d-home-confluence.png",
+    "sha256": "9dc62a3d9c647ccc3dc7872ea97fd69e477a20f339edeff4a8b11d1d3d401a86"
   },
   {
-    "file": "undelivered-clearance.jpg",
-    "source": "Undelivered/prototype/assets/field/r02-xizang-clearance.jpg",
-    "sha256": "43dfbbf1e6770339adc5440d87564978f04c3c517a60e02a16015d1aec0dac1d"
+    "file": "undelivered-landmark-post.webp",
+    "source": "Undelivered/tmp/landmark-build/post.png",
+    "sha256": "4bba349eec71c844588a06526fbfdb5cca72e229980d8b03ed15532dec74542d"
   },
   {
-    "file": "undelivered-history.png",
-    "source": "Undelivered/output/prototype-preview/causal-history.png",
-    "sha256": "d80a17285837092b293762ff5c53e5a089f260687800a7da06f8051f7d175a94"
+    "file": "undelivered-corridor-3d.webp",
+    "source": "Undelivered/output/prototype-preview/v11-3d-postal-sichuan.png",
+    "sha256": "0d9352026f0ee3f6cb5b81731d39ae8259a2646a4dec52e60da5406008d55d64"
+  },
+  {
+    "file": "undelivered-puzzle-slips.webp",
+    "source": "Undelivered/tmp/mb-slips.png",
+    "sha256": "07b750e0c44bd33e38fcd097e249470affeba2ed8cd5cd23f9fc3dde3c0ab275"
+  },
+  {
+    "file": "undelivered-puzzle-route.webp",
+    "source": "Undelivered/tmp/mb-imprint.png",
+    "sha256": "e03436b5e6885324bb7ee87e63971c1f86489a0809dad76fd05bed69f4819e4b"
+  },
+  {
+    "file": "undelivered-puzzle-camera.webp",
+    "source": "Undelivered/output/prototype-preview/v21-m2-p02-camera.png",
+    "sha256": "b29a7ecf60311463d9f389828205e1efc197f8ae58fc3cd73c8e61a1058f44d5"
+  },
+  {
+    "file": "undelivered-field-check.webp",
+    "source": "Undelivered/output/prototype-preview/v21-m2-p00a-height.png",
+    "sha256": "1577487e2f46057d253e4e2e197c36dbd4e41e98bcce11d96698bd5f639cbd40"
+  },
+  {
+    "file": "undelivered-finale-team.webp",
+    "source": "Undelivered/output/prototype-preview/v21-m2-ending-cover.png",
+    "sha256": "5c531884b0f274515834a9627f8075e365a24c5000be0010885f99e2cf37a58a"
+  },
+  {
+    "file": "undelivered-finale-letter.webp",
+    "source": "Undelivered/output/prototype-preview/M3B-letter-folded.png",
+    "sha256": "be5332642e077d53db0cb42cfe240a5a27d0b42b2b4480af16f094eff2aa528e"
   },
   {
     "file": "deedscape-prelude.png",
@@ -59,41 +89,6 @@
     "source": "Archive/Vidi/src-tauri/src/badge.rs",
     "sha256": "1650d6665482e2b6df8e3ffa1977c8a697f43dfb2e3625971f513ecfcfa90c64",
     "method": "Standard parametric3d badges exported with generate_badge. Fixed timestamp 1794441600000, classic/court. Three synthetic sessions, rendered as SVG using the BadgeMark projection."
-  },
-  {
-    "file": "undelivered-showcase.webp",
-    "source": "Undelivered/output/prototype-preview/v2-desktop-showcase.png",
-    "sha256": "93a15cdef0f47ff0505d40fa6feffaeb7b90b6efb49287f73b6892c0ad2ea677"
-  },
-  {
-    "file": "undelivered-p01-desktop.webp",
-    "source": "Undelivered/output/prototype-preview/m1-desktop-p01-sticky.png",
-    "sha256": "b8db7fd82b3348b3391290ff84cb5397d31fbeddb6c951fad54e2a6d199cd429"
-  },
-  {
-    "file": "undelivered-river-atlas.webp",
-    "source": "Undelivered/output/prototype-preview/v2-mobile-river-atlas.png",
-    "sha256": "9f0303e97e88df04eeeb551708a3cd5785f63cfb004b3dc9814a02a9d1c6895a"
-  },
-  {
-    "file": "undelivered-evidence-desk.webp",
-    "source": "Undelivered/output/prototype-preview/v2-mobile-evidence-desk.png",
-    "sha256": "38b7d28e53259f6d766740246187ae4645fdc916cfdf08b69f1f0e0dcdd65615"
-  },
-  {
-    "file": "undelivered-telemetry.webp",
-    "source": "Undelivered/output/prototype-preview/study-telemetry-drawer.png",
-    "sha256": "3b41eccbebb34224c2c0c65fd0249db007940394a1bac18e330155d94e3c146e"
-  },
-  {
-    "file": "undelivered-ending-seal.webp",
-    "source": "Undelivered/output/prototype-preview/v2-mobile-ending-seal.png",
-    "sha256": "42f849d698aec566e76de6fbcb0c6f04dcca458874632ad23a0fedb3dbe78ce2"
-  },
-  {
-    "file": "undelivered-async-relay.webp",
-    "source": "Undelivered/output/prototype-preview/v2-mobile-async-relay.png",
-    "sha256": "e4fd30c2246e342f5bf94f732598755e81726664fdc59204f2bb530c7c7fc35c"
   },
   {
     "file": "dandelion-cover.webp",
